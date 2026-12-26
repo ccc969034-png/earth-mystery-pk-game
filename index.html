@@ -1,0 +1,1374 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>大地的奧秘雙人PK闖關遊戲</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    color: #f5efe4;
+    background:
+      radial-gradient(1100px 520px at 18% -10%, rgba(64,145,180,.35), transparent 60%),
+      radial-gradient(1100px 520px at 85% -10%, rgba(230,110,50,.32), transparent 60%),
+      linear-gradient(180deg, #22303a 0%, #2b2a26 34%, #3a2f24 55%, #2e241b 78%, #211a13 100%);
+    overflow: hidden;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  /* strata lines */
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .5;
+    background:
+      repeating-linear-gradient(178deg, transparent 0 46px, rgba(255,235,200,.045) 46px 48px, transparent 48px 96px, rgba(0,0,0,.16) 96px 99px);
+  }
+  button { font-family: inherit; cursor: pointer; min-height: 36px; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #ffd166; outline-offset: 2px; }
+  .num { font-family: "Baloo 2", "Noto Sans TC", sans-serif; }
+  .hidden { display: none !important; }
+
+  /* ============ SELECT SCREEN ============ */
+  #selectScreen { height: 100dvh; display: flex; flex-direction: column; position: relative; z-index: 1; }
+  .sel-head {
+    display: flex; align-items: center; gap: 10px; padding: 10px 14px 6px;
+  }
+  .sel-head h1 {
+    margin: 0; font-size: clamp(20px, 3.4vw, 34px); font-weight: 900; letter-spacing: .04em;
+    text-shadow: 0 3px 0 rgba(0,0,0,.35);
+  }
+  .sel-head h1 .pk { color: #ffd166; }
+  .sel-head .sub { font-size: clamp(11px,1.6vw,14px); color: #d8cbb2; font-weight: 700; }
+  .head-btns { margin-left: auto; display: flex; gap: 8px; }
+  .ghost-btn { white-space: nowrap;
+    background: rgba(255,255,255,.1); color: #f5efe4; border: 2px solid rgba(255,255,255,.25);
+    border-radius: 999px; padding: 6px 14px; font-weight: 800; font-size: 14px;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .ghost-btn svg { width: 18px; height: 18px; }
+  .sel-split { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 12px; padding: 8px 14px; }
+  .sel-panel { min-width: 0; max-width: 100%;
+    border-radius: 20px; padding: 12px; display: flex; flex-direction: column; gap: 10px; min-height: 0;
+    border: 3px solid rgba(255,255,255,.14);
+    background: linear-gradient(180deg, rgba(255,255,255,.09), rgba(0,0,0,.22));
+  }
+  .sel-panel[data-team="A"] { box-shadow: inset 0 0 0 2px rgba(72,180,220,.35), 0 10px 30px rgba(0,0,0,.35); }
+  .sel-panel[data-team="B"] { box-shadow: inset 0 0 0 2px rgba(240,130,60,.35), 0 10px 30px rgba(0,0,0,.35); }
+  .team-row { display: flex; align-items: center; gap: 10px; }
+  .team-dot { width: 20px; height: 20px; border-radius: 6px; flex: none; box-shadow: 0 2px 0 rgba(0,0,0,.4); }
+  [data-team="A"] .team-dot { background: #35a7d8; }
+  [data-team="B"] .team-dot { background: #f07f3c; }
+  .team-row label { font-weight: 900; font-size: 15px; white-space: nowrap; }
+  .team-row input {
+    flex: 1; min-width: 0; min-height: 38px; border-radius: 10px; border: 2px solid rgba(255,255,255,.3);
+    background: rgba(0,0,0,.35); color: #fff; font: inherit; font-weight: 800; font-size: 16px; padding: 4px 10px;
+  }
+  .char-grid { flex: 1; min-height: 0; min-width: 0; width: 100%; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); grid-template-rows: 1fr 1fr; gap: 10px; }
+  .char-card { min-width: 0; max-width: 100%; overflow: hidden;
+    border-radius: 16px; border: 3px solid rgba(255,255,255,.16); color: #f5efe4; text-align: left;
+    background: linear-gradient(180deg, rgba(255,255,255,.1), rgba(0,0,0,.25));
+    padding: 8px 10px; display: flex; align-items: center; gap: 10px; min-height: 0;
+    transition: transform .12s, border-color .12s, background .12s;
+  }
+  .char-card:hover { transform: translateY(-2px); }
+  .char-card .art { width: clamp(48px, 15vh, 140px); height: clamp(48px, 15vh, 140px); flex: none; }
+  .char-card > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+  .char-card .art svg { width: 100%; height: 100%; display: block; }
+  .char-card .cname { font-weight: 900; font-size: clamp(15px, 3vh, 26px); }
+  .char-card .catk { font-size: clamp(12px, 1.9vh, 16px); color: #e8dcc2; font-weight: 700; margin-top: 2px; }
+  .char-card .cult { font-size: clamp(11.5px, 1.8vh, 15px); color: #ffd166; font-weight: 800; margin-top: 3px; line-height: 1.35; }
+  [data-team="A"] .char-card.picked { border-color: #4fc3e8; background: linear-gradient(180deg, rgba(53,167,216,.4), rgba(20,70,100,.45)); box-shadow: 0 0 0 3px rgba(79,195,232,.35); }
+  [data-team="B"] .char-card.picked { border-color: #ffa25e; background: linear-gradient(180deg, rgba(240,127,60,.4), rgba(110,50,15,.45)); box-shadow: 0 0 0 3px rgba(255,162,94,.35); }
+  .sel-foot { padding: 6px 14px calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  #startBtn {
+    border: none; border-radius: 999px; padding: 12px 52px; font-size: clamp(18px, 2.6vh, 24px); font-weight: 900;
+    color: #3a2405; background: linear-gradient(180deg, #ffe08a, #ffb340);
+    box-shadow: 0 6px 0 #b96f12, 0 12px 24px rgba(0,0,0,.4); letter-spacing: .08em;
+  }
+  #startBtn:disabled { filter: grayscale(.8) brightness(.75); box-shadow: 0 6px 0 #555; cursor: not-allowed; }
+  #startBtn:not(:disabled):active { transform: translateY(4px); box-shadow: 0 2px 0 #b96f12; }
+  .sel-hint { font-size: 13px; color: #d8cbb2; font-weight: 700; text-align: center; }
+
+  /* ============ GAME SCREEN ============ */
+  #gameScreen { height: 100dvh; display: grid; grid-template-columns: minmax(0,1fr) 56px minmax(0,1fr); position: relative; z-index: 1; }
+  .spine {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    background: linear-gradient(90deg, rgba(0,0,0,.35), rgba(255,255,255,.06), rgba(0,0,0,.35));
+    border-left: 2px solid rgba(255,255,255,.12); border-right: 2px solid rgba(255,255,255,.12);
+    z-index: 5;
+  }
+  .vs-badge {
+    width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+    font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 19px; color: #3a2405;
+    background: radial-gradient(circle at 35% 30%, #ffe9a8, #ffb340 70%);
+    border: 3px solid #fff3d6; box-shadow: 0 4px 14px rgba(0,0,0,.5);
+  }
+  .spine-btn {
+    width: 42px; height: 42px; border-radius: 12px; border: 2px solid rgba(255,255,255,.3);
+    background: rgba(0,0,0,.4); color: #f5efe4; display: grid; place-items: center; padding: 0;
+  }
+  .spine-btn svg { width: 21px; height: 21px; }
+
+  .panel { display: flex; flex-direction: column; min-height: 0; min-width: 0; position: relative; padding: 8px 10px calc(8px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); gap: 7px; }
+  .panel[data-team="A"] { background: linear-gradient(180deg, rgba(28,92,124,.55), rgba(16,44,66,.55) 55%, rgba(10,30,48,.65)); }
+  .panel[data-team="B"] { background: linear-gradient(180deg, rgba(128,58,24,.55), rgba(84,36,16,.55) 55%, rgba(56,24,10,.65)); }
+
+  .stats { display: flex; flex-direction: column; gap: 5px; }
+  .stats-top { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .p-name { font-weight: 900; font-size: clamp(14px, 2.4vh, 19px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 34%; }
+  .p-charname { font-size: 12px; font-weight: 800; color: #e8dcc2; white-space: nowrap; }
+  .level-badge {
+    margin-left: auto; font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 13px;
+    background: rgba(0,0,0,.45); border: 2px solid rgba(255,255,255,.3); border-radius: 999px; padding: 2px 10px; white-space: nowrap;
+  }
+  .stat-chip { display: inline-flex; align-items: center; gap: 4px; font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 14px; white-space: nowrap; }
+  .stat-chip svg { width: 16px; height: 16px; }
+  .stat-chip .lbl { font-family: "Noto Sans TC", sans-serif; font-size: 10px; font-weight: 900; color: #d8cbb2; letter-spacing: .08em; }
+  .bars { display: flex; align-items: center; gap: 8px; }
+  .bar-wrap { display: flex; align-items: center; gap: 5px; flex: 1; min-width: 0; }
+  .bar-wrap svg { width: 17px; height: 17px; flex: none; }
+  .bar { flex: 1; height: 15px; border-radius: 999px; background: rgba(0,0,0,.55); border: 2px solid rgba(255,255,255,.28); overflow: hidden; min-width: 30px; }
+  .bar > i { display: block; height: 100%; border-radius: 999px; transition: width .45s ease; }
+  .hp-fill { background: linear-gradient(90deg, #ff5d5d, #ff9e57); }
+  .en-fill { background: linear-gradient(90deg, #ffd166, #fff3b0); }
+  .bar-num { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 14px; min-width: 34px; text-align: right; }
+  .keys { display: flex; gap: 4px; }
+  .key-chip {
+    flex: 1; height: 26px; border-radius: 8px; display: grid; place-items: center; gap: 0;
+    background: rgba(0,0,0,.4); border: 2px dashed rgba(255,255,255,.3); color: rgba(255,255,255,.45);
+    font-weight: 900; font-size: 14px; position: relative;
+  }
+  .key-chip svg { width: 14px; height: 14px; }
+  .key-chip.got { border-style: solid; border-color: #ffd166; color: #3a2405; background: linear-gradient(180deg,#ffe08a,#ffb340); animation: keypop .45s ease; }
+  @keyframes keypop { 0% { transform: scale(.6) rotate(-8deg); } 60% { transform: scale(1.25) rotate(4deg); } 100% { transform: scale(1); } }
+
+  .play-area { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 7px; position: relative; }
+  .arena { display: flex; gap: 10px; align-items: stretch; }
+  .fighter {
+    position: relative; flex: none; width: clamp(76px, 15vh, 132px);
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  }
+  .fighter .art { width: 100%; aspect-ratio: 1; }
+  .fighter .art svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 8px 8px rgba(0,0,0,.45)); }
+  .fighter.bob .art { animation: bob 2.2s ease-in-out infinite; }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  .fighter.hit .art { animation: hitshake .45s ease; }
+  @keyframes hitshake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-9px) rotate(-4deg); } 45% { transform: translateX(8px) rotate(3deg); } 70% { transform: translateX(-5px); } }
+  .fighter.attack .art { animation: lunge .45s ease; }
+  @keyframes lunge { 0%,100% { transform: translateX(0) scale(1); } 40% { transform: translateX(14px) scale(1.12); } }
+  [data-team="B"] .fighter.attack .art { animation-name: lungeB; }
+  @keyframes lungeB { 0%,100% { transform: translateX(0) scale(1); } 40% { transform: translateX(-14px) scale(1.12); } }
+  .fighter .shield-ring {
+    position: absolute; inset: -4px -2px 8px; border-radius: 50%; pointer-events: none;
+    border: 3px solid rgba(140,220,255,.9); box-shadow: 0 0 18px rgba(120,210,255,.7), inset 0 0 18px rgba(120,210,255,.35);
+    display: none;
+  }
+  .fighter.shielded .shield-ring { display: block; }
+  .streak-badge {
+    position: absolute; top: -4px; right: -8px; z-index: 2;
+    background: linear-gradient(180deg,#ff9e57,#f2542d); color: #fff; font-weight: 900; font-size: 12px;
+    border-radius: 999px; padding: 2px 9px; border: 2px solid #ffe3c2; box-shadow: 0 3px 8px rgba(0,0,0,.4);
+    display: none;
+  }
+  .streak-badge.on { display: block; animation: keypop .35s ease; }
+  .buff-row { display: flex; gap: 4px; min-height: 20px; }
+  .buff-tag { font-size: 11px; font-weight: 900; border-radius: 999px; padding: 1px 8px; background: rgba(0,0,0,.5); border: 1.5px solid rgba(255,255,255,.4); }
+  .buff-tag.shield { color: #aee6ff; border-color: #7fd4ff; }
+  .buff-tag.double { color: #ffd166; border-color: #ffd166; }
+
+  .bubble {
+    flex: 1; min-width: 0; position: relative;
+    background: #fffaf0; color: #33302a; border-radius: 16px; padding: 10px 14px;
+    display: flex; flex-direction: column; justify-content: center; gap: 4px;
+    box-shadow: 0 6px 16px rgba(0,0,0,.35);
+  }
+  .bubble::before {
+    content: ""; position: absolute; left: -9px; top: 50%; transform: translateY(-50%);
+    border: 10px solid transparent; border-right-color: #fffaf0; border-left: none;
+  }
+  .q-tag { font-size: 11px; font-weight: 900; letter-spacing: .12em; color: #b96f12; }
+  .q-text { font-size: clamp(15px, 4.4vw, 22px); font-weight: 900; line-height: 1.4; }
+  .q-sub { font-size: 12.5px; font-weight: 700; color: #7a6a4f; line-height: 1.4; }
+  .pw-slots { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 2px; }
+  .pw-slot {
+    width: 30px; height: 34px; border-radius: 8px; display: grid; place-items: center;
+    border: 2px dashed #c9b48a; font-weight: 900; font-size: 17px; color: #b39b66; background: #fdf3dd;
+  }
+  .pw-slot.filled { border-style: solid; border-color: #e09a2b; color: #7a4a05; background: #ffe9b8; }
+
+  .stage { flex: 1; min-height: 0; display: flex; }
+  .options { flex: 1; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); grid-template-rows: 1fr 1fr; gap: 9px; min-height: 0; }
+  .opt-btn {
+    border-radius: 16px; border: 3px solid rgba(255,255,255,.28); color: #fff;
+    background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(0,0,0,.28));
+    font-size: clamp(14px, 4vw, 20px); font-weight: 900; line-height: 1.35; padding: 8px 12px;
+    display: flex; align-items: center; gap: 9px; text-align: left; min-height: 48px;
+    transition: transform .1s, background .15s, border-color .15s; box-shadow: 0 5px 0 rgba(0,0,0,.35);
+  }
+  .opt-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,.35); }
+  .opt-letter {
+    flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(0,0,0,.45); border: 2px solid rgba(255,255,255,.5);
+    font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 15px;
+  }
+  [data-team="A"] .opt-btn:hover { border-color: #7fd4ff; }
+  [data-team="B"] .opt-btn:hover { border-color: #ffb37f; }
+  .opt-btn.correct { background: linear-gradient(180deg,#4ecb71,#2b9e4f); border-color: #b9f5cb; }
+  .opt-btn.wrong { background: linear-gradient(180deg,#e05252,#b02a2a); border-color: #ffb3b3; animation: hitshake .4s ease; }
+  .opt-btn.dim { opacity: .38; }
+  .opt-btn.peek { border-color: #ffd166; box-shadow: 0 0 0 3px rgba(255,209,102,.55), 0 5px 0 rgba(0,0,0,.35); animation: peekpulse .6s ease-in-out infinite alternate; }
+  @keyframes peekpulse { from { transform: scale(1); } to { transform: scale(1.03); } }
+
+  .match-wrap { flex: 1; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.25fr); gap: 12px; min-height: 0; }
+  .match-col { display: grid; grid-template-rows: repeat(4, 1fr); gap: 8px; min-height: 0; }
+  .match-btn {
+    border-radius: 14px; border: 3px solid rgba(255,255,255,.28); color: #fff;
+    background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(0,0,0,.28));
+    font-size: clamp(13px, 3.7vw, 18px); font-weight: 900; line-height: 1.3; padding: 6px 10px;
+    min-height: 44px; box-shadow: 0 4px 0 rgba(0,0,0,.35);
+    transition: transform .1s, background .15s, border-color .15s;
+  }
+  .match-btn.sel { border-color: #ffd166; background: linear-gradient(180deg, rgba(255,209,102,.45), rgba(160,100,10,.45)); transform: scale(1.03); }
+  .match-btn.done { background: linear-gradient(180deg,#4ecb71,#2b9e4f); border-color: #b9f5cb; opacity: .85; pointer-events: none; }
+  .match-btn.bad { animation: hitshake .4s ease; border-color: #ff8a8a; }
+  .match-btn.peek { border-color: #ffd166; box-shadow: 0 0 0 3px rgba(255,209,102,.55); animation: peekpulse .6s ease-in-out infinite alternate; }
+
+  .pw-grid { flex: 1; display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); grid-template-rows: 1fr 1fr; gap: 9px; min-height: 0; align-content: center; }
+  .pw-btn {
+    border-radius: 16px; border: 3px solid #e8c97e; color: #5c3a05; min-height: 52px;
+    background: linear-gradient(180deg,#fff3d0,#ffd98a);
+    font-size: clamp(20px, 3.4vh, 30px); font-weight: 900;
+    box-shadow: 0 5px 0 #b96f12; transition: transform .1s, opacity .2s;
+  }
+  .pw-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #b96f12; }
+  .pw-btn.used { opacity: .25; pointer-events: none; transform: scale(.92); }
+  .pw-btn.bad { animation: hitshake .4s ease; background: linear-gradient(180deg,#ffc4c4,#ff9a9a); border-color: #e05252; }
+  .pw-btn.peek { box-shadow: 0 0 0 4px rgba(255,209,102,.8), 0 5px 0 #b96f12; animation: peekpulse .6s ease-in-out infinite alternate; }
+
+  .bottom-bar { display: flex; gap: 7px; align-items: stretch; }
+  .item-btn {
+    flex: 1; border-radius: 13px; border: 2.5px solid rgba(255,255,255,.3); color: #fff;
+    background: linear-gradient(180deg, rgba(255,255,255,.15), rgba(0,0,0,.3));
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    padding: 5px 2px; min-height: 48px; position: relative; font-weight: 900; font-size: 12px;
+  }
+  .item-btn svg { width: 20px; height: 20px; }
+  .item-btn .cnt {
+    position: absolute; top: -7px; right: -5px; min-width: 21px; height: 21px; padding: 0 5px;
+    border-radius: 999px; background: #ffd166; color: #3a2405; border: 2px solid #fff3d6;
+    font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 12.5px; display: grid; place-items: center;
+  }
+  .item-btn:disabled { opacity: .38; cursor: not-allowed; }
+  .item-btn:not(:disabled):hover { border-color: #ffd166; }
+  .ult-btn {
+    flex: 1.35; border-radius: 13px; border: 2.5px solid rgba(255,255,255,.35); color: #fff;
+    background: linear-gradient(180deg, rgba(120,90,200,.5), rgba(60,35,120,.55));
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
+    padding: 5px 4px; min-height: 48px; font-weight: 900; font-size: 13.5px; line-height: 1.25;
+  }
+  .ult-btn .ult-sub { font-size: 10.5px; font-weight: 800; color: #e3d7ff; }
+  .ult-btn:disabled { opacity: .45; cursor: not-allowed; }
+  .ult-btn.ready { border-color: #ffd166; background: linear-gradient(180deg,#ffcf5e,#f28c28); color: #4a2703; animation: ultpulse .7s ease-in-out infinite alternate; }
+  .ult-btn.ready .ult-sub { color: #7a4a05; }
+  @keyframes ultpulse { from { transform: scale(1); box-shadow: 0 0 0 rgba(255,190,60,0); } to { transform: scale(1.045); box-shadow: 0 0 22px rgba(255,190,60,.75); } }
+
+  .toast {
+    position: absolute; right: 6px; top: 4px; transform: translateY(-8px); z-index: 8;
+    background: rgba(20,16,10,.93); border: 2px solid #ffd166; color: #ffe9b8;
+    font-weight: 900; font-size: 12.5px; line-height: 1.4; border-radius: 14px; padding: 6px 12px;
+    opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; max-width: 52%;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+  .float-layer { position: absolute; inset: 0; pointer-events: none; z-index: 9; overflow: hidden; }
+  .float-txt {
+    position: absolute; font-family: "Baloo 2", "Noto Sans TC", sans-serif; font-weight: 800;
+    font-size: clamp(20px, 3.6vh, 32px); text-shadow: 0 3px 0 rgba(0,0,0,.55); white-space: nowrap;
+    animation: floatup 1.15s ease-out forwards;
+  }
+  .float-txt.dmg { color: #ff7b6b; }
+  .float-txt.heal { color: #8bf0a4; }
+  .float-txt.info { color: #ffd166; font-size: clamp(15px, 2.4vh, 20px); }
+  @keyframes floatup { 0% { opacity: 0; transform: translateY(12px) scale(.7); } 18% { opacity: 1; transform: translateY(0) scale(1.15); } 100% { opacity: 0; transform: translateY(-58px) scale(1); } }
+
+  .freeze-overlay {
+    position: absolute; inset: 0; z-index: 7; border-radius: 16px;
+    background: linear-gradient(180deg, rgba(150,220,255,.5), rgba(70,150,220,.55));
+    backdrop-filter: blur(1.5px);
+    display: none; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    color: #083a5c; font-weight: 900; text-align: center;
+  }
+  .freeze-overlay.on { display: flex; }
+  .freeze-overlay svg { width: 54px; height: 54px; animation: spinSlow 5s linear infinite; }
+  @keyframes spinSlow { to { transform: rotate(360deg); } }
+  .freeze-overlay .fz-t { font-size: clamp(17px, 2.8vh, 24px); }
+  .freeze-overlay .fz-s { font-family: "Baloo 2", sans-serif; font-size: clamp(22px, 4vh, 36px); }
+
+  .panel.door-open { animation: doorGlow 1s ease; }
+  @keyframes doorGlow { 0% { filter: brightness(1); } 40% { filter: brightness(1.7); } 100% { filter: brightness(1.15); } }
+  .panel.ko .fighter .art { transform: rotate(-14deg) translateY(10px); filter: grayscale(.7); }
+
+  #fxLayer { position: fixed; inset: 0; pointer-events: none; z-index: 40; }
+  .projectile { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.5)); }
+  .projectile svg { width: 100%; height: 100%; display: block; }
+  .projectile.ult { width: 84px; height: 84px; margin: -42px 0 0 -42px; }
+
+  /* countdown */
+  #countdown {
+    position: fixed; inset: 0; z-index: 50; display: grid; place-items: center;
+    background: rgba(12,10,6,.55); pointer-events: none;
+  }
+  #countdown .cd-num {
+    font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: clamp(90px, 22vh, 190px); color: #ffd166;
+    text-shadow: 0 8px 0 rgba(0,0,0,.45), 0 0 60px rgba(255,180,60,.6);
+    animation: cdpop .8s ease both;
+  }
+  @keyframes cdpop { 0% { transform: scale(2.1); opacity: 0; } 30% { transform: scale(1); opacity: 1; } 80% { opacity: 1; } 100% { transform: scale(.85); opacity: 0; } }
+
+  /* overlays */
+  .overlay {
+    position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px;
+    background: rgba(10,8,5,.72); overflow-y: auto;
+  }
+  .card {
+    width: min(560px, 100%); max-height: calc(100dvh - 32px); overflow-y: auto;
+    background: linear-gradient(180deg, #fffaf0, #f7ead2); color: #33302a;
+    border-radius: 24px; border: 4px solid #e8c97e; padding: 22px 24px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.55); text-align: center;
+  }
+  .card h2 { margin: 0 0 10px; font-size: clamp(22px, 4vh, 30px); font-weight: 900; }
+  .card .rules { text-align: left; font-weight: 700; line-height: 1.75; font-size: 15px; margin: 0 0 16px; padding-left: 22px; }
+  .card .rules b { color: #b96f12; }
+  .win-art { width: clamp(110px, 20vh, 160px); height: clamp(110px, 20vh, 160px); margin: 0 auto; }
+  .win-art svg { width: 100%; height: 100%; display: block; }
+  .win-title { font-size: clamp(26px, 5vh, 40px); font-weight: 900; margin: 4px 0 2px; }
+  .win-reason { font-weight: 800; color: #8a6a35; margin-bottom: 14px; }
+  .score-table { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-weight: 800; }
+  .score-table th, .score-table td { padding: 8px 5px; border-bottom: 2px solid #e8d9b8; font-size: 14.5px; white-space: nowrap; }
+  .score-table td:first-child { white-space: normal; }
+  .score-table th { color: #8a6a35; font-size: 13px; letter-spacing: .06em; }
+  .score-table .winner-row td { background: #fff0c4; }
+  .score-table .big { font-family: "Baloo 2", sans-serif; font-size: 22px; font-weight: 800; }
+  .card-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .primary-btn {
+    border: none; border-radius: 999px; padding: 12px 34px; font-size: 18px; font-weight: 900; color: #3a2405;
+    background: linear-gradient(180deg,#ffe08a,#ffb340); box-shadow: 0 5px 0 #b96f12;
+  }
+  .primary-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #b96f12; }
+  .secondary-btn {
+    border-radius: 999px; padding: 12px 26px; font-size: 16px; font-weight: 900; color: #7a5a20;
+    background: #fff; border: 3px solid #e8c97e;
+  }
+  #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 70; }
+
+  /* portrait / narrow: stack panels top-bottom */
+  @media (max-aspect-ratio: 1/1), (max-width: 720px) {
+    #gameScreen { grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(0,1fr) 48px minmax(0,1fr); }
+    .spine { flex-direction: row; border: none; border-top: 2px solid rgba(255,255,255,.12); border-bottom: 2px solid rgba(255,255,255,.12); gap: 18px; }
+    .vs-badge { width: 42px; height: 42px; font-size: 16px; }
+    .sel-split { grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(0,1fr) minmax(0,1fr); gap: 10px; }
+    .fighter { width: 62px; }
+    .buff-row { position: absolute; bottom: -4px; left: 50%; transform: translateX(-50%); white-space: nowrap; z-index: 2; }
+    .bubble { padding: 8px 12px; }
+    .bubble::before { display: none; }
+    .panel { gap: 6px; }
+    .match-btn { min-height: 36px; }
+    .match-col { gap: 6px; }
+    .sel-head h1 { font-size: 19px; white-space: nowrap; }
+    .sel-head > div:first-child { min-width: 0; }
+    .ghost-btn { padding: 6px 10px; font-size: 13px; }
+    .sel-head .sub { display: none; }
+    .sel-panel { padding: 9px; gap: 8px; }
+    .char-card { padding: 6px 8px; gap: 7px; }
+    .char-card .art { width: 46px; height: 46px; }
+    .char-card .cname { font-size: 15px; }
+    .char-card .catk { font-size: 11px; }
+    .char-card .cult { font-size: 10.5px; }
+    .p-charname { display: none; }
+    .stat-chip .lbl { display: none; }
+    .level-badge { font-size: 12px; padding: 2px 8px; }
+    .stat-chip { font-size: 12.5px; }
+    .stats-top { gap: 6px; }
+  }
+  /* short screens: hide key row, tighten */
+  @media (max-height: 860px) {
+    .keys { display: none; }
+  }
+  @media (max-height: 560px) {
+    .fighter { width: 58px; }
+    .buff-row { display: none; }
+    .q-text { font-size: 14.5px; }
+    .opt-btn { min-height: 42px; font-size: 13.5px; padding: 5px 9px; }
+    .match-btn { min-height: 34px; font-size: 12.5px; }
+    .item-btn, .ult-btn { min-height: 42px; }
+    .panel { gap: 5px; padding-top: 6px; }
+    .char-card .cult { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fighter.bob .art, .ult-btn.ready, .opt-btn.peek, .match-btn.peek, .pw-btn.peek, .freeze-overlay svg { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== SELECT ===== -->
+<section id="selectScreen">
+  <div class="sel-head">
+    <div>
+      <h1>大地的奧秘 <span class="pk">雙人 PK</span> 闖關</h1>
+      <div class="sub">岩石・礦物・河流 — 解開 10 道關卡，拼出密碼打開大地之門！</div>
+    </div>
+    <div class="head-btns">
+      <button class="ghost-btn" id="rulesBtn" type="button">玩法</button>
+      <button class="ghost-btn mute-btn" type="button" aria-label="音效開關"></button>
+    </div>
+  </div>
+  <div class="sel-split">
+    <div class="sel-panel" data-team="A">
+      <div class="team-row">
+        <span class="team-dot"></span>
+        <label for="nameA">藍隊隊名</label>
+        <input id="nameA" maxlength="6" value="藍隊" autocomplete="off">
+      </div>
+      <div class="char-grid" id="charGridA"></div>
+    </div>
+    <div class="sel-panel" data-team="B">
+      <div class="team-row">
+        <span class="team-dot"></span>
+        <label for="nameB">紅隊隊名</label>
+        <input id="nameB" maxlength="6" value="紅隊" autocomplete="off">
+      </div>
+      <div class="char-grid" id="charGridB"></div>
+    </div>
+  </div>
+  <div class="sel-foot">
+    <button id="startBtn" type="button" disabled>開始 PK</button>
+    <div class="sel-hint" id="selHint">兩隊各選一位大地角色，就可以開始對戰！</div>
+  </div>
+</section>
+
+<!-- ===== GAME ===== -->
+<section id="gameScreen" class="hidden">
+  <div class="panel" data-team="A" id="panelA"></div>
+  <div class="spine">
+    <button class="spine-btn mute-btn" type="button" aria-label="音效開關"></button>
+    <div class="vs-badge">VS</div>
+    <button class="spine-btn" id="quitBtn" type="button" aria-label="回到選角"></button>
+  </div>
+  <div class="panel" data-team="B" id="panelB"></div>
+</section>
+
+<div id="fxLayer"></div>
+<div id="countdown" class="hidden"><div class="cd-num" id="cdNum">3</div></div>
+<canvas id="confetti" class="hidden"></canvas>
+
+<!-- ===== RULES ===== -->
+<div class="overlay hidden" id="rulesOverlay">
+  <div class="card">
+    <h2>玩法說明</h2>
+    <ul class="rules">
+      <li>兩隊在<b>同一個畫面</b>同時答題競速，各自闖自己的關卡。</li>
+      <li>共 <b>10 關</b>：選擇題與配對題交錯出現，每過一關解鎖密碼的一個字。</li>
+      <li>答對就<b>攻擊對手</b>（選擇題 -12 HP，配對每組 -3 HP），連續答對有連擊加成；答錯自己 <b>-5 HP</b>。</li>
+      <li>答對累積<b>能量</b>，集滿 100 點可施放角色絕招。</li>
+      <li>道具卡：<b>冰凍</b>凍住對手、<b>護盾</b>擋下一次攻擊、<b>雙倍</b>下一次攻擊傷害加倍、<b>偷看</b>提示正確答案。過關會隨機獲得。</li>
+      <li>10 關全過後，把解鎖的 10 個字<b>依正確順序</b>點出來開門；先開門或先把對手打到 0 HP 的隊伍獲勝！</li>
+    </ul>
+    <div class="card-btns"><button class="primary-btn" id="rulesClose" type="button">知道了</button></div>
+  </div>
+</div>
+
+<!-- ===== VICTORY ===== -->
+<div class="overlay hidden" id="victoryOverlay">
+  <div class="card">
+    <div class="win-art" id="winArt"></div>
+    <div class="win-title" id="winTitle"></div>
+    <div class="win-reason" id="winReason"></div>
+    <table class="score-table" id="scoreTable"></table>
+    <div class="card-btns">
+      <button class="primary-btn" id="againBtn" type="button">再玩一次</button>
+      <button class="secondary-btn" id="reselectBtn" type="button">重新選角</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ================= DATA ================= */
+var PASSWORD = "流水會侵蝕搬運和堆積"; // 10 chars, one per level
+
+var CHARACTERS = [
+  { id:"rock", name:"岩石巨人", atk:"投擲巨石", ultName:"隕石重擊", ultDesc:"絕招：造成 26 點傷害", color:"#9aa3ad" },
+  { id:"river", name:"河流精靈", atk:"水流衝擊", ultName:"洪流漩渦", ultDesc:"絕招：16 傷害＋凍結對手 3 秒", color:"#4fc3e8" },
+  { id:"volcano", name:"火山怪", atk:"熔岩彈", ultName:"熔岩爆發", ultDesc:"絕招：20 傷害＋獲得護盾", color:"#f07f3c" },
+  { id:"fossil", name:"化石龍", atk:"化石骨刺", ultName:"時光咆哮", ultDesc:"絕招：16 傷害＋回復 14 HP", color:"#e8d9ae" }
+];
+
+/* MCQ bank: [question, correct, wrong1, wrong2, wrong3, explanation] */
+var QUESTIONS = [
+  ["河流上游水流湍急，最主要的作用是什麼？","侵蝕","堆積","蒸發","凝結","上游流速快，流水不斷向下侵蝕河床。"],
+  ["河流下游流速變慢，泥沙慢慢沉下來，這叫做什麼作用？","堆積","侵蝕","風化","搬運","流速變慢時，流水帶不動泥沙，就堆積下來。"],
+  ["「搬運作用」是指流水做了什麼事？","把泥沙和石塊帶往下游","把河水變成水蒸氣","把岩石變成礦物","讓河水結冰","流水會把侵蝕下來的泥沙石塊搬運到下游。"],
+  ["河流彎道的外側，水流較快，會發生什麼事？","侵蝕河岸，岸邊較陡","堆積泥沙，岸邊較緩","河水停止流動","形成化石","彎道外側水流快、侵蝕強，河岸陡峭。"],
+  ["河流彎道的內側，水流較慢，常會出現什麼？","泥沙堆積，坡度較緩","河岸被沖成峭壁","瀑布","溫泉","彎道內側水流慢，泥沙容易堆積。"],
+  ["河道中間的沙洲是怎麼形成的？","泥沙在河中堆積而成","火山噴發形成","海浪沖上來的","岩石變質而成","流速變慢時泥沙堆積，就形成沙洲。"],
+  ["峽谷和瀑布的形成，主要和流水的哪種作用有關？","侵蝕作用","堆積作用","蒸發作用","凝固作用","流水長期侵蝕岩石，形成峽谷與瀑布。"],
+  ["岩漿或熔岩冷卻凝固後形成的岩石，叫做什麼？","火成岩","沉積岩","變質岩","化石岩","火成岩是由岩漿冷卻凝固形成的。"],
+  ["花崗岩屬於哪一類岩石？","火成岩","沉積岩","變質岩","土壤","花崗岩是岩漿在地下慢慢冷卻形成的火成岩。"],
+  ["砂岩是由砂石一層層沉積、壓密形成的，它屬於哪一類？","沉積岩","火成岩","變質岩","礦物","沉積岩由沉積物壓密、膠結形成。"],
+  ["大理岩是由石灰岩受到高溫高壓改變而成的，它屬於哪一類？","變質岩","火成岩","沉積岩","化石","岩石受熱受壓改變性質，成為變質岩。"],
+  ["哪一類岩石最容易發現化石？","沉積岩","火成岩","變質岩","花崗岩","生物遺骸被沉積物掩埋，化石多在沉積岩中。"],
+  ["沉積岩常常可以看見什麼特徵？","一層一層的層理","許多氣孔","金屬光澤","磁性","沉積物一層層堆積，形成明顯層理。"],
+  ["玄武岩的礦物顆粒很小，主要是因為什麼？","熔岩流出地表快速冷卻","在地下慢慢冷卻","被流水搬運很久","受到高壓變質","冷卻越快，礦物顆粒越小。"],
+  ["花崗岩的礦物顆粒大又明顯，主要是因為什麼？","岩漿在地下慢慢冷卻","熔岩快速冷卻","泥沙堆積壓密","被風吹日曬","慢慢冷卻，礦物有時間長成大顆粒。"],
+  ["頁岩受到擠壓變質後，會變成什麼岩石？","板岩","大理岩","花崗岩","砂岩","頁岩變質成板岩，石灰岩變質成大理岩。"],
+  ["要比較兩種礦物哪個比較硬，可以用什麼方法？","互相刮劃，看誰留下痕跡","聞一聞味道","放進水裡看會不會浮","量一量長度","硬度是抵抗刮劃的能力，可用刮劃測試。"],
+  ["下列哪一種礦物最軟，硬度最低？","滑石","石英","方解石","鑽石","滑石很軟，用指甲就能刮出痕跡。"],
+  ["石英和方解石互相刮劃，結果會如何？","石英較硬，能刮傷方解石","方解石較硬，能刮傷石英","兩者一樣硬","兩者都會碎掉","石英硬度比方解石高。"],
+  ["礦物在條痕板上劃過留下的粉末顏色，叫做什麼？","條痕","光澤","硬度","結晶","條痕是礦物粉末的顏色，是辨認礦物的方法之一。"],
+  ["觀察礦物表面反光的樣子，是在看礦物的什麼特性？","光澤","條痕","硬度","重量","光澤分為金屬光澤和非金屬光澤等。"],
+  ["哪一種礦物滴上稀鹽酸會冒泡泡？","方解石","石英","滑石","磁鐵礦","方解石遇稀鹽酸會產生氣泡。"],
+  ["哪一種礦物能被磁鐵吸引？","磁鐵礦","石英","方解石","滑石","磁鐵礦具有磁性，能被磁鐵吸引。"],
+  ["化石是怎麼形成的？","古生物遺骸或痕跡被沉積物掩埋，長時間形成","岩石被火燒出來的","礦物結晶長成的","流水沖出來的圖案","遺骸被掩埋後，經過漫長時間形成化石。"],
+  ["土壤主要是由什麼組成的？","岩石風化碎屑、腐植質、水和空氣","只有沙子","只有水","塑膠和玻璃","土壤包含礦物碎屑、腐植質、水與空氣。"],
+  ["土壤中哪一種成分能讓植物長得好、使土壤肥沃？","腐植質","小石子","空氣","鹽分","腐植質是動植物遺體分解成的養分。"],
+  ["河流流出山谷口時，泥沙堆積成扇形地形，叫做什麼？","沖積扇","三角洲","沙洲","峽谷","出山口流速變慢，泥沙堆積成沖積扇。"],
+  ["河流在出海口堆積泥沙形成的地形，叫做什麼？","三角洲","沖積扇","瀑布","河階","河口流速最慢，泥沙堆積成三角洲。"],
+  ["岩石受到風吹、日曬、雨淋，慢慢破碎，這叫做什麼作用？","風化作用","搬運作用","堆積作用","凝固作用","風化作用讓岩石破碎，進一步形成土壤。"],
+  ["砂土和黏土相比，哪一種透水比較快？","砂土，顆粒較大","黏土，顆粒較小","兩者一樣快","都不透水","砂土顆粒大、空隙大，透水較快。"]
+];
+
+/* Matching sets: title + 4 pairs [term, match] */
+var MATCH_SETS = [
+  { title:"岩石與成因", pairs:[
+    ["花崗岩","岩漿在地下慢慢冷卻"],
+    ["砂岩","砂石沉積、壓密形成"],
+    ["大理岩","石灰岩受熱變質"],
+    ["玄武岩","熔岩流出地表快速冷卻"]
+  ]},
+  { title:"礦物與特性", pairs:[
+    ["滑石","硬度最低、很軟"],
+    ["石英","硬度高、能刮傷玻璃"],
+    ["方解石","遇稀鹽酸會冒泡"],
+    ["磁鐵礦","能被磁鐵吸引"]
+  ]},
+  { title:"流水作用與結果", pairs:[
+    ["上游侵蝕","切出 V 形山谷"],
+    ["中游搬運","砂石被帶往下游"],
+    ["下游堆積","形成沖積平原"],
+    ["彎道外側侵蝕","河岸陡峭、水較深"]
+  ]},
+  { title:"名詞與說明", pairs:[
+    ["條痕","礦物粉末的顏色"],
+    ["硬度","抵抗刮劃的能力"],
+    ["化石","古生物的遺骸或痕跡"],
+    ["腐植質","動植物遺體分解的養分"]
+  ]},
+  { title:"河流地形", pairs:[
+    ["沙洲","泥沙在河道中堆積"],
+    ["沖積扇","河流出山口堆積成扇形"],
+    ["三角洲","河口泥沙堆積"],
+    ["峽谷","流水長期向下侵蝕"]
+  ]},
+  { title:"岩石小檔案", pairs:[
+    ["石灰岩","沉積岩，常含化石"],
+    ["片麻岩","變質岩，有條紋狀紋理"],
+    ["礫岩","沉積岩，含圓形礫石"],
+    ["黑曜岩","火成岩，像黑色玻璃"]
+  ]}
+];
+
+var ITEMS = {
+  freeze:{ name:"冰凍", desc:"凍住對手 4 秒" },
+  shield:{ name:"護盾", desc:"擋下一次攻擊" },
+  double:{ name:"雙倍", desc:"下一次攻擊傷害 ×2" },
+  peek:{ name:"偷看", desc:"提示正確答案" }
+};
+var ITEM_KEYS = ["freeze","shield","double","peek"];
+
+/* ================= ICONS & CHARACTER ART ================= */
+function icon(name, color){
+  var c = color || "currentColor";
+  var paths = {
+    key:'<circle cx="8" cy="14" r="5" fill="none" stroke="'+c+'" stroke-width="2.4"/><path d="M11.5 10.5 L20 2 M16 6 l3.5 3.5 M13 9 l3 3" stroke="'+c+'" stroke-width="2.4" fill="none" stroke-linecap="round"/>',
+    heart:'<path d="M12 20.5 C6 16 3 12.6 3 9.2 C3 6.2 5.2 4 8 4 C9.8 4 11.2 5 12 6.4 C12.8 5 14.2 4 16 4 C18.8 4 21 6.2 21 9.2 C21 12.6 18 16 12 20.5Z" fill="#ff6b6b"/>',
+    bolt:'<path d="M13 2 L4.5 13.5 H11 L9.5 22 L19 10 H12.5 Z" fill="#ffd166"/>',
+    clock:'<circle cx="12" cy="12" r="9" fill="none" stroke="'+c+'" stroke-width="2.2"/><path d="M12 7 v5 l3.5 2" stroke="'+c+'" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
+    star:'<path d="M12 2.5 l2.9 6 6.6.9 -4.8 4.6 1.2 6.5 L12 17.4 6.1 20.5 7.3 14 2.5 9.4 9.1 8.5Z" fill="#ffd166"/>',
+    snow:'<g stroke="#7fd4ff" stroke-width="2.4" stroke-linecap="round"><path d="M12 2 v20 M3.5 7 l17 10 M20.5 7 l-17 10"/><path d="M12 2 l-3 3 M12 2 l3 3 M12 22 l-3-3 M12 22 l3-3"/></g>',
+    shield:'<path d="M12 2.5 L20 5.5 V11 C20 16.5 16.6 20 12 21.8 C7.4 20 4 16.5 4 11 V5.5Z" fill="#7fd4ff" stroke="#dff4ff" stroke-width="1.6"/><path d="M8.5 11.5 l2.5 2.5 4.5-5" stroke="#083a5c" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+    eye:'<path d="M2.5 12 C5.5 6.5 8.7 4.5 12 4.5 C15.3 4.5 18.5 6.5 21.5 12 C18.5 17.5 15.3 19.5 12 19.5 C8.7 19.5 5.5 17.5 2.5 12Z" fill="none" stroke="#ffd166" stroke-width="2.2"/><circle cx="12" cy="12" r="3.4" fill="#ffd166"/>',
+    x2:'<text x="12" y="17.5" text-anchor="middle" font-size="14" font-weight="900" fill="#ffb37f" font-family="Baloo 2, sans-serif">×2</text>',
+    sound:'<path d="M4 9.5 v5 h3.5 L13 19 V5 L7.5 9.5Z" fill="'+c+'"/><path d="M16 9 a4.2 4.2 0 0 1 0 6 M18.5 6.5 a8 8 0 0 1 0 11" stroke="'+c+'" stroke-width="2.1" fill="none" stroke-linecap="round"/>',
+    mute:'<path d="M4 9.5 v5 h3.5 L13 19 V5 L7.5 9.5Z" fill="'+c+'"/><path d="M16 9.5 l5.5 5.5 M21.5 9.5 L16 15" stroke="'+c+'" stroke-width="2.2" stroke-linecap="round"/>',
+    home:'<path d="M4 11 L12 3.5 L20 11 M6.5 9.5 V20.5 H17.5 V9.5" stroke="'+c+'" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+  };
+  return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (paths[name]||"") + '</svg>';
+}
+
+var uidCounter = 0;
+function charSVG(id){
+  uidCounter++;
+  var u = "g" + uidCounter;
+  if (id === "rock") return '<svg viewBox="0 0 120 120" aria-hidden="true">'
+    + '<defs><linearGradient id="'+u+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8c0c9"/><stop offset="1" stop-color="#6e7885"/></linearGradient></defs>'
+    + '<path d="M18 78 L6 58 L20 50 L30 66 L28 84Z" fill="#7d8794"/><path d="M102 78 L114 58 L100 50 L90 66 L92 84Z" fill="#7d8794"/>'
+    + '<circle cx="13" cy="52" r="11" fill="#8d97a3"/><circle cx="107" cy="52" r="11" fill="#8d97a3"/>'
+    + '<path d="M32 112 L28 62 L40 30 L66 18 L92 34 L94 74 L88 112Z" fill="url(#'+u+')" stroke="#525c66" stroke-width="3" stroke-linejoin="round"/>'
+    + '<path d="M40 30 L58 52 L46 74 M92 34 L74 56 L84 84" stroke="#5d6773" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+    + '<path d="M40 30 L52 20 L58 30 L48 38Z" fill="#7fae5a"/><circle cx="50" cy="26" r="4" fill="#8fbf6a"/><circle cx="84" cy="30" r="3.4" fill="#8fbf6a"/>'
+    + '<circle cx="52" cy="58" r="5.5" fill="#fff"/><circle cx="74" cy="58" r="5.5" fill="#fff"/>'
+    + '<circle cx="53" cy="59" r="2.8" fill="#26303a"/><circle cx="75" cy="59" r="2.8" fill="#26303a"/>'
+    + '<path d="M44 48 l14 4 M82 48 l-14 4" stroke="#454f59" stroke-width="4" stroke-linecap="round"/>'
+    + '<path d="M52 78 q11 8 22 0" stroke="#39424c" stroke-width="4" fill="none" stroke-linecap="round"/>'
+    + '<path d="M54 80 l4 7 4-6 4 6 4-7" fill="#e8edf1"/>'
+    + '<ellipse cx="42" cy="112" rx="13" ry="6" fill="#5d6773"/><ellipse cx="82" cy="112" rx="13" ry="6" fill="#5d6773"/></svg>';
+  if (id === "river") return '<svg viewBox="0 0 120 120" aria-hidden="true">'
+    + '<defs><linearGradient id="'+u+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fe0ff"/><stop offset="1" stop-color="#1e7fc4"/></linearGradient></defs>'
+    + '<path d="M26 74 Q8 66 10 50 Q24 54 30 62Z" fill="#35a7d8"/><path d="M94 74 Q112 66 110 50 Q96 54 90 62Z" fill="#35a7d8"/>'
+    + '<path d="M60 8 C60 8 30 44 30 72 C30 94 43 108 60 108 C77 108 90 94 90 72 C90 44 60 8 60 8Z" fill="url(#'+u+')" stroke="#14608f" stroke-width="3"/>'
+    + '<path d="M42 30 C38 42 36 52 37 62" stroke="#d8f4ff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".75"/>'
+    + '<circle cx="48" cy="66" r="6" fill="#fff"/><circle cx="72" cy="66" r="6" fill="#fff"/>'
+    + '<circle cx="49" cy="67" r="3" fill="#0d3a56"/><circle cx="73" cy="67" r="3" fill="#0d3a56"/>'
+    + '<circle cx="50" cy="65.6" r="1.1" fill="#fff"/><circle cx="74" cy="65.6" r="1.1" fill="#fff"/>'
+    + '<path d="M52 82 q8 7 16 0" stroke="#0d3a56" stroke-width="3.6" fill="none" stroke-linecap="round"/>'
+    + '<circle cx="40" cy="78" r="5" fill="#ffb3c8" opacity=".85"/><circle cx="80" cy="78" r="5" fill="#ffb3c8" opacity=".85"/>'
+    + '<circle cx="34" cy="96" r="4" fill="#c9efff" opacity=".9"/><circle cx="86" cy="92" r="5" fill="#c9efff" opacity=".9"/><circle cx="78" cy="102" r="3.2" fill="#c9efff" opacity=".9"/>'
+    + '<path d="M18 112 q10-8 21 0 q10 8 21 0 q10-8 21 0 q10 8 21 0" stroke="#35a7d8" stroke-width="5" fill="none" stroke-linecap="round"/></svg>';
+  if (id === "volcano") return '<svg viewBox="0 0 120 120" aria-hidden="true">'
+    + '<defs><linearGradient id="'+u+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a3b"/><stop offset="1" stop-color="#5c3a24"/></linearGradient></defs>'
+    + '<circle cx="48" cy="12" r="8" fill="#cfd6dc" opacity=".9"/><circle cx="64" cy="7" r="10" fill="#e3e9ee" opacity=".95"/><circle cx="78" cy="14" r="7" fill="#cfd6dc" opacity=".9"/>'
+    + '<path d="M24 84 L12 66 L26 58 L34 74Z" fill="#6e452a"/><path d="M96 84 L108 66 L94 58 L86 74Z" fill="#6e452a"/>'
+    + '<circle cx="15" cy="60" r="9" fill="#7d4f30"/><circle cx="105" cy="60" r="9" fill="#7d4f30"/>'
+    + '<path d="M38 26 L82 26 L102 112 L18 112Z" fill="url(#'+u+')" stroke="#452a17" stroke-width="3" stroke-linejoin="round"/>'
+    + '<ellipse cx="60" cy="27" rx="22" ry="7" fill="#3a2413"/><ellipse cx="60" cy="26" rx="17" ry="5" fill="#ff7a2e"/>'
+    + '<path d="M44 30 q2 16-3 26 q8 2 9-8 q1-10 2-16Z" fill="#ff8a3c"/><path d="M72 30 q4 20 0 34 q9 0 8-14 q-1-12-3-18Z" fill="#ff6a1e"/>'
+    + '<path d="M56 32 q1 12-2 20 q7 1 8-8 q0-8 1-12Z" fill="#ffb340"/>'
+    + '<circle cx="48" cy="66" r="6" fill="#fff"/><circle cx="74" cy="66" r="6" fill="#fff"/>'
+    + '<circle cx="49" cy="67" r="3" fill="#33190a"/><circle cx="75" cy="67" r="3" fill="#33190a"/>'
+    + '<path d="M40 56 l14 5 M82 56 l-14 5" stroke="#33190a" stroke-width="4" stroke-linecap="round"/>'
+    + '<path d="M48 88 q13-8 26 0 q-3 10-13 10 q-10 0-13-10Z" fill="#33190a"/>'
+    + '<path d="M52 86 l4 7 4-6 4 6 4-7" fill="#fff3d6"/>'
+    + '<path d="M30 104 q8-6 15 0 M76 104 q8-6 15 0" stroke="#ff8a3c" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg>';
+  /* fossil dragon */
+  return '<svg viewBox="0 0 120 120" aria-hidden="true">'
+    + '<defs><linearGradient id="'+u+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2e3bc"/><stop offset="1" stop-color="#d3b878"/></linearGradient></defs>'
+    + '<path d="M96 92 Q116 88 114 70 Q104 78 94 78Z" fill="#c9a95e"/>'
+    + '<circle cx="60" cy="46" r="34" fill="#e6d29a" stroke="#b08d45" stroke-width="3"/>'
+    + '<path d="M34 30 l-6-12 13 5Z M60 16 l0-13 9 11Z M86 30 l6-12-13 5Z" fill="#f7efdb" stroke="#b08d45" stroke-width="2" stroke-linejoin="round"/>'
+    + '<ellipse cx="60" cy="92" rx="30" ry="22" fill="url(#'+u+')" stroke="#b08d45" stroke-width="3"/>'
+    + '<path d="M60 78 a13 13 0 1 1-13 13 a9 9 0 1 0 9-9 a5.5 5.5 0 1 1-5.5 5.5" fill="none" stroke="#a67c3a" stroke-width="3.4" stroke-linecap="round"/>'
+    + '<ellipse cx="60" cy="50" rx="22" ry="20" fill="url(#'+u+')" stroke="#b08d45" stroke-width="3"/>'
+    + '<path d="M60 34 l-5-13 12 2Z" fill="#f7efdb" stroke="#b08d45" stroke-width="2" stroke-linejoin="round"/>'
+    + '<circle cx="51" cy="48" r="5" fill="#fff"/><circle cx="69" cy="48" r="5" fill="#fff"/>'
+    + '<circle cx="52" cy="49" r="2.6" fill="#4a3410"/><circle cx="70" cy="49" r="2.6" fill="#4a3410"/>'
+    + '<ellipse cx="60" cy="61" rx="9" ry="6.5" fill="#e6d29a"/>'
+    + '<circle cx="56.5" cy="60" r="1.7" fill="#8a6a30"/><circle cx="63.5" cy="60" r="1.7" fill="#8a6a30"/>'
+    + '<path d="M53 67 q7 5 14 0" stroke="#8a6a30" stroke-width="3" fill="none" stroke-linecap="round"/>'
+    + '<path d="M34 84 q-12 2-14 12 M86 84 q12 2 14 12" stroke="#c9a95e" stroke-width="9" fill="none" stroke-linecap="round"/>'
+    + '<ellipse cx="42" cy="112" rx="12" ry="5.5" fill="#b08d45"/><ellipse cx="78" cy="112" rx="12" ry="5.5" fill="#b08d45"/></svg>';
+}
+
+function projectileSVG(charId, ult){
+  if (charId === "river") return '<svg viewBox="0 0 60 60"><path d="M30 4 C30 4 12 28 12 40 a18 16 0 0 0 36 0 C48 28 30 4 30 4Z" fill="#35a7d8" stroke="#bfeaff" stroke-width="3"/><circle cx="24" cy="38" r="4" fill="#d8f4ff"/></svg>';
+  if (charId === "volcano") return '<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="19" fill="#ff7a2e" stroke="#ffd166" stroke-width="3"/><path d="M16 24 q8-8 16-2 M22 40 q10 6 20-2" stroke="#c33d00" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M30 4 q4 8 0 13 q-5-5 0-13Z" fill="#ffb340"/></svg>';
+  if (charId === "fossil") return '<svg viewBox="0 0 60 60"><path d="M30 8 a22 22 0 1 1-22 22 a15 15 0 1 0 15-15 a9 9 0 1 1-9 9" fill="none" stroke="#e8d9ae" stroke-width="7" stroke-linecap="round"/></svg>';
+  return '<svg viewBox="0 0 60 60"><path d="M14 44 L10 24 L26 10 L46 14 L52 34 L40 50 L20 52Z" fill="#8d97a3" stroke="#525c66" stroke-width="3" stroke-linejoin="round"/><path d="M26 10 L32 28 L22 42 M46 14 L36 30" stroke="#5d6773" stroke-width="2.6" fill="none"/></svg>';
+}
+
+/* ================= SOUND ================= */
+var audioCtx = null, muted = false;
+function ensureAudio(){
+  if (!audioCtx) { try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){} }
+  if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+}
+function tone(freq, dur, type, delay, vol, slideTo){
+  if (muted || !audioCtx) return;
+  var t = audioCtx.currentTime + (delay || 0);
+  var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.type = type || "sine"; o.frequency.setValueAtTime(freq, t);
+  if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+  g.gain.setValueAtTime(vol || 0.16, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  o.connect(g); g.connect(audioCtx.destination);
+  o.start(t); o.stop(t + dur + 0.02);
+}
+var SFX = {
+  click:function(){ tone(660,.07,"triangle",0,.12); },
+  pick:function(){ tone(520,.09,"triangle",0,.14); tone(780,.12,"triangle",.07,.14); },
+  correct:function(){ tone(659,.12,"triangle",0,.16); tone(880,.14,"triangle",.09,.16); tone(1175,.2,"triangle",.18,.15); },
+  pair:function(){ tone(784,.1,"triangle",0,.14); tone(1047,.16,"triangle",.08,.14); },
+  wrong:function(){ tone(220,.25,"sawtooth",0,.1,140); },
+  hit:function(){ tone(180,.18,"square",0,.12,70); },
+  ult:function(){ tone(300,.5,"sawtooth",0,.12,1200); tone(1200,.35,"triangle",.32,.16,600); },
+  freeze:function(){ tone(1568,.3,"sine",0,.13,2093); tone(2093,.35,"sine",.12,.1,2637); },
+  shield:function(){ tone(523,.2,"sine",0,.14); tone(784,.3,"sine",.1,.12); },
+  item:function(){ tone(988,.1,"triangle",0,.14); tone(1319,.18,"triangle",.09,.14); },
+  key:function(){ tone(1319,.12,"triangle",0,.15); tone(1760,.22,"triangle",.1,.15); },
+  count:function(){ tone(440,.16,"square",0,.1); },
+  go:function(){ tone(880,.4,"square",0,.13); tone(1320,.45,"triangle",.05,.14); },
+  win:function(){ [523,659,784,1047,784,1047,1319].forEach(function(f,i){ tone(f,.28,"triangle",i*.16,.17); }); }
+};
+
+/* ================= STATE ================= */
+var MAX_HP = 180;
+var state = {
+  selection:{ A:null, B:null },
+  players:{}, questions:[], matchSets:[], itemRewards:[],
+  startedAt:0, elapsedMs:0, timerId:null, gameOver:false, locked:true, token:0
+};
+function $(id){ return document.getElementById(id); }
+function shuffle(arr){ var a=arr.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function charById(id){ for(var i=0;i<CHARACTERS.length;i++) if(CHARACTERS[i].id===id) return CHARACTERS[i]; return CHARACTERS[0]; }
+function fmtTime(ms){ var s=Math.floor(ms/1000); var m=Math.floor(s/60); s=s%60; return (m<10?"0":"")+m+":"+(s<10?"0":"")+s; }
+function levelType(idx){ if(idx>=10) return "password"; return (idx===2||idx===5||idx===8) ? "match" : "mcq"; }
+
+/* ================= SELECT SCREEN ================= */
+function renderCharGrid(team){
+  var grid = $("charGrid"+team);
+  grid.innerHTML = CHARACTERS.map(function(c){
+    return '<button type="button" class="char-card" data-team="'+team+'" data-char="'+c.id+'" aria-pressed="false">'
+      + '<span class="art">'+charSVG(c.id)+'</span>'
+      + '<span><span class="cname">'+c.name+'</span>'
+      + '<div class="catk">攻擊：'+c.atk+'</div>'
+      + '<div class="cult">'+c.ultName+' — '+c.ultDesc.replace("絕招：","")+'</div></span></button>';
+  }).join("");
+  grid.querySelectorAll(".char-card").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      ensureAudio(); SFX.pick();
+      state.selection[team] = btn.getAttribute("data-char");
+      grid.querySelectorAll(".char-card").forEach(function(b){
+        var on = b===btn; b.classList.toggle("picked", on); b.setAttribute("aria-pressed", on?"true":"false");
+      });
+      updateStartBtn();
+    });
+  });
+}
+function updateStartBtn(){
+  var ready = state.selection.A && state.selection.B;
+  $("startBtn").disabled = !ready;
+  $("selHint").textContent = ready
+    ? charById(state.selection.A).name + " VS " + charById(state.selection.B).name + "，準備開戰！"
+    : (!state.selection.A && !state.selection.B ? "兩隊各選一位大地角色，就可以開始對戰！"
+      : (!state.selection.A ? "等藍隊選角色…" : "等紅隊選角色…"));
+}
+function renderMuteBtns(){
+  document.querySelectorAll(".mute-btn").forEach(function(b){
+    b.innerHTML = icon(muted ? "mute" : "sound") + (b.classList.contains("ghost-btn") ? "<span>"+(muted?"靜音":"音效")+"</span>" : "");
+  });
+}
+
+/* ================= GAME SETUP ================= */
+function newPlayer(team, name, charId){
+  return {
+    team:team, name:name, charId:charId, hp:MAX_HP, energy:0, score:0,
+    streak:0, maxStreak:0, correct:0, wrong:0, level:0, keys:0,
+    shield:false, double:false, frozenUntil:0,
+    items:{ freeze:0, shield:0, double:0, peek:0 },
+    stageData:null, locked:false, pwIndex:0, finished:false
+  };
+}
+function opponent(p){ return state.players[p.team==="A" ? "B" : "A"]; }
+
+function panelHTML(p){
+  var c = charById(p.charId);
+  var keys = "";
+  for (var i=0;i<10;i++) keys += '<span class="key-chip" data-key="'+i+'">'+icon("key")+'</span>';
+  var items = ITEM_KEYS.map(function(k){
+    return '<button type="button" class="item-btn" data-action="item" data-item="'+k+'" aria-label="使用道具 '+ITEMS[k].name+'：'+ITEMS[k].desc+'">'
+      + icon(k==="freeze"?"snow":k==="shield"?"shield":k==="double"?"x2":"eye")
+      + '<span>'+ITEMS[k].name+'</span><span class="cnt">0</span></button>';
+  }).join("");
+  return ''
+  + '<div class="stats">'
+  +   '<div class="stats-top">'
+  +     '<span class="p-name">'+esc(p.name)+'</span><span class="p-charname">'+c.name+'</span>'
+  +     '<span class="level-badge" data-el="level">LEVEL 1/10</span>'
+  +     '<span class="stat-chip">'+icon("clock")+'<span><span class="lbl">TIME</span> <span data-el="time">00:00</span></span></span>'
+  +     '<span class="stat-chip">'+icon("star")+'<span><span class="lbl">SCORE</span> <span data-el="score">0</span></span></span>'
+  +   '</div>'
+  +   '<div class="bars">'
+  +     '<div class="bar-wrap">'+icon("heart")+'<div class="bar"><i class="hp-fill" data-el="hpbar" style="width:100%"></i></div><span class="bar-num" data-el="hpnum">'+MAX_HP+'</span></div>'
+  +     '<div class="bar-wrap" style="flex:.8">'+icon("bolt")+'<div class="bar"><i class="en-fill" data-el="enbar" style="width:0%"></i></div><span class="bar-num" data-el="ennum">0</span></div>'
+  +   '</div>'
+  +   '<div class="keys" data-el="keys">'+keys+'</div>'
+  + '</div>'
+  + '<div class="play-area">'
+  +   '<div class="arena">'
+  +     '<div class="fighter bob" data-el="fighter"><span class="shield-ring"></span><span class="streak-badge" data-el="streak"></span>'
+  +       '<div class="art">'+charSVG(p.charId)+'</div>'
+  +       '<div class="buff-row" data-el="buffs"></div>'
+  +     '</div>'
+  +     '<div class="bubble" data-el="bubble"></div>'
+  +   '</div>'
+  +   '<div class="stage" data-el="stage"></div>'
+  +   '<div class="toast" data-el="toast"></div>'
+  +   '<div class="freeze-overlay" data-el="freeze">'+icon("snow")+'<div class="fz-t">被凍住了！</div><div class="fz-s" data-el="freezeSec">4</div></div>'
+  + '</div>'
+  + '<div class="bottom-bar">'+items
+  +   '<button type="button" class="ult-btn" data-action="ult" disabled><span>'+c.ultName+'</span><span class="ult-sub" data-el="ultsub">能量 0/100</span></button>'
+  + '</div>'
+  + '<div class="float-layer" data-el="floats"></div>';
+}
+function el(p, name){ return $("panel"+p.team).querySelector('[data-el="'+name+'"]'); }
+
+function initGame(){
+  state.token++;
+  state.gameOver = false; state.locked = true;
+  state.questions = shuffle(QUESTIONS).slice(0,7);
+  state.matchSets = shuffle(MATCH_SETS).slice(0,3);
+  state.itemRewards = [0,1,2,3].map(function(){ return ITEM_KEYS[Math.floor(Math.random()*4)]; });
+  var nameA = ($("nameA").value || "藍隊").trim().slice(0,6) || "藍隊";
+  var nameB = ($("nameB").value || "紅隊").trim().slice(0,6) || "紅隊";
+  state.players = {
+    A: newPlayer("A", nameA, state.selection.A),
+    B: newPlayer("B", nameB, state.selection.B)
+  };
+  ["A","B"].forEach(function(t){
+    var p = state.players[t];
+    var panel = $("panel"+t);
+    panel.className = "panel"; panel.setAttribute("data-team", t);
+    panel.innerHTML = panelHTML(p);
+    p.items[state.itemRewards[0]]++;
+    setupStage(p);
+    renderStats(p); renderItems(p);
+  });
+  $("selectScreen").classList.add("hidden");
+  $("victoryOverlay").classList.add("hidden");
+  $("gameScreen").classList.remove("hidden");
+  countdown();
+}
+
+function countdown(){
+  var token = state.token;
+  var cd = $("countdown"), num = $("cdNum");
+  cd.classList.remove("hidden");
+  var seq = ["3","2","1","GO!"];
+  seq.forEach(function(s, i){
+    setTimeout(function(){
+      if (token !== state.token) return;
+      num.textContent = s;
+      num.style.animation = "none"; void num.offsetWidth; num.style.animation = "";
+      if (s === "GO!") SFX.go(); else SFX.count();
+    }, i*800);
+  });
+  setTimeout(function(){
+    if (token !== state.token) return;
+    cd.classList.add("hidden");
+    state.locked = false;
+    state.startedAt = Date.now(); state.elapsedMs = 0;
+    clearInterval(state.timerId);
+    state.timerId = setInterval(tick, 200);
+    tick();
+    ["A","B"].forEach(function(t){
+      toast(state.players[t], "獲得道具卡：" + ITEMS[state.itemRewards[0]].name);
+    });
+  }, seq.length*800);
+}
+
+function tick(){
+  if (state.gameOver) return;
+  state.elapsedMs += 200;
+  var now = Date.now();
+  ["A","B"].forEach(function(t){
+    var p = state.players[t];
+    el(p,"time").textContent = fmtTime(state.elapsedMs);
+    var remain = p.frozenUntil - now;
+    var ov = el(p,"freeze");
+    if (remain > 0){ ov.classList.add("on"); el(p,"freezeSec").textContent = Math.ceil(remain/1000); }
+    else ov.classList.remove("on");
+  });
+}
+
+/* ================= STAGE RENDERING ================= */
+function setupStage(p){
+  var type = levelType(p.level);
+  if (type === "mcq"){
+    var qIndex = [0,1,3,4,6,7,9].indexOf(p.level);
+    var q = state.questions[qIndex];
+    var opts = shuffle([0,1,2,3].map(function(i){ return { text:q[1+i], correct:i===0 }; }));
+    p.stageData = { type:type, q:q, opts:opts };
+  } else if (type === "match"){
+    var mIndex = [2,5,8].indexOf(p.level);
+    var set = state.matchSets[mIndex];
+    p.stageData = {
+      type:type, set:set,
+      left: shuffle(set.pairs.map(function(pr,i){ return { id:i, text:pr[0] }; })),
+      right: shuffle(set.pairs.map(function(pr,i){ return { id:i, text:pr[1] }; })),
+      done:{}, selLeft:null, selRight:null, doneCount:0
+    };
+  } else {
+    p.pwIndex = 0;
+    p.stageData = { type:type, cards: shuffle(PASSWORD.split("")), used:{} };
+  }
+  renderStage(p);
+}
+
+function renderStage(p){
+  var bubble = el(p,"bubble"), stage = el(p,"stage");
+  var d = p.stageData;
+  if (d.type === "mcq"){
+    bubble.innerHTML = '<div class="q-tag">第 '+(p.level+1)+' 關・選擇題</div>'
+      + '<div class="q-text">'+esc(d.q[0])+'</div>'
+      + '<div class="q-sub">答對攻擊對手，解鎖密碼第 '+(p.level+1)+' 個字</div>';
+    var letters = ["A","B","C","D"];
+    stage.innerHTML = '<div class="options">' + d.opts.map(function(o,i){
+      return '<button type="button" class="opt-btn" data-action="opt" data-i="'+i+'"><span class="opt-letter">'+letters[i]+'</span><span>'+esc(o.text)+'</span></button>';
+    }).join("") + '</div>';
+  } else if (d.type === "match"){
+    bubble.innerHTML = '<div class="q-tag">第 '+(p.level+1)+' 關・配對題</div>'
+      + '<div class="q-text">'+esc(d.set.title)+'</div>'
+      + '<div class="q-sub">點左邊的詞，再點右邊正確的配對（已完成 '+d.doneCount+'/4）</div>';
+    stage.innerHTML = '<div class="match-wrap">'
+      + '<div class="match-col">' + d.left.map(function(it){
+          return '<button type="button" class="match-btn'+(d.done[it.id]?" done":"")+(d.selLeft===it.id?" sel":"")+'" data-action="matchL" data-id="'+it.id+'">'+esc(it.text)+'</button>';
+        }).join("") + '</div>'
+      + '<div class="match-col">' + d.right.map(function(it){
+          return '<button type="button" class="match-btn'+(d.done[it.id]?" done":"")+(d.selRight===it.id?" sel":"")+'" data-action="matchR" data-id="'+it.id+'">'+esc(it.text)+'</button>';
+        }).join("") + '</div></div>';
+  } else {
+    var slots = "";
+    for (var i=0;i<10;i++) slots += '<span class="pw-slot'+(i<p.pwIndex?" filled":"")+'">'+(i<p.pwIndex?PASSWORD[i]:"?")+'</span>';
+    bubble.innerHTML = '<div class="q-tag">大地之門・密碼</div>'
+      + '<div class="q-text">把 10 個字依正確順序點出來開門！</div>'
+      + '<div class="pw-slots">'+slots+'</div>';
+    stage.innerHTML = '<div class="pw-grid">' + d.cards.map(function(ch,i){
+      return '<button type="button" class="pw-btn'+(d.used[i]?" used":"")+'" data-action="pw" data-i="'+i+'">'+ch+'</button>';
+    }).join("") + '</div>';
+  }
+}
+
+function renderStats(p){
+  el(p,"level").textContent = p.level >= 10 ? "密碼門" : "LEVEL " + (p.level+1) + "/10";
+  el(p,"score").textContent = p.score;
+  el(p,"hpbar").style.width = Math.max(0, p.hp/MAX_HP*100) + "%";
+  el(p,"hpnum").textContent = Math.max(0, p.hp);
+  el(p,"enbar").style.width = Math.min(100, p.energy) + "%";
+  el(p,"ennum").textContent = Math.min(100, p.energy);
+  var streak = el(p,"streak");
+  if (p.streak >= 2){ streak.textContent = "連擊 ×" + p.streak; streak.classList.add("on"); }
+  else streak.classList.remove("on");
+  var buffs = "";
+  if (p.shield) buffs += '<span class="buff-tag shield">護盾</span>';
+  if (p.double) buffs += '<span class="buff-tag double">雙倍攻擊</span>';
+  el(p,"buffs").innerHTML = buffs;
+  el(p,"fighter").classList.toggle("shielded", p.shield);
+  var ultBtn = $("panel"+p.team).querySelector(".ult-btn");
+  var ready = p.energy >= 100 && !state.gameOver;
+  ultBtn.disabled = !ready;
+  ultBtn.classList.toggle("ready", ready);
+  el(p,"ultsub").textContent = ready ? "點我施放絕招！" : "能量 " + Math.min(100,p.energy) + "/100";
+  var keyChips = el(p,"keys").querySelectorAll(".key-chip");
+  keyChips.forEach(function(chip, i){
+    if (i < p.keys){ chip.classList.add("got"); chip.textContent = PASSWORD[i]; }
+  });
+}
+function renderItems(p){
+  $("panel"+p.team).querySelectorAll(".item-btn").forEach(function(btn){
+    var k = btn.getAttribute("data-item");
+    btn.querySelector(".cnt").textContent = p.items[k];
+    btn.disabled = p.items[k] <= 0 || state.gameOver;
+  });
+}
+function toast(p, msg){
+  var t = el(p,"toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._timer);
+  t._timer = setTimeout(function(){ t.classList.remove("show"); }, 2100);
+}
+function floatText(p, text, cls){
+  var layer = el(p,"floats");
+  var s = document.createElement("span");
+  s.className = "float-txt " + (cls||"info");
+  s.textContent = text;
+  s.style.left = (18 + Math.random()*30) + "%";
+  s.style.top = (16 + Math.random()*14) + "%";
+  layer.appendChild(s);
+  setTimeout(function(){ s.remove(); }, 1200);
+}
+function fighterAnim(p, cls){
+  var f = el(p,"fighter");
+  f.classList.remove("hit","attack"); void f.offsetWidth;
+  f.classList.add(cls);
+  setTimeout(function(){ f.classList.remove(cls); }, 520);
+}
+function projectile(att, def, ult){
+  var layer = $("fxLayer");
+  var a = el(att,"fighter").getBoundingClientRect();
+  var b = el(def,"fighter").getBoundingClientRect();
+  var node = document.createElement("div");
+  node.className = "projectile" + (ult ? " ult" : "");
+  node.innerHTML = projectileSVG(att.charId, ult);
+  var x1 = a.left + a.width/2, y1 = a.top + a.height/2;
+  var x2 = b.left + b.width/2, y2 = b.top + b.height/2;
+  node.style.left = x1+"px"; node.style.top = y1+"px";
+  layer.appendChild(node);
+  var dx = x2-x1, dy = y2-y1;
+  var anim = node.animate([
+    { transform:"translate(0,0) rotate(0deg) scale(.7)", opacity:1 },
+    { transform:"translate("+(dx*.5)+"px,"+(dy*.5-46)+"px) rotate(200deg) scale(1.05)", opacity:1, offset:.55 },
+    { transform:"translate("+dx+"px,"+dy+"px) rotate(360deg) scale(1.15)", opacity:1 }
+  ], { duration: ult?620:460, easing:"cubic-bezier(.3,.7,.4,1)" });
+  anim.onfinish = function(){ node.remove(); };
+  setTimeout(function(){ if(node.parentNode) node.remove(); }, 900);
+}
+
+/* ================= COMBAT ================= */
+function dealDamage(att, def, base, label, ult){
+  if (state.gameOver) return;
+  var dmg = base;
+  if (att.double){ dmg *= 2; att.double = false; }
+  fighterAnim(att, "attack");
+  projectile(att, def, ult);
+  var token = state.token;
+  setTimeout(function(){
+    if (token !== state.token || state.gameOver) return;
+    if (def.shield){
+      def.shield = false;
+      floatText(def, "護盾擋下！", "info");
+      toast(def, "護盾擋下了「" + label + "」");
+      SFX.shield();
+    } else {
+      def.hp -= dmg;
+      fighterAnim(def, "hit");
+      floatText(def, "-" + dmg, "dmg");
+      SFX.hit();
+    }
+    renderStats(att); renderStats(def);
+    if (def.hp <= 0){ def.hp = 0; renderStats(def); win(att, "ko"); }
+  }, ult ? 560 : 420);
+}
+function selfDamage(p, amt, why){
+  p.hp -= amt;
+  fighterAnim(p, "hit");
+  floatText(p, "-" + amt, "dmg");
+  if (p.hp <= 0){ p.hp = 0; renderStats(p); win(opponent(p), "ko"); }
+  renderStats(p);
+}
+function gainEnergy(p, amt){ p.energy = Math.min(100, p.energy + amt); }
+function addScore(p, amt){ p.score = Math.max(0, p.score + amt); }
+
+function onCorrect(p, baseDmg, scoreGain, energyGain, label, allowCombo){
+  p.streak++; p.maxStreak = Math.max(p.maxStreak, p.streak); p.correct++;
+  var comboBonus = (allowCombo && p.streak >= 3) ? Math.min(6, (p.streak-2)*2) : 0;
+  addScore(p, scoreGain + (p.streak-1)*10);
+  gainEnergy(p, energyGain);
+  dealDamage(p, opponent(p), baseDmg + comboBonus, label, false);
+  if (comboBonus > 0) floatText(p, "連擊 +" + comboBonus, "info");
+  renderStats(p);
+}
+function onWrong(p){
+  p.streak = 0; p.wrong++;
+  addScore(p, -20);
+  SFX.wrong();
+  selfDamage(p, 5, "wrong");
+  renderStats(p);
+}
+
+function levelClear(p){
+  var cleared = p.level; // 0-based level just finished
+  p.keys = Math.min(10, p.keys + 1);
+  p.level++;
+  SFX.key();
+  toast(p, "解鎖密碼字：「" + PASSWORD[cleared] + "」");
+  floatText(p, "「" + PASSWORD[cleared] + "」", "info");
+  var rewardAt = { 1:1, 4:2, 7:3 }; // after clearing level 2 / 5 / 8
+  if (rewardAt[cleared] !== undefined){
+    var item = state.itemRewards[rewardAt[cleared]];
+    p.items[item]++;
+    setTimeout(function(){ if(!state.gameOver){ toast(p, "獲得道具卡：" + ITEMS[item].name); SFX.item(); } }, 1500);
+    renderItems(p);
+  }
+  setupStage(p);
+  renderStats(p);
+}
+
+/* ================= ACTIONS ================= */
+function canAct(p){
+  return !state.locked && !state.gameOver && !p.locked && Date.now() >= p.frozenUntil;
+}
+function answerOpt(p, btn){
+  if (!canAct(p)) return;
+  ensureAudio();
+  var i = parseInt(btn.getAttribute("data-i"), 10);
+  var opt = p.stageData.opts[i];
+  if (opt.correct){
+    p.locked = true;
+    btn.classList.add("correct");
+    $("panel"+p.team).querySelectorAll(".opt-btn").forEach(function(b){ if(b!==btn) b.classList.add("dim"); });
+    SFX.correct();
+    toast(p, p.stageData.q[5]);
+    onCorrect(p, 12, 100, 18, charById(p.charId).atk, true);
+    var token = state.token;
+    setTimeout(function(){
+      if (token !== state.token || state.gameOver) return;
+      p.locked = false;
+      levelClear(p);
+    }, 950);
+  } else {
+    btn.classList.add("wrong"); btn.disabled = true;
+    toast(p, "答錯了，自己 -5 HP，再想想！");
+    onWrong(p);
+  }
+}
+function matchTap(p, side, btn){
+  if (!canAct(p)) return;
+  ensureAudio();
+  var d = p.stageData;
+  var id = parseInt(btn.getAttribute("data-id"), 10);
+  if (d.done[id]) return;
+  SFX.click();
+  if (side === "L") d.selLeft = (d.selLeft === id ? null : id);
+  else d.selRight = (d.selRight === id ? null : id);
+  if (d.selLeft === null || d.selRight === null){ renderStage(p); return; }
+  var leftBtn = $("panel"+p.team).querySelector('[data-action="matchL"][data-id="'+d.selLeft+'"]');
+  var rightBtn = $("panel"+p.team).querySelector('[data-action="matchR"][data-id="'+d.selRight+'"]');
+  if (d.selLeft === d.selRight){
+    d.done[id] = true; d.doneCount++;
+    d.selLeft = null; d.selRight = null;
+    SFX.pair();
+    onCorrect(p, 3, 25, 6, charById(p.charId).atk, false);
+    if (d.doneCount >= 4){
+      p.locked = true;
+      renderStage(p);
+      toast(p, "配對全部完成！");
+      var token = state.token;
+      setTimeout(function(){
+        if (token !== state.token || state.gameOver) return;
+        p.locked = false;
+        levelClear(p);
+      }, 800);
+    } else {
+      renderStage(p);
+    }
+  } else {
+    if (leftBtn) leftBtn.classList.add("bad");
+    if (rightBtn) rightBtn.classList.add("bad");
+    d.selLeft = null; d.selRight = null;
+    toast(p, "配錯了，自己 -5 HP");
+    onWrong(p);
+    var token2 = state.token;
+    setTimeout(function(){ if (token2 === state.token && !state.gameOver) renderStage(p); }, 450);
+  }
+}
+function passwordTap(p, btn){
+  if (!canAct(p)) return;
+  ensureAudio();
+  var d = p.stageData;
+  var i = parseInt(btn.getAttribute("data-i"), 10);
+  if (d.used[i]) return;
+  var ch = d.cards[i];
+  if (ch === PASSWORD[p.pwIndex]){
+    d.used[i] = true; p.pwIndex++;
+    addScore(p, 20); gainEnergy(p, 4);
+    SFX.pair();
+    floatText(p, ch, "info");
+    renderStats(p);
+    if (p.pwIndex >= 10){
+      p.locked = true;
+      renderStage(p);
+      win(p, "door");
+    } else {
+      renderStage(p);
+    }
+  } else {
+    btn.classList.add("bad");
+    toast(p, "順序不對，自己 -5 HP");
+    onWrong(p);
+    setTimeout(function(){ btn.classList.remove("bad"); }, 500);
+  }
+}
+function useItem(p, key){
+  if (!canAct(p) || p.items[key] <= 0) return;
+  ensureAudio();
+  var def = opponent(p);
+  p.items[key]--;
+  if (key === "freeze"){
+    def.frozenUntil = Math.max(def.frozenUntil, Date.now()) + 4000;
+    SFX.freeze();
+    toast(p, "冰凍！對手 4 秒不能答題");
+    floatText(def, "凍結！", "info");
+    tick();
+  } else if (key === "shield"){
+    p.shield = true; SFX.shield();
+    toast(p, "護盾啟動，擋下一次攻擊");
+  } else if (key === "double"){
+    p.double = true; SFX.item();
+    toast(p, "雙倍攻擊準備好！下一次傷害 ×2");
+  } else if (key === "peek"){
+    SFX.item();
+    toast(p, "偷看：正確答案亮起來了！");
+    peekHint(p);
+  }
+  renderItems(p); renderStats(p); renderStats(def);
+}
+function peekHint(p){
+  var panel = $("panel"+p.team);
+  var d = p.stageData;
+  var targets = [];
+  if (d.type === "mcq"){
+    d.opts.forEach(function(o,i){ if(o.correct) targets.push(panel.querySelector('[data-action="opt"][data-i="'+i+'"]')); });
+  } else if (d.type === "match"){
+    for (var id=0; id<4; id++) if (!d.done[id]){
+      targets.push(panel.querySelector('[data-action="matchL"][data-id="'+id+'"]'));
+      targets.push(panel.querySelector('[data-action="matchR"][data-id="'+id+'"]'));
+      break;
+    }
+  } else {
+    var need = PASSWORD[p.pwIndex];
+    d.cards.forEach(function(ch,i){ if(ch===need && !d.used[i]) targets.push(panel.querySelector('[data-action="pw"][data-i="'+i+'"]')); });
+  }
+  targets.forEach(function(t){ if(t) t.classList.add("peek"); });
+  setTimeout(function(){ targets.forEach(function(t){ if(t) t.classList.remove("peek"); }); }, 2800);
+}
+function useUlt(p){
+  if (!canAct(p) || p.energy < 100) return;
+  ensureAudio();
+  var def = opponent(p);
+  p.energy = 0;
+  SFX.ult();
+  var c = charById(p.charId);
+  toast(p, "絕招「" + c.ultName + "」！");
+  if (p.charId === "rock"){
+    dealDamage(p, def, 26, c.ultName, true);
+  } else if (p.charId === "river"){
+    def.frozenUntil = Math.max(def.frozenUntil, Date.now()) + 3000;
+    dealDamage(p, def, 16, c.ultName, true);
+    setTimeout(tick, 50);
+  } else if (p.charId === "volcano"){
+    p.shield = true;
+    dealDamage(p, def, 20, c.ultName, true);
+  } else if (p.charId === "fossil"){
+    p.hp = Math.min(MAX_HP, p.hp + 14);
+    floatText(p, "+14", "heal");
+    dealDamage(p, def, 16, c.ultName, true);
+  }
+  renderStats(p); renderStats(def);
+}
+
+/* ================= WIN ================= */
+function win(winner, reason){
+  if (state.gameOver) return;
+  state.gameOver = true;
+  clearInterval(state.timerId);
+  var loser = opponent(winner);
+  var elapsed = state.elapsedMs;
+  winner.score += 200;
+  if (reason === "door"){
+    $("panel"+winner.team).classList.add("door-open");
+    toast(winner, "大地之門打開了！");
+  } else {
+    $("panel"+loser.team).classList.add("ko");
+    toast(loser, "被擊倒了！");
+  }
+  renderStats(winner); renderStats(loser);
+  renderItems(winner); renderItems(loser);
+  SFX.win();
+  var token = state.token;
+  setTimeout(function(){
+    if (token !== state.token) return;
+    $("winArt").innerHTML = charSVG(winner.charId);
+    $("winTitle").textContent = winner.name + " 獲勝！";
+    $("winReason").textContent = reason === "door"
+      ? "拼出密碼「" + PASSWORD + "」，率先打開大地之門（勝利獎勵 +200 分）"
+      : "把對手打到 0 HP，KO 獲勝！（勝利獎勵 +200 分）";
+    function row(p, isWinner){
+      return '<tr'+(isWinner?' class="winner-row"':'')+'><td>'+(isWinner?"★ ":"")+esc(p.name)+'<br><small>'+charById(p.charId).name+'</small></td>'
+        + '<td class="big">'+p.score+'</td><td>'+p.correct+'</td><td>×'+p.maxStreak+'</td>'
+        + '<td>'+Math.max(0,p.hp)+'</td><td>'+fmtTime(elapsed)+'</td></tr>';
+    }
+    $("scoreTable").innerHTML =
+      '<tr><th>隊伍</th><th>SCORE</th><th>答對</th><th>最高連擊</th><th>剩餘 HP</th><th>TIME</th></tr>'
+      + row(winner, true) + row(loser, false);
+    $("victoryOverlay").classList.remove("hidden");
+    launchConfetti();
+  }, 1150);
+}
+
+function launchConfetti(){
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var cv = $("confetti");
+  cv.classList.remove("hidden");
+  cv.width = window.innerWidth; cv.height = window.innerHeight;
+  var ctx = cv.getContext("2d");
+  var colors = ["#ffd166","#4fc3e8","#f07f3c","#8bf0a4","#fff3d6","#ff8fab"];
+  var parts = [];
+  for (var i=0;i<170;i++) parts.push({
+    x: Math.random()*cv.width, y: -30 - Math.random()*cv.height*.5,
+    w: 6+Math.random()*7, h: 8+Math.random()*9,
+    vy: 2.2+Math.random()*3.2, vx: -1.4+Math.random()*2.8,
+    rot: Math.random()*Math.PI, vr: -.12+Math.random()*.24,
+    color: colors[i%colors.length]
+  });
+  var start = Date.now();
+  (function frame(){
+    var t = Date.now() - start;
+    ctx.clearRect(0,0,cv.width,cv.height);
+    parts.forEach(function(pt){
+      pt.y += pt.vy; pt.x += pt.vx + Math.sin((t/300)+pt.rot)*.8; pt.rot += pt.vr;
+      ctx.save(); ctx.translate(pt.x, pt.y); ctx.rotate(pt.rot);
+      ctx.fillStyle = pt.color; ctx.globalAlpha = t > 3000 ? Math.max(0, 1-(t-3000)/900) : 1;
+      ctx.fillRect(-pt.w/2, -pt.h/2, pt.w, pt.h);
+      ctx.restore();
+    });
+    if (t < 4000) requestAnimationFrame(frame);
+    else { ctx.clearRect(0,0,cv.width,cv.height); cv.classList.add("hidden"); }
+  })();
+}
+
+/* ================= WIRING ================= */
+["A","B"].forEach(function(team){
+  $("panel"+team).addEventListener("click", function(e){
+    var btn = e.target.closest("[data-action]");
+    if (!btn || btn.disabled) return;
+    var p = state.players[team];
+    if (!p) return;
+    var action = btn.getAttribute("data-action");
+    if (action === "opt") answerOpt(p, btn);
+    else if (action === "matchL") matchTap(p, "L", btn);
+    else if (action === "matchR") matchTap(p, "R", btn);
+    else if (action === "pw") passwordTap(p, btn);
+    else if (action === "item") useItem(p, btn.getAttribute("data-item"));
+    else if (action === "ult") useUlt(p);
+  });
+});
+$("startBtn").addEventListener("click", function(){ ensureAudio(); SFX.pick(); initGame(); });
+$("againBtn").addEventListener("click", function(){ ensureAudio(); SFX.pick(); initGame(); });
+function backToSelect(){
+  state.token++;
+  state.gameOver = true;
+  clearInterval(state.timerId);
+  $("victoryOverlay").classList.add("hidden");
+  $("countdown").classList.add("hidden");
+  $("gameScreen").classList.add("hidden");
+  $("selectScreen").classList.remove("hidden");
+  updateStartBtn();
+}
+$("reselectBtn").addEventListener("click", backToSelect);
+$("quitBtn").innerHTML = icon("home");
+$("quitBtn").addEventListener("click", backToSelect);
+$("rulesBtn").addEventListener("click", function(){ ensureAudio(); SFX.click(); $("rulesOverlay").classList.remove("hidden"); });
+$("rulesClose").addEventListener("click", function(){ SFX.click(); $("rulesOverlay").classList.add("hidden"); });
+document.querySelectorAll(".mute-btn").forEach(function(b){
+  b.addEventListener("click", function(){
+    ensureAudio();
+    muted = !muted;
+    renderMuteBtns();
+    if (!muted) SFX.click();
+  });
+});
+document.addEventListener("pointerdown", ensureAudio, { once:true });
+
+renderCharGrid("A");
+renderCharGrid("B");
+renderMuteBtns();
+updateStartBtn();
+</script>
+</body>
+</html>
