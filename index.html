@@ -308,6 +308,19 @@
   @keyframes spinSlow { to { transform: rotate(360deg); } }
   .freeze-overlay .fz-t { font-size: clamp(17px, 2.8vh, 24px); }
   .freeze-overlay .fz-s { font-family: "Baloo 2", sans-serif; font-size: clamp(22px, 4vh, 36px); }
+  .lock-overlay {
+    position: absolute; inset: 0; z-index: 7; border-radius: 16px;
+    background: linear-gradient(180deg, rgba(38,34,40,.62), rgba(20,16,22,.68));
+    backdrop-filter: grayscale(1) blur(1px);
+    display: none; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    color: #fff; font-weight: 900; text-align: center; padding: 10px;
+  }
+  .lock-overlay.on { display: flex; }
+  .lock-overlay svg { width: 46px; height: 46px; color: #ff8a7a; animation: lockWiggle .5s ease-in-out infinite alternate; }
+  @keyframes lockWiggle { from { transform: rotate(-7deg) scale(1); } to { transform: rotate(7deg) scale(1.08); } }
+  .lock-overlay .lk-t { font-size: clamp(19px, 3.2vh, 27px); color: #ffb3a3; text-shadow: 0 3px 0 rgba(0,0,0,.55); }
+  .lock-overlay .lk-s { font-family: "Baloo 2", sans-serif; font-size: clamp(30px, 5.5vh, 48px); line-height: 1; color: #ffd166; text-shadow: 0 4px 0 rgba(0,0,0,.55); }
+  .lock-overlay .lk-sub { font-size: clamp(12.5px, 2vh, 15px); color: #f5efe4; line-height: 1.45; max-width: 92%; }
 
   .panel.door-open { animation: doorGlow 1s ease; }
   @keyframes doorGlow { 0% { filter: brightness(1); } 40% { filter: brightness(1.7); } 100% { filter: brightness(1.15); } }
@@ -475,7 +488,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .fighter.bob .art, .ult-btn.ready, .opt-btn.peek, .match-btn.peek, .pw-btn.peek, .freeze-overlay svg,
-    body.shake, body.shake-big, #gameScreen.ult-mode, .slot-lights i, .reel.win-cell { animation: none !important; }
+    body.shake, body.shake-big, #gameScreen.ult-mode, .slot-lights i, .reel.win-cell, .lock-overlay svg { animation: none !important; }
   }
 </style>
 </head>
@@ -542,7 +555,9 @@
       <li>兩隊在<b>同一個畫面</b>同時答題競速，各自闖自己的關卡。</li>
       <li>共 <b>10 關</b>：選擇題、<b>卡通圖片題</b>（看圖選答案）與配對題交錯出現，每過一關解鎖密碼的一個字。兩隊題目相同、選項順序不同。題庫共<b>選擇題 145 題、配對 20 組、圖片題 36 題</b>，每局隨機抽題，同一概念不重複出現，上一局出過的題目下一局也會避開。</li>
       <li>獲勝的一方還可以<b>轉水果盤</b>：三個水果一樣拿獎盃加 300 分，兩個一樣加 100 分！</li>
-      <li>答對就<b>攻擊對手</b>（選擇題 -12 HP，配對每組 -3 HP），連續答對有連擊加成；答錯自己 <b>-5 HP</b>。</li>
+      <li>答對就<b>攻擊對手</b>（選擇題 -12 HP，配對每組 -3 HP），連續答對有連擊加成。</li>
+      <li>答錯自己 <b>-10 HP</b> 並<b>鎖定答題 3 秒</b>（選項變灰、顯示倒數，鎖定期間不能點）。鎖定期間對方先答對，就<b>搶走這次攻擊</b>：對方攻擊你，你這題直接換新題目。</li>
+      <li>每題<b>最多答 2 次</b>：兩次都錯就換新題目（還在同一關，答對才解鎖密碼字，不能亂點到對為止）。密碼門答錯同樣扣血鎖定，同一位置錯 2 次順序重置。</li>
       <li>答對累積<b>能量</b>，集滿 100 點可施放角色絕招。</li>
       <li>道具卡：<b>冰凍</b>凍住對手、<b>護盾</b>擋下一次攻擊、<b>雙倍</b>下一次攻擊傷害加倍、<b>偷看</b>提示正確答案。過關會隨機獲得。</li>
       <li>10 關全過後，把解鎖的 10 個字<b>依正確順序</b>點出來開門；先開門或先把對手打到 0 HP 的隊伍獲勝！</li>
@@ -1197,7 +1212,8 @@ function icon(name, color){
     x2:'<text x="12" y="17.5" text-anchor="middle" font-size="14" font-weight="900" fill="#ffb37f" font-family="Baloo 2, sans-serif">×2</text>',
     sound:'<path d="M4 9.5 v5 h3.5 L13 19 V5 L7.5 9.5Z" fill="'+c+'"/><path d="M16 9 a4.2 4.2 0 0 1 0 6 M18.5 6.5 a8 8 0 0 1 0 11" stroke="'+c+'" stroke-width="2.1" fill="none" stroke-linecap="round"/>',
     mute:'<path d="M4 9.5 v5 h3.5 L13 19 V5 L7.5 9.5Z" fill="'+c+'"/><path d="M16 9.5 l5.5 5.5 M21.5 9.5 L16 15" stroke="'+c+'" stroke-width="2.2" stroke-linecap="round"/>',
-    home:'<path d="M4 11 L12 3.5 L20 11 M6.5 9.5 V20.5 H17.5 V9.5" stroke="'+c+'" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+    home:'<path d="M4 11 L12 3.5 L20 11 M6.5 9.5 V20.5 H17.5 V9.5" stroke="'+c+'" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+    lock:'<rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="'+c+'"/><path d="M8 10.5 V7.5 a4 4 0 0 1 8 0 v3" fill="none" stroke="'+c+'" stroke-width="2.6"/><circle cx="12" cy="15" r="2" fill="#2b2020"/><path d="M12 16.5 v2" stroke="#2b2020" stroke-width="2" stroke-linecap="round"/>'
   };
   return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (paths[name]||"") + '</svg>';
 }
@@ -1584,11 +1600,12 @@ var SFX = {
 
 /* ================= STATE ================= */
 var MAX_HP = 180;
+var WRONG_DMG = 10, LOCK_MS = 3000, MAX_WRONG = 2; /* wrong: -10 HP + 3s answer lock, max 2 tries per question */
 var state = {
   selection:{ A:null, B:null },
   players:{}, questions:[], picQuestions:[], picLevels:{}, matchSets:[], itemRewards:[],
   startedAt:0, elapsedMs:0, timerId:null, gameOver:false, locked:true, token:0,
-  winInfo:null, slotSpun:false, recentKeys:{}
+  winInfo:null, slotSpun:false, recentKeys:{}, usedKeys:{}
 };
 function $(id){ return document.getElementById(id); }
 function shuffle(arr){ var a=arr.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
@@ -1645,7 +1662,8 @@ function newPlayer(team, name, charId){
     streak:0, maxStreak:0, correct:0, wrong:0, level:0, keys:0,
     shield:false, double:false, frozenUntil:0,
     items:{ freeze:0, shield:0, double:0, peek:0 },
-    stageData:null, locked:false, pwIndex:0, finished:false
+    stageData:null, locked:false, pwIndex:0, finished:false,
+    wrongAttempts:0, answerLockedUntil:0, lockTimer:null, pendingReplace:false, stealPending:false, stageGen:0
   };
 }
 function opponent(p){ return state.players[p.team==="A" ? "B" : "A"]; }
@@ -1684,6 +1702,7 @@ function panelHTML(p){
   +   '<div class="stage" data-el="stage"></div>'
   +   '<div class="toast" data-el="toast"></div>'
   +   '<div class="freeze-overlay" data-el="freeze">'+icon("snow")+'<div class="fz-t">被凍住了！</div><div class="fz-s" data-el="freezeSec">4</div></div>'
+  +   '<div class="lock-overlay" data-el="lock" role="status" aria-live="polite">'+icon("lock")+'<div class="lk-t" data-el="lockTitle">答錯鎖定！</div><div class="lk-s" data-el="lockSec">3</div><div class="lk-sub" data-el="lockSub">對方先答對就搶走攻擊</div></div>'
   + '</div>'
   + '<div class="bottom-bar">'+items
   +   '<button type="button" class="ult-btn" data-action="ult" disabled><span>'+c.ultName+'</span><span class="ult-sub" data-el="ultsub">能量 0/100</span></button>'
@@ -1750,6 +1769,8 @@ function initGame(){
   state.picQuestions = drawn.pic;
   state.matchSets = drawn.match;
   state.recentKeys = drawn.keys;
+  state.usedKeys = {};
+  Object.keys(drawn.keys).forEach(function(k){ state.usedKeys[k] = true; });
   state.winInfo = null; state.slotSpun = false;
   state.itemRewards = [0,1,2,3].map(function(){ return ITEM_KEYS[Math.floor(Math.random()*4)]; });
   var nameA = ($("nameA").value || "藍隊").trim().slice(0,6) || "藍隊";
@@ -1811,38 +1832,69 @@ function tick(){
     var ov = el(p,"freeze");
     if (remain > 0){ ov.classList.add("on"); el(p,"freezeSec").textContent = Math.ceil(remain/1000); p.wasFrozen = true; }
     else { ov.classList.remove("on"); if (p.wasFrozen){ p.wasFrozen = false; if (!state.gameOver) SFX.thaw(p); } }
+    var lockRemain = p.answerLockedUntil - now;
+    var lov = el(p,"lock");
+    if (lockRemain > 0){ lov.classList.add("on"); el(p,"lockSec").textContent = Math.ceil(lockRemain/1000); }
+    else lov.classList.remove("on");
   });
 }
 
 /* ================= STAGE RENDERING ================= */
-function setupStage(p){
+function itemKeyOf(type, item){
+  if (type === "match") return "match:" + item.title;
+  if (type === "pic") return "pic:" + item[0];
+  return "mcq:" + item[0];
+}
+/* Replacement question for the same level/type after a steal or 2 wrongs.
+   Avoids every question already used this game (both teams' drawn set included). */
+function drawReplacement(p, type){
+  var pool = type === "match" ? MATCH_SETS : type === "pic" ? IMAGE_QUESTIONS : QUESTIONS;
+  var curKey = p.stageData ? p.stageData.itemKey : null;
+  var candidates = shuffle(pool).filter(function(item){
+    var k = itemKeyOf(type, item);
+    return k !== curKey && !state.usedKeys[k];
+  });
+  if (!candidates.length) candidates = shuffle(pool).filter(function(item){ return itemKeyOf(type, item) !== curKey; });
+  var item = candidates[0] || pool[0];
+  state.usedKeys[itemKeyOf(type, item)] = true;
+  return item;
+}
+function setupStage(p, replacement){
+  p.stageGen = (p.stageGen || 0) + 1;
+  p.wrongAttempts = 0; p.pendingReplace = false; p.stealPending = false; p.answerLockedUntil = 0;
+  var lockOv = el(p,"lock"); if (lockOv) lockOv.classList.remove("on");
   var type = levelType(p.level);
   if (type === "mcq" || type === "pic"){
-    var qIndex = MCQ_LEVELS.indexOf(p.level);
-    var q, picId = null;
-    if (type === "pic"){
+    var q, picId = null, itemKey = null;
+    if (replacement){
+      var rawR = drawReplacement(p, type);
+      itemKey = itemKeyOf(type, rawR);
+      if (type === "pic"){ picId = rawR[0]; q = [rawR[1], rawR[2], rawR[3], rawR[4], rawR[5], rawR[6]]; }
+      else q = rawR;
+    } else if (type === "pic"){
       var picLevelsList = MCQ_LEVELS.filter(function(lv){ return state.picLevels[lv]; });
       var raw = state.picQuestions[picLevelsList.indexOf(p.level)];
-      picId = raw[0];
+      picId = raw[0]; itemKey = itemKeyOf(type, raw);
       q = [raw[1], raw[2], raw[3], raw[4], raw[5], raw[6]];
     } else {
       var textLevelsList = MCQ_LEVELS.filter(function(lv){ return !state.picLevels[lv]; });
       q = state.questions[textLevelsList.indexOf(p.level)];
+      itemKey = itemKeyOf(type, q);
     }
     var opts = shuffle([0,1,2,3].map(function(i){ return { text:q[1+i], correct:i===0 }; }));
-    p.stageData = { type:type, q:q, opts:opts, picId:picId };
+    p.stageData = { type:type, q:q, opts:opts, picId:picId, itemKey:itemKey, wrongOpts:{} };
   } else if (type === "match"){
     var mIndex = [2,5,8].indexOf(p.level);
-    var set = state.matchSets[mIndex];
+    var set = replacement ? drawReplacement(p, type) : state.matchSets[mIndex];
     p.stageData = {
-      type:type, set:set,
+      type:type, set:set, itemKey:itemKeyOf(type, set),
       left: shuffle(set.pairs.map(function(pr,i){ return { id:i, text:pr[0] }; })),
       right: shuffle(set.pairs.map(function(pr,i){ return { id:i, text:pr[1] }; })),
       done:{}, selLeft:null, selRight:null, doneCount:0
     };
   } else {
     p.pwIndex = 0;
-    p.stageData = { type:type, cards: shuffle(PASSWORD.split("")), used:{} };
+    p.stageData = { type:type, itemKey:"password", cards: shuffle(PASSWORD.split("")), used:{} };
   }
   renderStage(p);
 }
@@ -1852,19 +1904,19 @@ function renderStage(p){
   var d = p.stageData;
   if (d.type === "mcq" || d.type === "pic"){
     bubble.classList.toggle("has-pic", d.type === "pic");
-    bubble.innerHTML = '<div class="q-tag">第 '+(p.level+1)+' 關・'+(d.type==="pic"?"圖片題（看圖選答案）":"選擇題")+'</div>'
+    bubble.innerHTML = '<div class="q-tag">第 '+(p.level+1)+' 關・'+(d.type==="pic"?"圖片題（看圖選答案）・最多答 2 次":"選擇題")+'</div>'
       + (d.type==="pic" ? '<div class="q-pic">'+picSVG(d.picId)+'</div>' : '')
       + '<div class="q-text">'+esc(d.q[0])+'</div>'
-      + '<div class="q-sub">答對攻擊對手，解鎖密碼第 '+(p.level+1)+' 個字</div>';
+      + '<div class="q-sub">答對攻擊對手，解鎖密碼第 '+(p.level+1)+' 個字・答錯扣 10 HP 鎖定 3 秒，每題最多答 2 次</div>';
     var letters = ["A","B","C","D"];
     stage.innerHTML = '<div class="options">' + d.opts.map(function(o,i){
-      return '<button type="button" class="opt-btn" data-action="opt" data-i="'+i+'"><span class="opt-letter">'+letters[i]+'</span><span>'+esc(o.text)+'</span></button>';
+      return '<button type="button" class="opt-btn'+(d.wrongOpts[i]?" wrong":"")+'" data-action="opt" data-i="'+i+'"'+(d.wrongOpts[i]?" disabled":"")+'><span class="opt-letter">'+letters[i]+'</span><span>'+esc(o.text)+'</span></button>';
     }).join("") + '</div>';
   } else if (d.type === "match"){
     bubble.classList.remove("has-pic");
     bubble.innerHTML = '<div class="q-tag">第 '+(p.level+1)+' 關・配對題</div>'
       + '<div class="q-text">'+esc(d.set.title)+'</div>'
-      + '<div class="q-sub">點左邊的詞，再點右邊正確的配對（已完成 '+d.doneCount+'/4）</div>';
+      + '<div class="q-sub">點左邊的詞，再點右邊正確的配對（已完成 '+d.doneCount+'/4）・配錯扣 10 HP 鎖定 3 秒，錯 2 次換題</div>';
     stage.innerHTML = '<div class="match-wrap">'
       + '<div class="match-col">' + d.left.map(function(it){
           return '<button type="button" class="match-btn'+(d.done[it.id]?" done":"")+(d.selLeft===it.id?" sel":"")+'" data-action="matchL" data-id="'+it.id+'">'+esc(it.text)+'</button>';
@@ -1876,7 +1928,7 @@ function renderStage(p){
     var slots = "";
     for (var i=0;i<10;i++) slots += '<span class="pw-slot'+(i<p.pwIndex?" filled":"")+'">'+(i<p.pwIndex?PASSWORD[i]:"?")+'</span>';
     bubble.classList.remove("has-pic");
-    bubble.innerHTML = '<div class="q-tag">大地之門・密碼</div>'
+    bubble.innerHTML = '<div class="q-tag">大地之門・密碼（答錯扣 10 HP 鎖定 3 秒）</div>'
       + '<div class="q-text">把 10 個字依正確順序點出來開門！</div>'
       + '<div class="pw-slots">'+slots+'</div>';
     stage.innerHTML = '<div class="pw-grid">' + d.cards.map(function(ch,i){
@@ -2083,7 +2135,12 @@ function dealDamage(att, def, base, label, ult){
 function selfDamage(p, amt, why){
   p.hp -= amt;
   fighterAnim(p, "hit");
-  floatText(p, "-" + amt, "dmg");
+  floatText(p, "-" + amt, amt >= 10 ? "dmg-big" : "dmg");
+  var panel = $("panel"+p.team);
+  panel.classList.remove("hit-flash"); void panel.offsetWidth;
+  panel.classList.add("hit-flash");
+  setTimeout(function(){ panel.classList.remove("hit-flash"); }, 550);
+  screenShake(false);
   if (p.hp <= 0){ p.hp = 0; renderStats(p); win(opponent(p), "ko"); }
   renderStats(p);
 }
@@ -2099,6 +2156,7 @@ function onCorrect(p, baseDmg, scoreGain, energyGain, label, allowCombo){
   if (p.streak >= 2) SFX.flame(p, p.streak);
   if (enBefore < 100 && p.energy >= 100) setTimeout(function(){ if (!state.gameOver) SFX.charge(p); }, 420);
   dealDamage(p, opponent(p), baseDmg + comboBonus, label, false);
+  maybeSteal(p);
   if (comboBonus > 0) floatText(p, "連擊 +" + comboBonus, "info");
   renderStats(p);
 }
@@ -2106,7 +2164,7 @@ function onWrong(p){
   p.streak = 0; p.wrong++;
   addScore(p, -20);
   SFX.wrong(p);
-  selfDamage(p, 5, "wrong");
+  selfDamage(p, WRONG_DMG, "wrong");
   renderStats(p);
 }
 
@@ -2132,8 +2190,81 @@ function levelClear(p){
 function canAct(p){
   return !state.locked && !state.gameOver && !p.locked && Date.now() >= p.frozenUntil;
 }
+function isAnswerLocked(p){ return Date.now() < p.answerLockedUntil; }
+function canAnswer(p){ return canAct(p) && !isAnswerLocked(p); }
+function setLockOverlay(p, title, sub){
+  var ov = el(p,"lock"); if (!ov) return;
+  el(p,"lockTitle").textContent = title;
+  el(p,"lockSub").textContent = sub;
+  el(p,"lockSec").textContent = Math.max(1, Math.ceil((p.answerLockedUntil - Date.now())/1000));
+  ov.classList.add("on");
+}
+function clearAnswerLock(p){
+  clearTimeout(p.lockTimer); p.lockTimer = null;
+  p.answerLockedUntil = 0; p.pendingReplace = false; p.stealPending = false;
+  var ov = el(p,"lock"); if (ov) ov.classList.remove("on");
+}
+function replaceStage(p, msg){
+  if (state.gameOver) return;
+  clearAnswerLock(p);
+  setupStage(p, true); /* same level, fresh question; password stage resets its sequence */
+  if (msg) toast(p, msg);
+  floatText(p, p.level >= 10 ? "順序重置" : "換新題目", "info");
+  renderStats(p);
+}
+function scheduleReplace(p, delay, msg){
+  var token = state.token, gen = p.stageGen;
+  clearTimeout(p.lockTimer);
+  p.pendingReplace = true;
+  p.answerLockedUntil = Date.now() + delay;
+  p.lockTimer = setTimeout(function(){
+    if (token !== state.token || gen !== p.stageGen || state.gameOver) return;
+    replaceStage(p, msg);
+  }, delay);
+}
+function lockAfterWrong(p){
+  if (state.gameOver) return;
+  var token = state.token, gen = p.stageGen;
+  if (p.wrongAttempts >= MAX_WRONG){
+    var isPw = p.stageData.type === "password";
+    scheduleReplace(p, LOCK_MS, isPw ? "密碼順序重置，重新點" : "換新題目，這一關答對才過關");
+    setLockOverlay(p, isPw ? "錯 2 次，順序重置！" : "答錯 2 次，換新題目！",
+      isPw ? "看好鑰匙順序，鎖定解除後重新點" : "看好正確答案，下一題想清楚再點");
+  } else {
+    p.answerLockedUntil = Date.now() + LOCK_MS;
+    setLockOverlay(p, "答錯鎖定！", "對方先答對就搶走攻擊・你還可答 1 次");
+    clearTimeout(p.lockTimer);
+    p.lockTimer = setTimeout(function(){
+      if (token !== state.token || gen !== p.stageGen || state.gameOver) return;
+      p.answerLockedUntil = 0;
+      var ov = el(p,"lock"); if (ov) ov.classList.remove("on");
+      toast(p, "鎖定解除，還可答 1 次，想清楚再點！");
+      SFX.thaw(p);
+    }, LOCK_MS);
+  }
+}
+function handleWrong(p){
+  p.wrongAttempts++;
+  onWrong(p); /* -10 HP, hit animation + sound, streak reset */
+  if (!state.gameOver) lockAfterWrong(p);
+  return p.wrongAttempts;
+}
+/* Opponent answered correctly while this player is answer-locked:
+   the attack is stolen and the locked player's question is replaced. */
+function maybeSteal(att){
+  var def = opponent(att);
+  if (state.gameOver || !def || !def.stageData || def.stageData.type === "password") return;
+  if (!isAnswerLocked(def) || def.stealPending) return;
+  def.stealPending = true;
+  SFX.power(att);
+  floatText(att, "搶攻成功！", "info");
+  toast(att, "搶攻成功！對方這題被換掉");
+  toast(def, "攻擊被搶走了！換新題目");
+  scheduleReplace(def, 1050, "換新題目，這一關答對才過關");
+  setLockOverlay(def, "攻擊被搶走！", "對方先答對，這題換新題目");
+}
 function answerOpt(p, btn){
-  if (!canAct(p)) return;
+  if (!canAnswer(p)) return;
   ensureAudio();
   var i = parseInt(btn.getAttribute("data-i"), 10);
   var opt = p.stageData.opts[i];
@@ -2151,13 +2282,24 @@ function answerOpt(p, btn){
       levelClear(p);
     }, 950);
   } else {
+    p.stageData.wrongOpts[i] = true;
     btn.classList.add("wrong"); btn.disabled = true;
-    toast(p, "答錯了，自己 -5 HP，再想想！");
-    onWrong(p);
+    var attempts = handleWrong(p);
+    if (state.gameOver) return;
+    if (attempts >= MAX_WRONG){
+      var correctText = "";
+      $("panel"+p.team).querySelectorAll(".opt-btn").forEach(function(b, bi){
+        if (p.stageData.opts[bi].correct){ b.classList.add("correct"); correctText = p.stageData.opts[bi].text; }
+        else if (b !== btn) b.classList.add("dim");
+      });
+      toast(p, "答錯 2 次！正確答案：「" + correctText + "」。" + p.stageData.q[5]);
+    } else {
+      toast(p, "答錯了！自己 -10 HP，鎖定 3 秒，還可答 1 次");
+    }
   }
 }
 function matchTap(p, side, btn){
-  if (!canAct(p)) return;
+  if (!canAnswer(p)) return;
   ensureAudio();
   var d = p.stageData;
   var id = parseInt(btn.getAttribute("data-id"), 10);
@@ -2190,21 +2332,35 @@ function matchTap(p, side, btn){
     if (leftBtn) leftBtn.classList.add("bad");
     if (rightBtn) rightBtn.classList.add("bad");
     d.selLeft = null; d.selRight = null;
-    toast(p, "配錯了，自己 -5 HP");
-    onWrong(p);
-    var token2 = state.token;
-    setTimeout(function(){ if (token2 === state.token && !state.gameOver) renderStage(p); }, 450);
+    var attempts = handleWrong(p);
+    if (state.gameOver) return;
+    toast(p, attempts >= MAX_WRONG
+      ? "配錯 2 次！看好正確配對，換新題目"
+      : "配錯了！自己 -10 HP，鎖定 3 秒，還可答 1 次");
+    var token2 = state.token, gen2 = p.stageGen;
+    setTimeout(function(){
+      if (token2 !== state.token || gen2 !== p.stageGen || state.gameOver) return;
+      renderStage(p);
+      if (attempts >= MAX_WRONG){
+        for (var pid = 0; pid < 4; pid++) if (!d.done[pid]){
+          var lb = $("panel"+p.team).querySelector('[data-action="matchL"][data-id="'+pid+'"]');
+          var rb = $("panel"+p.team).querySelector('[data-action="matchR"][data-id="'+pid+'"]');
+          if (lb) lb.classList.add("peek");
+          if (rb) rb.classList.add("peek");
+        }
+      }
+    }, 450);
   }
 }
 function passwordTap(p, btn){
-  if (!canAct(p)) return;
+  if (!canAnswer(p)) return;
   ensureAudio();
   var d = p.stageData;
   var i = parseInt(btn.getAttribute("data-i"), 10);
   if (d.used[i]) return;
   var ch = d.cards[i];
   if (ch === PASSWORD[p.pwIndex]){
-    d.used[i] = true; p.pwIndex++;
+    d.used[i] = true; p.pwIndex++; p.wrongAttempts = 0;
     addScore(p, 20);
     var enB = p.energy; gainEnergy(p, 4);
     if (enB < 100 && p.energy >= 100) setTimeout(function(){ if (!state.gameOver) SFX.charge(p); }, 300);
@@ -2220,13 +2376,17 @@ function passwordTap(p, btn){
     }
   } else {
     btn.classList.add("bad");
-    toast(p, "順序不對，自己 -5 HP");
-    onWrong(p);
+    var attempts = handleWrong(p);
+    if (state.gameOver) return;
+    toast(p, attempts >= MAX_WRONG
+      ? "順序錯 2 次！自己 -10 HP，鎖定後重置順序"
+      : "順序不對！自己 -10 HP，鎖定 3 秒，還可答 1 次");
     setTimeout(function(){ btn.classList.remove("bad"); }, 500);
   }
 }
 function useItem(p, key){
   if (!canAct(p) || p.items[key] <= 0) return;
+  if (key === "peek" && isAnswerLocked(p)){ toast(p, "鎖定中不能偷看，解除後再用"); return; }
   ensureAudio();
   var def = opponent(p);
   p.items[key]--;
@@ -2317,6 +2477,11 @@ function win(winner, reason){
     $("panel"+loser.team).classList.add("ko");
     toast(loser, "被擊倒了！");
   }
+  [winner, loser].forEach(function(pl){
+    clearTimeout(pl.lockTimer); pl.answerLockedUntil = 0;
+    var lov = el(pl,"lock"); if (lov) lov.classList.remove("on");
+    var fov = el(pl,"freeze"); if (fov) fov.classList.remove("on");
+  });
   renderStats(winner); renderStats(loser);
   renderItems(winner); renderItems(loser);
   if (reason === "door") SFX.door(winner); else SFX.ko(loser);
