@@ -576,6 +576,126 @@
   }
   .mini-result small { display:block; font-size:clamp(14px,2.4vh,19px); color:#fff; }
 
+
+  /* ===== TERRAIN (地形變化) ===== */
+  .panel { overflow:hidden; }
+  .panel > .stats, .panel > .play-area, .panel > .bottom-bar { position:relative; z-index:2; }
+  .terrain-layer { position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden; transition:background .8s ease; }
+  .terrain-layer svg { position:absolute; left:0; right:0; bottom:0; width:100%; height:58%; display:block; opacity:.62; }
+  .panel[data-terrain="upstream"] .terrain-layer { background:linear-gradient(180deg, rgba(70,150,110,.20), rgba(20,70,60,.10) 55%, rgba(30,110,140,.28)); }
+  .panel[data-terrain="midstream"] .terrain-layer { background:linear-gradient(180deg, rgba(90,170,90,.18), rgba(30,90,70,.10) 55%, rgba(35,130,170,.26)); }
+  .panel[data-terrain="downstream"] .terrain-layer { background:linear-gradient(180deg, rgba(200,180,90,.16), rgba(120,110,50,.08) 55%, rgba(50,150,180,.24)); }
+  .panel[data-terrain="coast"] .terrain-layer { background:linear-gradient(180deg, rgba(80,180,220,.20), rgba(40,120,180,.10) 50%, rgba(20,90,160,.34)); }
+  .panel[data-terrain="volcano"] .terrain-layer { background:linear-gradient(180deg, rgba(200,80,40,.22), rgba(120,40,20,.14) 55%, rgba(180,60,10,.30)); }
+  .panel[data-terrain="mine"] .terrain-layer { background:linear-gradient(180deg, rgba(90,70,140,.20), rgba(40,30,70,.16) 55%, rgba(20,14,40,.42)); }
+  .panel[data-terrain="gate"] .terrain-layer { background:linear-gradient(180deg, rgba(255,200,80,.20), rgba(160,110,30,.12) 55%, rgba(90,60,10,.34)); }
+  .terrain-badge {
+    font-size:11.5px; font-weight:900; white-space:nowrap; color:#ffe9b8;
+    background:rgba(0,0,0,.48); border:2px solid rgba(255,209,102,.65); border-radius:999px; padding:2px 9px;
+  }
+  .terrain-badge.pulse { animation:terrainPulse .8s ease; }
+  @keyframes terrainPulse { 0%{transform:scale(1)} 35%{transform:scale(1.22); background:rgba(185,111,18,.9); color:#fff} 100%{transform:scale(1)} }
+  .t-flow { stroke-dasharray:14 10; animation:tFlow 1.1s linear infinite; }
+  @keyframes tFlow { to { stroke-dashoffset:-24; } }
+  .t-wave { animation:tWave 2.6s ease-in-out infinite alternate; }
+  @keyframes tWave { from{transform:translateX(-14px)} to{transform:translateX(14px)} }
+  .t-lava { animation:tLava 1.5s ease-in-out infinite alternate; }
+  @keyframes tLava { from{opacity:.55} to{opacity:1} }
+  .t-smoke { animation:tSmoke 3.4s ease-in-out infinite alternate; }
+  @keyframes tSmoke { from{transform:translate(0,4px); opacity:.55} to{transform:translate(10px,-8px); opacity:.95} }
+  .t-spark { transform-origin:center; transform-box:fill-box; animation:tSpark 1.6s ease-in-out infinite alternate; }
+  @keyframes tSpark { from{transform:scale(.65) rotate(-8deg); opacity:.45} to{transform:scale(1.18) rotate(8deg); opacity:1} }
+  .t-drift { animation:tDrift 5s ease-in-out infinite alternate; }
+  @keyframes tDrift { from{transform:translateX(-10px)} to{transform:translateX(16px)} }
+  .t-glow { animation:tGlow 1.8s ease-in-out infinite alternate; }
+  @keyframes tGlow { from{opacity:.35} to{opacity:.9} }
+  /* next-event meter in the spine */
+  .event-meter {
+    display:flex; flex-direction:column; align-items:center; gap:3px; color:#ffe9b8;
+    background:rgba(0,0,0,.45); border:2px solid rgba(255,209,102,.55); border-radius:14px; padding:6px 4px;
+    font-size:11px; font-weight:900; line-height:1.15; text-align:center; width:46px;
+  }
+  .event-meter .em-dots { display:flex; gap:4px; }
+  .event-meter .em-dots i { width:10px; height:10px; border-radius:50%; background:rgba(255,255,255,.22); border:1.5px solid rgba(255,255,255,.5); }
+  .event-meter .em-dots i.on { background:#ffd166; border-color:#fff3d6; box-shadow:0 0 8px rgba(255,209,102,.9); }
+  .event-meter.ready { animation:betPulse .45s ease-in-out infinite alternate; border-color:#ffd166; }
+  .buff-tag.treasure { color:#ffe9b8; border-color:#ffd166; background:rgba(140,90,5,.65); }
+
+  /* ===== RANDOM EVENT CARD (隨機事件) ===== */
+  #eventOverlay {
+    position:fixed; inset:0; z-index:58; display:grid; place-items:center; padding:14px;
+    background:rgba(8,10,16,.66); overflow:hidden;
+  }
+  #eventOverlay::before {
+    content:""; position:absolute; inset:-20%; pointer-events:none; opacity:.5;
+    background:radial-gradient(circle at 50% 42%, rgba(255,209,102,.5), transparent 42%);
+    animation:eventHalo 1.6s ease-in-out infinite alternate;
+  }
+  @keyframes eventHalo { from{transform:scale(.92); opacity:.35} to{transform:scale(1.08); opacity:.65} }
+  #eventOverlay.ev-earthquake, #eventOverlay.ev-landslide { background:rgba(26,18,10,.74); }
+  #eventOverlay.ev-flood, #eventOverlay.ev-river { background:rgba(6,30,52,.72); }
+  #eventOverlay.ev-volcano { background:rgba(48,14,6,.74); }
+  #eventOverlay.ev-treasure, #eventOverlay.ev-crystal { background:rgba(34,26,6,.72); }
+  #eventOverlay.ev-fossil { background:rgba(36,30,14,.72); }
+  .event-fx { position:absolute; inset:0; pointer-events:none; opacity:.55; }
+  #eventOverlay.ev-flood .event-fx, #eventOverlay.ev-river .event-fx {
+    background:repeating-linear-gradient(115deg, transparent 0 26px, rgba(140,220,255,.35) 26px 29px, transparent 29px 54px);
+    animation:eventRain .55s linear infinite;
+  }
+  @keyframes eventRain { to { background-position:60px 90px; } }
+  #eventOverlay.ev-volcano .event-fx, #eventOverlay.ev-earthquake .event-fx {
+    background-image:radial-gradient(circle, rgba(255,160,60,.95) 2.5px, transparent 3.5px), radial-gradient(circle, rgba(255,90,40,.8) 2px, transparent 3px);
+    background-size:90px 90px, 64px 64px; animation:eventEmbers 1.5s linear infinite;
+  }
+  @keyframes eventEmbers { to { background-position:0 -180px, 30px -128px; } }
+  #eventOverlay.ev-treasure .event-fx, #eventOverlay.ev-crystal .event-fx, #eventOverlay.ev-fossil .event-fx {
+    background-image:radial-gradient(circle, rgba(255,233,168,.95) 2.5px, transparent 3.5px);
+    background-size:72px 72px; animation:eventEmbers 2.6s linear infinite;
+  }
+  .event-wrap { position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; gap:10px; width:min(480px,100%); }
+  .event-kicker {
+    font-size:clamp(15px,2.6vh,21px); font-weight:900; letter-spacing:.34em; text-indent:.34em; color:#ffd166;
+    text-shadow:0 3px 0 rgba(0,0,0,.55), 0 0 26px rgba(255,180,60,.8);
+    animation:eventKicker .6s cubic-bezier(.2,.9,.3,1.4) both;
+  }
+  @keyframes eventKicker { from{opacity:0; transform:translateY(-22px) scale(.8)} to{opacity:1; transform:none} }
+  .event-card {
+    width:100%; text-align:center; color:#33302a; border-radius:26px; padding:16px 22px 18px;
+    background:linear-gradient(180deg,#fffaf0,#f7ead2); border:5px solid #ffd166;
+    box-shadow:0 26px 64px rgba(0,0,0,.62), 0 0 0 4px rgba(255,209,102,.35), 0 0 54px rgba(255,180,60,.45);
+    animation:eventCardIn .72s cubic-bezier(.2,.9,.3,1.25) both;
+  }
+  @keyframes eventCardIn {
+    0%{opacity:0; transform:perspective(900px) rotateY(88deg) translateY(46px) scale(.72)}
+    55%{opacity:1; transform:perspective(900px) rotateY(-14deg) translateY(-8px) scale(1.05)}
+    78%{transform:perspective(900px) rotateY(6deg) scale(.99)}
+    100%{opacity:1; transform:none}
+  }
+  .event-art { width:clamp(118px,22vh,168px); height:clamp(118px,22vh,168px); margin:0 auto; animation:eventArtBob 1.5s ease-in-out infinite alternate; }
+  .event-art svg { width:100%; height:100%; display:block; filter:drop-shadow(0 10px 12px rgba(0,0,0,.28)); }
+  @keyframes eventArtBob { from{transform:translateY(3px) rotate(-1.6deg) scale(.985)} to{transform:translateY(-7px) rotate(1.6deg) scale(1.03)} }
+  .event-title { font-size:clamp(30px,5.6vh,46px); font-weight:900; line-height:1.15; color:#7a3a05; text-shadow:0 2px 0 #ffe9b8; }
+  .event-desc { font-size:clamp(15px,2.5vh,19px); font-weight:800; line-height:1.55; color:#6a5736; margin-top:4px; }
+  .event-result {
+    min-height:34px; margin-top:10px; font-size:clamp(17px,3vh,23px); font-weight:900; line-height:1.45; color:#b03a1e;
+    opacity:0; transform:translateY(10px) scale(.92); transition:opacity .3s ease, transform .3s cubic-bezier(.2,.9,.3,1.4);
+  }
+  .event-result.show { opacity:1; transform:none; }
+  .event-result.good { color:#1e7d3a; }
+  #eventBtn {
+    margin-top:8px; border:none; border-radius:999px; padding:11px 40px; font-size:18px; font-weight:900; color:#3a2405;
+    background:linear-gradient(180deg,#ffe08a,#ffb340); box-shadow:0 5px 0 #b96f12;
+  }
+  #eventBtn:active { transform:translateY(3px); box-shadow:0 2px 0 #b96f12; }
+  #eventBtn:disabled { filter:grayscale(.55) brightness(.85); cursor:wait; }
+  .event-progress { width:min(320px,80%); height:9px; border-radius:999px; background:rgba(0,0,0,.55); border:1.5px solid rgba(255,255,255,.4); overflow:hidden; }
+  .event-progress i { display:block; height:100%; width:100%; background:linear-gradient(90deg,#ffd166,#ff9e57); transform-origin:left center; }
+  @media (max-aspect-ratio: 1/1), (max-width: 720px) {
+    .event-meter { flex-direction:row; width:auto; padding:4px 10px; }
+    .terrain-badge { font-size:10.5px; padding:2px 7px; }
+    .event-card { padding:12px 16px 14px; }
+  }
+
   /* portrait / narrow: stack panels top-bottom */
   @media (max-aspect-ratio: 1/1), (max-width: 720px) {
     #gameScreen { grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(0,1fr) 48px minmax(0,1fr); }
@@ -649,7 +769,8 @@
   @media (prefers-reduced-motion: reduce) {
     .fighter.bob .art, .ult-btn.ready, .opt-btn.peek, .match-btn.peek, .pw-btn.peek, .freeze-overlay svg,
     body.shake, body.shake-big, #gameScreen.ult-mode, .slot-lights i, .reel.win-cell, .lock-overlay svg,
-    .fighter.on-fire .flame-ring, .bet-btn.has-bet, .mini-side.winner, .mini-side.winner .m-art, .mini-clock.urgent { animation: none !important; }
+    .fighter.on-fire .flame-ring, .bet-btn.has-bet, .mini-side.winner, .mini-side.winner .m-art, .mini-clock.urgent,
+    .t-flow, .t-wave, .t-lava, .t-smoke, .t-spark, .t-drift, .t-glow, .event-art, .event-meter.ready, #eventOverlay::before, .event-fx { animation: none !important; }
   }
 </style>
 </head>
@@ -660,7 +781,7 @@
   <div class="sel-head">
     <div>
       <h1>大地的奧秘 <span class="pk">雙人 PK</span> 闖關</h1>
-      <div class="sub">岩石・礦物・河流 — 答題、操作挑戰、賭分抽卡，解開 10 道關卡打開大地之門！</div>
+      <div class="sub">岩石・礦物・河流 — 答題、操作挑戰、賭分抽卡、隨機事件與地形變化，解開 10 道關卡打開大地之門！</div>
     </div>
     <div class="head-btns">
       <button class="ghost-btn" id="rulesBtn" type="button">玩法</button>
@@ -697,6 +818,7 @@
   <div class="spine">
     <button class="spine-btn mute-btn" type="button" aria-label="音效開關"></button>
     <div class="vs-badge">VS</div>
+    <div class="event-meter" id="eventMeter" title="每過 2 關（兩隊合計）抽一張大地隨機事件卡"><span>事件</span><span class="em-dots"><i></i><i></i></span></div>
     <button class="spine-btn" id="quitBtn" type="button" aria-label="回到選角"></button>
   </div>
   <div class="panel" data-team="B" id="panelB"></div>
@@ -707,6 +829,23 @@
 <div id="ultBanner"></div>
 <div id="countdown" class="hidden"><div class="cd-num" id="cdNum">3</div></div>
 <canvas id="confetti" class="hidden"></canvas>
+
+
+<!-- ===== RANDOM EVENT ===== -->
+<div id="eventOverlay" class="hidden" role="dialog" aria-label="大地隨機事件">
+  <div class="event-fx"></div>
+  <div class="event-wrap">
+    <div class="event-kicker">大地隨機事件</div>
+    <div class="event-card" id="eventCard">
+      <div class="event-art" id="eventArt"></div>
+      <div class="event-title" id="eventTitle"></div>
+      <div class="event-desc" id="eventDesc"></div>
+      <div class="event-result" id="eventResult" role="status" aria-live="polite"></div>
+      <button id="eventBtn" type="button" disabled>事件發生中…</button>
+    </div>
+    <div class="event-progress"><i id="eventProgressFill"></i></div>
+  </div>
+</div>
 
 <!-- ===== MINI GAME ===== -->
 <div id="miniOverlay" class="hidden" role="dialog" aria-label="操作挑戰小遊戲">
@@ -735,6 +874,8 @@
       <li>共 <b>10 關</b>：選擇題、<b>卡通圖片題</b>（看圖選答案）與配對題交錯出現，每過一關解鎖密碼的一個字。兩隊題目相同、選項順序不同。題庫共<b>選擇題 145 題、配對 20 組、圖片題 36 題</b>，每局隨機抽題，同一概念不重複出現，上一局出過的題目下一局也會避開。</li>
       <li>獲勝的一方還可以<b>轉水果盤</b>：三個水果一樣拿獎盃加 300 分，兩個一樣加 100 分！</li>
       <li>答對就<b>攻擊對手</b>（選擇題 -12 HP，配對每組 -3 HP），連續答對有連擊加成，<b>連對 3 題角色燃起火焰</b>。</li>
+      <li><b>隨機事件：</b>兩隊合計每過 <b>2 關</b>就抽一張大地事件卡，全屏動畫後立刻生效：<b>地震</b>雙方扣血、<b>洪水</b>沖走領先者的道具、<b>火山爆發</b>領先者扣血、<b>寶藏礦脈</b>下一題先答對多拿 80 分、<b>河流改道</b>兩邊選項位置全交換、<b>化石發現</b>落後者回血，還有山崩與彩虹水晶。落後越多，越容易抽到幫忙逆轉的事件；事件傷害不會把人打到 0 HP，至少保留 1 HP。</li>
+      <li><b>地形變化：</b>每過一關地形就跟著變——河流<b>上游（侵蝕）→中游（搬運）→下游（堆積）→海岸→火山→礦坑</b>，之後再進峽谷瀑布、海蝕地形、火山口與水晶礦坑，最後到大地之門。兩邊地形各自跟著自己的進度走，看背景就知道對方闖到哪了。</li>
       <li><b>操作小遊戲穿插：</b>任一隊先過<b>第 2、4、6、8 關</b>就觸發 15 秒操作挑戰，左右兩邊<b>同時操作競速</b>（收集礦物岩石、拖石頭到河流上中下游、選工具刻劃礦物，三種輪替）。小遊戲贏的隊伍<b>額外攻擊對手 14 HP</b> 並加分，平手兩隊都加分。</li>
       <li><b>搶答賭分：</b>每隊開局有 100 分本金。每題答題前點下方<b>「賭分」</b>可下注 20／50／100 分：答對贏回<b>雙倍</b>（淨賺下注分數），答錯<b>扣掉下注分數</b>。配對題要全部配對完成才贏賭分，配錯就輸掉。</li>
       <li>答錯自己 <b>-10 HP</b> 並<b>鎖定答題 3 秒</b>（選項變灰、顯示倒數，鎖定期間不能點）。鎖定期間對方先答對，就<b>搶走這次攻擊</b>：對方攻擊你，你這題直接換新題目。</li>
@@ -1863,6 +2004,46 @@ var SFX = {
     noiseHit(0.7, 0.05, 0.10, 0, 1400, 0.5, "bandpass", 2400);
     tone(2400, 0.45, "sine", 0.5, 0.05, 0.3, 3100);
   },
+  eventCard:function(){ /* event card flip-in + drum roll */
+    noiseHit(0.22, 0, 0.12, 0, 1800, 1.2, "bandpass", 5200);
+    [0, 0.09, 0.18, 0.27].forEach(function(t){ thump(t, 0.16, 0, 150, 62); });
+    tone(587, 0.3, "triangle", 0.3, 0.17, 0);
+    tone(880, 0.38, "triangle", 0.42, 0.17, 0);
+    tone(1175, 0.5, "sine", 0.54, 0.14, 0);
+  },
+  event:function(id){
+    if (id === "earthquake"){ /* deep rumble + cracking ground */
+      rumble(0, 1.15, 0.30, 0); rumble(0.12, 0.9, 0.22, -0.4); rumble(0.2, 0.9, 0.22, 0.4);
+      [0.05, 0.3, 0.58].forEach(function(t){ thump(t, 0.4, 0, 105, 34); noiseHit(0.3, t, 0.16, 0, 800, 0.7, "lowpass", 140); });
+      tone(73, 1.0, "sine", 0, 0.2, 0, 41);
+    } else if (id === "flood" || id === "river"){ /* rushing water sweep */
+      noiseHit(1.0, 0, 0.22, -0.5, 500, 0.6, "bandpass", 2400);
+      noiseHit(0.95, 0.15, 0.20, 0.5, 1500, 0.6, "bandpass", 620);
+      tone(330, 0.8, "sine", 0.05, 0.12, 0, 784);
+      [0.2, 0.38, 0.56, 0.74].forEach(function(t){ tone(1300 + t*900, 0.12, "sine", t, 0.07, t<0.5?-0.4:0.4, 900); });
+    } else if (id === "volcano"){ /* eruption blast */
+      thump(0, 0.5, 0, 92, 30);
+      noiseHit(1.0, 0.04, 0.26, 0, 1000, 0.55, "lowpass", 150);
+      rumble(0.05, 0.9, 0.24, 0);
+      [0.18, 0.4, 0.64].forEach(function(t){ noiseHit(0.32, t, 0.15, t<0.4?-0.35:0.35, 2600, 0.9, "bandpass", 480); });
+      tone(174, 0.75, "sawtooth", 0.12, 0.11, 0, 87);
+    } else if (id === "landslide"){ /* rocks tumbling down */
+      [0, 0.14, 0.3, 0.48, 0.68].forEach(function(t, i){
+        thump(t, 0.30 - i*0.03, -0.4 + i*0.2, 150 - i*10, 46);
+        noiseHit(0.2, t, 0.14, -0.4 + i*0.2, 1100, 0.8, "bandpass", 300);
+      });
+      rumble(0, 0.85, 0.18, 0);
+    } else if (id === "treasure" || id === "crystal"){ /* sparkling discovery */
+      [784, 988, 1175, 1568, 2093].forEach(function(f, i){ tone(f, 0.34, "triangle", i*0.1, 0.17, i%2?0.35:-0.35); });
+      [0.15, 0.32, 0.5].forEach(function(t){ tone(2637, 0.16, "sine", t, 0.10, 0); });
+      noiseHit(0.55, 0.05, 0.08, 0, 4600, 1.8, "bandpass", 7200);
+    } else { /* fossil: ancient chime */
+      [523, 659, 784, 1047].forEach(function(f, i){ tone(f, 0.5, "sine", i*0.14, 0.16, i%2?0.3:-0.3); });
+      tone(1319, 0.7, "sine", 0.6, 0.13, 0);
+      noiseHit(0.6, 0.08, 0.07, 0, 3800, 2, "bandpass", 6400);
+      rumble(0.05, 0.45, 0.08, 0);
+    }
+  },
   prize:function(side){
     var pan = panOf(side), m = pitchOf(side);
     [659, 880, 1047, 1319].forEach(function(f, i){ tone(f * m, 0.24, "triangle", i * 0.11, 0.17, pan); });
@@ -1882,7 +2063,8 @@ var state = {
      re-selecting keep XP / unlocks; reloading the page resets it */
   progression:{ totalWins:0, chars:{} },
   mini:{ active:false, phase:"idle", type:null, timerId:null, timeouts:[], scores:{A:0,B:0}, sides:{}, content:null, pauseStart:0, lastTickSec:-1 },
-  miniOrder:[], miniCount:0, miniCheckpoints:{}, miniQueued:false
+  miniOrder:[], miniCount:0, miniCheckpoints:{}, miniQueued:false,
+  eventActive:false, eventPending:false, eventClears:0, eventCount:0, lastEvent:null, treasureBonus:false, eventTimers:[], eventPauseStart:0
 };
 CHARACTERS.forEach(function(c){ state.progression.chars[c.id] = { xp:0, wins:0 }; });
 var XP_LEVELS = [0, 60, 140, 240, 360]; /* cumulative XP for Lv1..Lv5 */
@@ -1985,9 +2167,11 @@ function panelHTML(p){
       + '<span>'+ITEMS[k].name+'</span><span class="cnt">0</span></button>';
   }).join("");
   return ''
+  + '<div class="terrain-layer" data-el="terrainLayer" aria-hidden="true">'+terrainSVG(terrainForLevel(0).id)+'</div>'
   + '<div class="stats">'
   +   '<div class="stats-top">'
-  +     '<span class="p-name">'+esc(p.name)+'</span><span class="p-charname">'+c.name+' Lv'+charLevel(p.charId)+'</span>'
+    +     '<span class="p-name">'+esc(p.name)+'</span><span class="p-charname">'+c.name+' Lv'+charLevel(p.charId)+'</span>'
+  +     '<span class="terrain-badge" data-el="terrain">'+terrainForLevel(0).name+'</span>'
   +     '<span class="level-badge" data-el="level">LEVEL 1/10</span>'
   +     '<span class="stat-chip">'+icon("clock")+'<span><span class="lbl">TIME</span> <span data-el="time">00:00</span></span></span>'
   +     '<span class="stat-chip">'+icon("star")+'<span><span class="lbl">SCORE</span> <span data-el="score">0</span></span></span>'
@@ -2069,7 +2253,8 @@ function drawGameQuestions(){
 
 function initGame(){
   state.token++;
-  cancelMini();
+  cancelMini(); cancelEvent();
+  state.eventPending = false; state.eventClears = 0; state.eventCount = 0; state.lastEvent = null; state.treasureBonus = false;
   state.miniOrder = shuffle(["collect","river","hardness"]);
   state.miniCount = 0; state.miniCheckpoints = {}; state.miniQueued = false;
   state.gameOver = false; state.locked = true;
@@ -2096,6 +2281,7 @@ function initGame(){
     var panel = $("panel"+t);
     panel.className = "panel"; panel.setAttribute("data-team", t);
     panel.innerHTML = panelHTML(p);
+    p.terrainId = null;
     p.items[state.itemRewards[0]]++;
     setupStage(p);
     renderStats(p); renderItems(p);
@@ -2103,6 +2289,7 @@ function initGame(){
   $("selectScreen").classList.add("hidden");
   $("victoryOverlay").classList.add("hidden");
   $("gameScreen").classList.remove("hidden");
+  renderEventMeter();
   countdown();
 }
 
@@ -2135,7 +2322,7 @@ function countdown(){
 
 function tick(){
   if (state.gameOver) return;
-  if (!state.mini.active) state.elapsedMs += 200;
+  if (!state.mini.active && !state.eventActive) state.elapsedMs += 200;
   else if (state.mini.phase === "play") miniTickUpdate(200);
   var now = Date.now();
   ["A","B"].forEach(function(t){
@@ -2210,6 +2397,7 @@ function setupStage(p, replacement){
     p.pwIndex = 0;
     p.stageData = { type:type, itemKey:"password", cards: shuffle(PASSWORD.split("")), used:{} };
   }
+  applyTerrain(p);
   renderStage(p);
 }
 
@@ -2218,7 +2406,7 @@ function renderStage(p){
   var d = p.stageData;
   if (d.type === "mcq" || d.type === "pic"){
     bubble.classList.toggle("has-pic", d.type === "pic");
-    bubble.innerHTML = '<div class="q-tag">第 '+(p.level+1)+' 關・'+(d.type==="pic"?"圖片題（看圖選答案）・最多答 2 次":"選擇題")+'</div>'
+    bubble.innerHTML = '<div class="q-tag">第 '+(p.level+1)+' 關・'+terrainForLevel(p.level).name+'・'+(d.type==="pic"?"圖片題（看圖選答案）・最多答 2 次":"選擇題")+'</div>'
       + (d.type==="pic" ? '<div class="q-pic">'+picSVG(d.picId)+'</div>' : '')
       + '<div class="q-text">'+esc(d.q[0])+'</div>'
       + '<div class="q-sub">答對攻擊對手，解鎖密碼第 '+(p.level+1)+' 個字・答錯扣 10 HP 鎖定 3 秒，每題最多答 2 次</div>';
@@ -2228,7 +2416,7 @@ function renderStage(p){
     }).join("") + '</div>';
   } else if (d.type === "match"){
     bubble.classList.remove("has-pic");
-    bubble.innerHTML = '<div class="q-tag">第 '+(p.level+1)+' 關・配對題</div>'
+    bubble.innerHTML = '<div class="q-tag">第 '+(p.level+1)+' 關・'+terrainForLevel(p.level).name+'・配對題</div>'
       + '<div class="q-text">'+esc(d.set.title)+'</div>'
       + '<div class="q-sub">點左邊的詞，再點右邊正確的配對（已完成 '+d.doneCount+'/4）・配錯扣 10 HP 鎖定 3 秒，錯 2 次換題</div>';
     stage.innerHTML = '<div class="match-wrap">'
@@ -2242,7 +2430,7 @@ function renderStage(p){
     var slots = "";
     for (var i=0;i<10;i++) slots += '<span class="pw-slot'+(i<p.pwIndex?" filled":"")+'">'+(i<p.pwIndex?PASSWORD[i]:"?")+'</span>';
     bubble.classList.remove("has-pic");
-    bubble.innerHTML = '<div class="q-tag">大地之門・密碼（答錯扣 10 HP 鎖定 3 秒）</div>'
+    bubble.innerHTML = '<div class="q-tag">大地之門・密碼門・密碼（答錯扣 10 HP 鎖定 3 秒）</div>'
       + '<div class="q-text">把 10 個字依正確順序點出來開門！</div>'
       + '<div class="pw-slots">'+slots+'</div>';
     stage.innerHTML = '<div class="pw-grid">' + d.cards.map(function(ch,i){
@@ -2272,6 +2460,7 @@ function renderStats(p){
   var buffs = "";
   if (p.shield) buffs += '<span class="buff-tag shield">護盾</span>';
   if (p.double) buffs += '<span class="buff-tag double">雙倍攻擊</span>';
+  if (state.treasureBonus) buffs += '<span class="buff-tag treasure">寶藏搶答 +80</span>';
   el(p,"buffs").innerHTML = buffs;
   el(p,"fighter").classList.toggle("shielded", p.shield);
   var ultBtn = $("panel"+p.team).querySelector(".ult-btn");
@@ -2535,6 +2724,14 @@ function onCorrect(p, baseDmg, scoreGain, energyGain, label, allowCombo){
   gainEnergy(p, energyGain);
   if (p.streak >= 2) SFX.flame(p, p.streak);
   if (enBefore < 100 && p.energy >= 100) setTimeout(function(){ if (!state.gameOver) SFX.charge(p); }, 420);
+  if (state.treasureBonus){
+    state.treasureBonus = false;
+    addScore(p, 80); gainEnergy(p, 15);
+    floatText(p, "寶藏礦脈 +80", "heal");
+    toast(p, "搶到寶藏礦脈！+80 分，能量 +15");
+    setTimeout(function(){ if (!state.gameOver) SFX.prize(p); }, 260);
+    renderStats(opponent(p));
+  }
   dealDamage(p, opponent(p), baseDmg + comboBonus, label, false);
   maybeSteal(p);
   p.drawProgress += (allowCombo ? 1 : 0.25) + ((allowCombo && p.streak >= 3) ? 0.5 : 0);
@@ -2571,11 +2768,23 @@ function levelClear(p){
       }, 1150);
     }
   }
+  /* random event: every 2 level-clears combined across both teams.
+     If a mini-game is queued/active, the event waits until it ends. */
+  if (!state.gameOver){
+    state.eventClears++;
+    renderEventMeter();
+    if (state.eventClears >= 2){
+      state.eventClears = 0;
+      state.eventPending = true;
+      renderEventMeter();
+      maybeStartEvent(1350);
+    }
+  }
 }
 
 /* ================= ACTIONS ================= */
 function canAct(p){
-  return !state.locked && !state.gameOver && !p.locked && Date.now() >= p.frozenUntil;
+  return !state.locked && !state.gameOver && !state.eventActive && !p.locked && Date.now() >= p.frozenUntil;
 }
 function isAnswerLocked(p){ return Date.now() < p.answerLockedUntil; }
 function canAnswer(p){ return canAct(p) && !isAnswerLocked(p); }
@@ -3043,6 +3252,13 @@ function renderHardRound(team){
 function startMini(){
   var m = state.mini;
   if (m.active || state.gameOver) return;
+  if (state.eventActive){
+    var retryToken = state.token;
+    setTimeout(function(){
+      if (retryToken === state.token && !state.gameOver && !state.mini.active) startMini();
+    }, 850);
+    return;
+  }
   ensureAudio();
   m.type = state.miniOrder[state.miniCount % state.miniOrder.length];
   state.miniCount++;
@@ -3178,6 +3394,7 @@ function finishMini(winner){
   }
   renderStats(state.players.A); renderStats(state.players.B);
   tick();
+  maybeStartEvent(1750); /* a random event due during the mini-game fires now */
 }
 /* ---- mini inputs ---- */
 function collectTap(team, idx, btn){
@@ -3351,11 +3568,497 @@ $("miniOverlay").addEventListener("click", function(e){
   else if (kind === "tool") hardTap(team, parseInt(btn.getAttribute("data-i"),10), btn);
 });
 
+
+/* ================= TERRAIN (地形變化) =================
+   Each panel's scenery follows that team's own progress:
+   上游侵蝕 → 中游搬運 → 下游堆積 → 海岸 → 火山 → 礦坑 →
+   峽谷瀑布 → 海蝕地形 → 火山口 → 水晶礦坑 → 大地之門. */
+var TERRAINS = [
+  { id:"upstream",   name:"河流上游", sub:"侵蝕作用強" },
+  { id:"midstream",  name:"河流中游", sub:"搬運作用" },
+  { id:"downstream", name:"河流下游", sub:"堆積作用" },
+  { id:"coast",      name:"海岸",     sub:"海浪侵蝕與堆積" },
+  { id:"volcano",    name:"火山地帶", sub:"岩漿冷卻成岩" },
+  { id:"mine",       name:"礦坑深處", sub:"尋找礦物寶藏" },
+  { id:"upstream",   name:"峽谷瀑布", sub:"向下侵蝕" },
+  { id:"coast",      name:"海蝕地形", sub:"海浪侵蝕" },
+  { id:"volcano",    name:"火山口",   sub:"火成岩誕生地" },
+  { id:"mine",       name:"水晶礦坑", sub:"礦物硬度" },
+  { id:"gate",       name:"大地之門", sub:"密碼門" }
+];
+function terrainForLevel(level){ return TERRAINS[Math.max(0, Math.min(10, level || 0))]; }
+function terrainSVG(id){
+  var wrap = function(inner){
+    return '<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' + inner + '</svg>';
+  };
+  var spark = function(x,y,c,d){
+    return '<path class="t-spark" style="animation-delay:'+d+'s" d="M'+x+' '+(y-11)+' l3 8 8 3 -8 3 -3 8 -3-8 -8-3 8-3Z" fill="'+c+'"/>';
+  };
+  if (id === "upstream") return wrap(
+    '<circle cx="344" cy="38" r="22" fill="#ffd166" opacity=".85"/>'
+    + '<g class="t-drift" fill="#ffffff" opacity=".55"><ellipse cx="70" cy="36" rx="42" ry="13"/><ellipse cx="104" cy="28" rx="30" ry="11"/></g>'
+    + '<path d="M-10 240 L70 74 L128 150 L196 40 L262 142 L322 66 L410 240Z" fill="#3f6b52"/>'
+    + '<path d="M196 40 L222 84 L202 96 L184 78Z M70 74 L92 108 L72 118 L56 100Z M322 66 L342 98 L324 108 L308 92Z" fill="#eaf6ff" opacity=".9"/>'
+    + '<path d="M-10 240 L90 128 L168 196 L252 116 L330 190 L410 132 L410 240Z" fill="#2c4f3c"/>'
+    + '<path d="M196 96 q6 44-8 72 q-12 26 4 72" fill="none" stroke="#7fd4ff" stroke-width="17" stroke-linecap="round" opacity=".8"/>'
+    + '<path class="t-flow" d="M196 96 q6 44-8 72 q-12 26 4 72" fill="none" stroke="#eaf9ff" stroke-width="6" stroke-linecap="round"/>'
+    + '<g fill="#1e3d2c"><path d="M52 196 l15-38 15 38Z"/><path d="M86 210 l12-30 12 30Z"/><path d="M300 202 l14-36 14 36Z"/><path d="M336 214 l11-28 11 28Z"/></g>'
+    + '<g fill="#8d97a3"><path d="M128 226 l16-18 20 8-4 14Z"/><path d="M238 230 l14-15 18 7-3 12Z"/></g>');
+  if (id === "midstream") return wrap(
+    '<circle cx="52" cy="36" r="21" fill="#ffd166" opacity=".85"/>'
+    + '<g class="t-drift" fill="#ffffff" opacity=".5"><ellipse cx="300" cy="34" rx="46" ry="13"/><ellipse cx="336" cy="26" rx="30" ry="10"/></g>'
+    + '<path d="M-10 240 L-10 128 Q90 76 190 118 T410 104 L410 240Z" fill="#4a7d4f"/>'
+    + '<path d="M-10 240 L-10 172 Q110 128 220 162 T410 150 L410 240Z" fill="#38603e"/>'
+    + '<path d="M-16 196 Q90 150 168 188 T330 176 Q382 168 416 190 L416 240 L-16 240Z" fill="#2e7fb8" opacity=".85"/>'
+    + '<path class="t-flow" d="M-10 204 Q96 162 172 196 T334 186 Q384 178 410 196" fill="none" stroke="#c9efff" stroke-width="7" stroke-linecap="round"/>'
+    + '<path class="t-flow" style="animation-duration:1.6s" d="M-10 224 Q110 190 200 218 T410 214" fill="none" stroke="#8fe0ff" stroke-width="5" stroke-linecap="round"/>'
+    + '<g fill="#22472c"><path d="M66 150 l14-36 14 36Z"/><path d="M104 158 l11-28 11 28Z"/><path d="M292 146 l14-36 14 36Z"/><path d="M330 154 l11-28 11 28Z"/></g>'
+    + '<g fill="#a8b2ba"><ellipse cx="150" cy="206" rx="17" ry="10"/><ellipse cx="258" cy="196" rx="14" ry="9"/><ellipse cx="356" cy="212" rx="15" ry="9"/></g>');
+  if (id === "downstream") return wrap(
+    '<circle cx="356" cy="34" r="21" fill="#ffd166" opacity=".9"/>'
+    + '<g class="t-drift" fill="#ffffff" opacity=".5"><ellipse cx="84" cy="32" rx="44" ry="12"/></g>'
+    + '<path d="M-10 240 L-10 140 Q140 112 270 132 T410 124 L410 240Z" fill="#7d9a52"/>'
+    + '<path d="M120 132 Q170 168 158 240 L252 240 Q238 176 282 134 Q200 120 120 132Z" fill="#35a7d8" opacity=".88"/>'
+    + '<path class="t-flow" d="M196 140 Q216 182 206 236" fill="none" stroke="#eaf9ff" stroke-width="7" stroke-linecap="round"/>'
+    + '<ellipse cx="206" cy="196" rx="42" ry="15" fill="#e8cf96"/>'
+    + '<path d="M158 240 Q120 214 58 222 L-10 232 L-10 240Z M252 240 Q300 212 368 220 L410 228 L410 240Z" fill="#5d84b8" opacity=".8"/>'
+    + '<g stroke="#3f6b3a" stroke-width="4" stroke-linecap="round"><path d="M52 176 q-4-24 4-38 M66 178 q2-24 12-34 M330 172 q-4-24 4-38 M346 176 q2-22 12-32"/></g>'
+    + '<g fill="#2c522e"><path d="M96 158 l12-30 12 30Z"/><path d="M292 154 l12-30 12 30Z"/></g>');
+  if (id === "coast") return wrap(
+    '<circle cx="54" cy="36" r="22" fill="#ffd166" opacity=".92"/>'
+    + '<g class="t-drift" fill="#ffffff" opacity=".55"><ellipse cx="268" cy="32" rx="48" ry="13"/><ellipse cx="306" cy="24" rx="30" ry="10"/></g>'
+    + '<path d="M-10 240 L-10 118 L410 118 L410 240Z" fill="#1e7fc4" opacity=".88"/>'
+    + '<g class="t-wave" fill="none" stroke="#c9efff" stroke-width="6" stroke-linecap="round" opacity=".85">'
+    + '<path d="M-30 146 q24-14 48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0"/>'
+    + '<path d="M-44 182 q24-14 48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0" opacity=".7"/></g>'
+    + '<path d="M252 240 L286 96 Q306 66 330 96 L356 240 L318 240 L306 150 Q300 132 292 150 L284 240Z" fill="#8a6a4a"/>'
+    + '<path d="M286 96 Q306 66 330 96 L322 112 Q306 92 294 112Z" fill="#a8845e"/>'
+    + '<path d="M-10 240 L-10 214 Q120 196 240 216 Q340 230 410 218 L410 240Z" fill="#e8cf96"/>'
+    + '<path class="t-wave" d="M-20 218 q26-12 52 0 t52 0 t52 0 t52 0 t52 0 t52 0 t52 0" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>'
+    + '<g fill="#f7ead2"><ellipse cx="70" cy="230" rx="11" ry="6"/><ellipse cx="150" cy="234" rx="9" ry="5"/></g>');
+  if (id === "volcano") return wrap(
+    '<circle cx="348" cy="36" r="20" fill="#ffb37f" opacity=".8"/>'
+    + '<g class="t-smoke" fill="#cfd6dc"><circle cx="188" cy="34" r="17" opacity=".75"/><circle cx="214" cy="22" r="22" opacity=".85"/><circle cx="242" cy="36" r="15" opacity=".7"/></g>'
+    + '<path d="M-10 240 L96 150 L410 164 L410 240Z" fill="#4a3428"/>'
+    + '<path d="M96 240 L176 62 L238 62 L322 240Z" fill="#6e452a"/>'
+    + '<path d="M176 62 L238 62 L250 96 L164 96Z" fill="#54331e"/>'
+    + '<ellipse cx="207" cy="63" rx="31" ry="9" fill="#ff7a2e"/>'
+    + '<path class="t-lava" d="M188 70 q4 42-10 74 q-10 24-4 52 l22 0 q-4-34 4-62 q8-30 4-64Z" fill="#ff8a3c"/>'
+    + '<path class="t-lava" style="animation-delay:.5s" d="M226 70 q10 38 22 66 q10 26 20 44 l-20 6 q-12-30-20-58 q-7-28-8-58Z" fill="#ff6a1e"/>'
+    + '<path class="t-lava" style="animation-delay:.25s" d="M205 72 q2 30-3 54 l14 2 q-2-28 1-54Z" fill="#ffb340"/>'
+    + '<g fill="#2e2018"><path d="M40 222 l22-20 26 10-6 18Z"/><path d="M316 228 l20-17 24 9-5 15Z"/></g>'
+    + spark(150,120,"#ffb340",0) + spark(272,104,"#ff9e57",.5) + spark(238,168,"#ffd166",.9));
+  if (id === "mine") return wrap(
+    '<path d="M-10 240 L-10 60 Q200 -34 410 60 L410 240Z" fill="#241a33"/>'
+    + '<path d="M36 240 L36 96 Q200 16 364 96 L364 240 L322 240 L322 118 Q200 58 78 118 L78 240Z" fill="#3a2a4a"/>'
+    + '<g fill="#7a5a34"><rect x="66" y="104" width="16" height="136" rx="4"/><rect x="318" y="104" width="16" height="136" rx="4"/><rect x="58" y="92" width="284" height="17" rx="6"/></g>'
+    + '<path d="M110 240 L178 196 L222 196 L292 240Z" fill="#171021"/>'
+    + '<g stroke="#9aa3ad" stroke-width="5" stroke-linecap="round"><path d="M140 240 L188 198 M262 240 L214 198"/></g>'
+    + '<g stroke="#7a5a34" stroke-width="6" stroke-linecap="round"><path d="M150 230 L252 230 M164 216 L238 216"/></g>'
+    + '<g><path d="M112 206 l12-44 14 30 10-22 8 36Z" fill="#b48ae0"/><path d="M124 162 l4 44 M138 192 l-2 14" stroke="#e3d0ff" stroke-width="3"/></g>'
+    + '<g><path d="M262 210 l10-38 13 26 9-18 7 30Z" fill="#7fd4ff"/><path d="M272 172 l3 38" stroke="#eaf9ff" stroke-width="3"/></g>'
+    + '<g><path d="M176 196 l8-26 10 18 7-12 6 20Z" fill="#ffd166"/></g>'
+    + spark(128,138,"#e3d0ff",0) + spark(282,148,"#c9efff",.45) + spark(200,120,"#ffe9b8",.85));
+  /* gate */
+  return wrap(
+    '<circle cx="200" cy="120" r="104" fill="#ffd166" opacity=".16" class="t-glow"/>'
+    + '<path d="M-10 240 L60 150 L140 196 L268 142 L410 196 L410 240Z" fill="#4a3a24"/>'
+    + '<path d="M118 240 L118 108 Q200 34 282 108 L282 240 L244 240 L244 122 Q200 78 156 122 L156 240Z" fill="#8a7a68"/>'
+    + '<path d="M156 240 L156 122 Q200 78 244 122 L244 240Z" fill="#5c4a30"/>'
+    + '<path d="M200 92 L200 240" stroke="#ffd166" stroke-width="5" class="t-glow"/>'
+    + '<g fill="#ffd166" class="t-glow"><circle cx="140" cy="128" r="6"/><circle cx="200" cy="74" r="7"/><circle cx="260" cy="128" r="6"/><circle cx="132" cy="182" r="5"/><circle cx="268" cy="182" r="5"/></g>'
+    + '<g><path d="M66 226 l10-36 13 24 9-17 7 29Z" fill="#b48ae0"/><path d="M300 228 l9-32 12 22 8-15 7 25Z" fill="#7fd4ff"/></g>'
+    + spark(96,110,"#ffe9b8",0) + spark(308,96,"#ffe9b8",.5) + spark(200,44,"#ffd166",.9));
+}
+function applyTerrain(p){
+  var t = terrainForLevel(p.level);
+  var panel = $("panel"+p.team);
+  if (!panel) return;
+  panel.setAttribute("data-terrain", t.id);
+  var badge = el(p,"terrain");
+  if (badge){ badge.textContent = t.name; badge.title = t.name + "：" + t.sub; }
+  if (p.terrainId !== t.id){
+    var first = !p.terrainId;
+    p.terrainId = t.id;
+    var layer = el(p,"terrainLayer");
+    if (layer) layer.innerHTML = terrainSVG(t.id);
+    if (badge && !first){
+      badge.classList.remove("pulse"); void badge.offsetWidth; badge.classList.add("pulse");
+    }
+    if (!first && !state.locked && !state.gameOver)
+      floatText(p, t.name + "・" + t.sub, "info");
+  }
+}
+
+/* ================= RANDOM EVENTS (隨機事件) =================
+   Every 2 level-clears combined, an event card flips in full-screen.
+   Trailing teams are weighted toward comeback events (fossil / crystal),
+   leaders get trimmed (volcano / flood / landslide). Event damage
+   never drops a team below 1 HP, so an event alone cannot end the game. */
+var EVENTS = [
+  { id:"earthquake", title:"大地震！", desc:"地面劇烈搖晃，兩隊都被落石砸中，各扣 8 HP！" },
+  { id:"flood",      title:"洪水來襲！", desc:"河水暴漲沖進營地，領先者的道具會被沖走一張！" },
+  { id:"volcano",    title:"火山爆發！", desc:"岩漿噴向領先的一方，領先者扣 13 HP！" },
+  { id:"treasure",   title:"寶藏礦脈！", desc:"挖到閃亮的礦脈！下一題先答對的隊伍多拿 80 分和能量。" },
+  { id:"river",      title:"河流改道！", desc:"河水改道，兩邊的選項位置全部交換，看清楚再點！" },
+  { id:"fossil",     title:"化石發現！", desc:"挖到遠古化石，落後的一方回復 18 HP！" },
+  { id:"landslide",  title:"山崩！", desc:"土石崩落，領先者能量被打散，兩隊連擊中斷！" },
+  { id:"crystal",    title:"彩虹水晶！", desc:"水晶的光芒照向落後的一方，送一張道具卡和能量！" }
+];
+function powerOf(p){ return p.level * 45 + p.hp + p.score * 0.05; }
+function leaderInfo(){
+  var a = state.players.A, b = state.players.B;
+  var diff = powerOf(a) - powerOf(b);
+  if (Math.abs(diff) < 6) return { leader:null, trailer:null, tied:true, gap:Math.abs(diff) };
+  return diff > 0
+    ? { leader:a, trailer:b, tied:false, gap:diff }
+    : { leader:b, trailer:a, tied:false, gap:-diff };
+}
+function pickEvent(){
+  var gap = leaderInfo().gap;
+  var weights = gap >= 55
+    ? { earthquake:6, flood:16, volcano:20, treasure:12, river:10, fossil:26, landslide:14, crystal:24 }
+    : { earthquake:14, flood:12, volcano:10, treasure:16, river:16, fossil:9, landslide:10, crystal:9 };
+  var pool = EVENTS.filter(function(e){ return e.id !== state.lastEvent; });
+  var total = 0;
+  pool.forEach(function(e){ total += weights[e.id] || 10; });
+  var roll = Math.random() * total;
+  for (var i=0;i<pool.length;i++){
+    roll -= weights[pool[i].id] || 10;
+    if (roll <= 0) return pool[i];
+  }
+  return pool[0];
+}
+function eventSVG(id){
+  var wrap = function(inner){ return '<svg viewBox="0 0 200 200" aria-hidden="true">' + inner + '</svg>'; };
+  if (id === "earthquake") return wrap(
+    '<path d="M8 128 L62 96 L96 122 L138 92 L192 124 L192 192 L8 192Z" fill="#8a6a4a"/>'
+    + '<path d="M8 150 L70 122 L112 146 L192 120 L192 192 L8 192Z" fill="#6e5236"/>'
+    + '<path d="M100 108 l-12 22 14 12-16 24 12 14" fill="none" stroke="#2e2018" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'
+    + '<path d="M88 130 l-26 10 M102 142 l28 6 M86 166 l-22 14" stroke="#2e2018" stroke-width="5" stroke-linecap="round"/>'
+    + '<g fill="#a8845e"><path d="M34 92 l16-18 18 10-6 16Z"/><path d="M140 66 l14-16 16 9-5 14Z"/><path d="M96 44 l12-14 15 8-5 13Z"/></g>'
+    + '<g stroke="#b96f12" stroke-width="5" stroke-linecap="round"><path d="M22 62 q10 8 0 16 M178 52 q-10 8 0 16"/></g>');
+  if (id === "flood") return wrap(
+    '<g stroke="#7fd4ff" stroke-width="5" stroke-linecap="round" opacity=".8"><path d="M36 18 l-8 20 M78 12 l-8 20 M122 16 l-8 20 M164 12 l-8 20"/></g>'
+    + '<path d="M14 178 L14 108 Q60 62 112 92 Q160 118 186 92 L186 178Z" fill="#1e7fc4"/>'
+    + '<path d="M14 108 Q44 58 96 66 Q66 78 70 104 Q44 92 30 116Z" fill="#35a7d8"/>'
+    + '<path d="M30 116 q14-10 28 0 t28 0 t28 0 t28 0 t28 0" fill="none" stroke="#eaf9ff" stroke-width="7" stroke-linecap="round"/>'
+    + '<path d="M20 150 q16-11 32 0 t32 0 t32 0 t32 0" fill="none" stroke="#c9efff" stroke-width="6" stroke-linecap="round"/>'
+    + '<g><rect x="128" y="118" width="38" height="30" rx="4" fill="#c98f3a" transform="rotate(14 147 133)"/><path d="M124 120 L147 102 L170 120Z" fill="#b03a1e" transform="rotate(14 147 133)"/></g>'
+    + '<circle cx="52" cy="132" r="7" fill="#eaf9ff"/><circle cx="92" cy="142" r="5" fill="#eaf9ff"/>');
+  if (id === "volcano") return wrap(
+    '<g fill="#cfd6dc"><circle cx="86" cy="30" r="16" opacity=".8"/><circle cx="112" cy="20" r="20" opacity=".9"/><circle cx="136" cy="32" r="14" opacity=".75"/></g>'
+    + '<path d="M22 186 L78 58 L124 58 L180 186Z" fill="#6e452a"/>'
+    + '<ellipse cx="101" cy="59" rx="24" ry="8" fill="#ff7a2e"/>'
+    + '<path class="t-lava" d="M86 66 q2 34-8 58 q-8 20-4 40 l18 0 q-2-28 4-50 q6-24 4-48Z" fill="#ff8a3c"/>'
+    + '<path class="t-lava" style="animation-delay:.45s" d="M116 66 q8 30 18 52 q8 20 16 34 l-16 6 q-10-24-16-46 q-6-22-7-46Z" fill="#ff6a1e"/>'
+    + '<g fill="#ffb340"><circle cx="66" cy="52" r="6"/><circle cx="142" cy="44" r="5"/><circle cx="122" cy="78" r="4"/><circle cx="78" cy="86" r="4"/></g>'
+    + '<path d="M14 186 Q60 168 104 182 T190 180 L190 194 L14 194Z" fill="#4a3428"/>');
+  if (id === "treasure") return wrap(
+    '<path d="M22 182 L34 92 L84 44 L146 58 L180 116 L168 182Z" fill="#6e5a44"/>'
+    + '<path d="M34 92 L92 108 L84 44 M92 108 L146 58 M92 108 L104 182" stroke="#4a3a28" stroke-width="5" fill="none"/>'
+    + '<path d="M58 150 q22-34 58-40 q-8 30-30 44 q-16 8-28-4Z" fill="#ffd166"/>'
+    + '<g fill="#ffe9b8"><path d="M74 128 l5 12 12 5-12 5-5 12-5-12-12-5 12-5Z"/><path d="M128 96 l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z"/></g>'
+    + '<g><path d="M138 150 l9-30 12 22 8-14 6 22Z" fill="#ffd166"/><path d="M46 168 l7-22 10 16 6-10 5 16Z" fill="#ffb340"/></g>'
+    + '<circle cx="96" cy="78" r="7" fill="#ffe9b8"/>');
+  if (id === "river") return wrap(
+    '<path d="M14 186 L14 70 Q70 30 128 52 T190 44 L190 186Z" fill="#4a7d4f"/>'
+    + '<path d="M58 14 Q120 52 84 96 Q48 140 118 186 L158 186 Q92 142 128 98 Q164 54 100 14Z" fill="#35a7d8"/>'
+    + '<path class="t-flow" d="M84 26 Q128 58 100 94 Q72 132 128 172" fill="none" stroke="#eaf9ff" stroke-width="7" stroke-linecap="round"/>'
+    + '<g fill="#ffd166" stroke="#b96f12" stroke-width="3"><path d="M36 66 h34 M58 52 l16 14-16 14Z"/><path d="M164 132 h-34 M142 118 l-16 14 16 14Z"/></g>'
+    + '<g fill="#2c522e"><path d="M30 140 l12-30 12 30Z"/><path d="M156 84 l11-27 11 27Z"/></g>');
+  if (id === "fossil") return wrap(
+    '<path d="M18 182 L26 74 Q100 22 174 74 L182 182Z" fill="#d8c49a"/>'
+    + '<path d="M26 116 Q100 88 174 116 M30 150 Q100 124 170 150" stroke="#b89a68" stroke-width="6" fill="none"/>'
+    + '<circle cx="100" cy="112" r="52" fill="#e8d9ae" stroke="#a67c3a" stroke-width="5"/>'
+    + '<path d="M100 72 a40 40 0 1 1-40 40 a29 29 0 1 0 29-29 a19 19 0 1 1-19 19 a10 10 0 1 0 10-10" fill="none" stroke="#a67c3a" stroke-width="8" stroke-linecap="round"/>'
+    + '<g stroke="#c9a95e" stroke-width="4" stroke-linecap="round"><path d="M62 82 l10 12 M138 82 l-10 12 M58 132 l14 6 M142 132 l-14 6"/></g>'
+    + '<path d="M154 44 l4 11 11 4-11 4-4 11-4-11-11-4 11-4Z" fill="#ffd166"/>');
+  if (id === "landslide") return wrap(
+    '<path d="M14 190 L14 34 L96 34 L150 120 L190 190Z" fill="#7d6a52"/>'
+    + '<path d="M14 84 L76 84 L112 140 L14 150Z" fill="#96805f"/>'
+    + '<path d="M96 34 L150 120 L118 128 L72 52Z" fill="#5d4c38"/>'
+    + '<g fill="#8d97a3" stroke="#525c66" stroke-width="3"><path d="M126 128 l20-16 22 12-8 20Z"/><path d="M96 156 l17-13 19 10-7 17Z"/><path d="M148 162 l15-12 17 9-6 15Z"/><path d="M118 96 l13-11 15 8-6 13Z"/></g>'
+    + '<g fill="#cfc4ae" opacity=".8"><ellipse cx="104" cy="182" rx="34" ry="11"/><ellipse cx="156" cy="186" rx="28" ry="9"/></g>'
+    + '<g stroke="#b96f12" stroke-width="5" stroke-linecap="round"><path d="M160 58 q8 10 0 20 M178 44 q8 10 0 20"/></g>');
+  /* crystal */
+  return wrap(
+    '<ellipse cx="100" cy="178" rx="72" ry="14" fill="#4a3a5e" opacity=".55"/>'
+    + '<path d="M100 22 L126 96 L112 176 L88 176 L74 96Z" fill="#b48ae0"/>'
+    + '<path d="M100 22 L112 176 L88 176Z" fill="#d3b8f5" opacity=".8"/>'
+    + '<path d="M52 66 L78 118 L70 176 L44 176 L34 116Z" fill="#7fd4ff"/>'
+    + '<path d="M148 60 L170 112 L160 176 L134 176 L126 114Z" fill="#ff8fab"/>'
+    + '<path d="M76 118 L92 150 L86 176 L64 176 L60 146Z" fill="#8bf0a4"/>'
+    + '<path d="M124 122 L140 150 L136 176 L114 176 L110 148Z" fill="#ffd166"/>'
+    + '<g fill="#ffffff"><path d="M100 52 l4 11 11 4-11 4-4 11-4-11-11-4 11-4Z"/><path d="M52 92 l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/><path d="M150 88 l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/></g>');
+}
+function renderEventMeter(){
+  var meter = $("eventMeter");
+  if (!meter) return;
+  var dots = meter.querySelectorAll(".em-dots i");
+  dots.forEach(function(d, i){ d.classList.toggle("on", state.eventPending || state.eventActive || i < state.eventClears); });
+  meter.classList.toggle("ready", !!(state.eventPending || state.eventActive));
+  meter.querySelector("span").textContent = state.eventActive ? "事件！" : (state.eventPending ? "事件來了" : "事件");
+}
+function eventTimeout(fn, ms){
+  var id = setTimeout(fn, ms);
+  state.eventTimers.push(id);
+  return id;
+}
+function cancelEvent(){
+  state.eventTimers.forEach(function(id){ clearTimeout(id); });
+  state.eventTimers = [];
+  state.eventActive = false;
+  state.eventScheduled = false;
+  var ov = $("eventOverlay");
+  if (ov) ov.classList.add("hidden");
+  renderEventMeter();
+}
+function maybeStartEvent(delay){
+  if (!state.eventPending || state.eventActive || state.eventScheduled || state.gameOver) return;
+  if (state.mini.active || state.miniQueued) return; /* finishMini retries */
+  state.eventScheduled = true;
+  var token = state.token;
+  setTimeout(function(){
+    state.eventScheduled = false;
+    if (token !== state.token || !state.eventPending || state.eventActive || state.gameOver) return;
+    if (state.mini.active || state.miniQueued) return;
+    /* let a correct-answer transition finish landing first */
+    if (state.players.A.locked || state.players.B.locked){ maybeStartEvent(550); return; }
+    startEvent();
+  }, delay || 900);
+}
+function eventDamage(p, amt){
+  var actual = Math.min(amt, Math.max(0, p.hp - 1)); /* events never KO */
+  p.hp -= actual;
+  fighterAnim(p, "hit");
+  floatText(p, actual > 0 ? "-" + actual : "保留 1 HP", actual >= 10 ? "dmg-big" : "dmg");
+  return actual;
+}
+function eventHeal(p, amt){
+  var actual = Math.min(amt, MAX_HP - p.hp);
+  p.hp += actual;
+  floatText(p, "+" + actual + " HP", "heal");
+  return actual;
+}
+function shuffleStageOptions(p){
+  var d = p.stageData;
+  if (!d) return;
+  if (d.type === "mcq" || d.type === "pic"){
+    var pairs = d.opts.map(function(o, i){ return { opt:o, wrong:!!d.wrongOpts[i] }; });
+    pairs = shuffle(pairs);
+    d.opts = pairs.map(function(pr){ return pr.opt; });
+    d.wrongOpts = {};
+    pairs.forEach(function(pr, i){ if (pr.wrong) d.wrongOpts[i] = true; });
+  } else if (d.type === "match"){
+    d.right = shuffle(d.right);
+    d.left = shuffle(d.left);
+    d.selLeft = null; d.selRight = null;
+  } else {
+    var cards = d.cards.map(function(ch, i){ return { ch:ch, used:!!d.used[i] }; });
+    cards = shuffle(cards);
+    d.cards = cards.map(function(c){ return c.ch; });
+    d.used = {};
+    cards.forEach(function(c, i){ if (c.used) d.used[i] = true; });
+  }
+  renderStage(p);
+}
+function applyEvent(id){
+  var info = leaderInfo();
+  var A = state.players.A, B = state.players.B;
+  if (id === "earthquake"){
+    var da = eventDamage(A, 8), db = eventDamage(B, 8);
+    return { text:esc(A.name) + " -" + da + " HP、" + esc(B.name) + " -" + db + " HP，站穩繼續！", good:false };
+  }
+  if (id === "flood"){
+    var victim = info.tied ? (Math.random() < 0.5 ? A : B) : info.leader;
+    var owned = ITEM_KEYS.filter(function(k){ return victim.items[k] > 0; });
+    if (!owned.length){
+      var other = opponent(victim);
+      if (ITEM_KEYS.some(function(k){ return other.items[k] > 0; })) victim = other;
+      owned = ITEM_KEYS.filter(function(k){ return victim.items[k] > 0; });
+    }
+    if (!owned.length){
+      addScore(A, 20); addScore(B, 20);
+      floatText(A, "+20", "heal"); floatText(B, "+20", "heal");
+      return { text:"沒沖走道具，兩隊各撿到漂流木 +20 分！", good:true };
+    }
+    var lost = owned[Math.floor(Math.random() * owned.length)];
+    victim.items[lost]--;
+    floatText(victim, ITEMS[lost].name + "被沖走！", "dmg");
+    toast(victim, "洪水沖走了「" + ITEMS[lost].name + "」道具卡！");
+    return { text:esc(victim.name) + " 的「" + ITEMS[lost].name + "」道具卡被洪水沖走了！", good:false };
+  }
+  if (id === "volcano"){
+    if (info.tied){
+      var va = eventDamage(A, 7), vb = eventDamage(B, 7);
+      return { text:"勢均力敵，岩漿兩邊都噴！" + esc(A.name) + " -" + va + "、" + esc(B.name) + " -" + vb + " HP", good:false };
+    }
+    var vd = eventDamage(info.leader, 13);
+    return { text:"領先的 " + esc(info.leader.name) + " 被岩漿燙到 -" + vd + " HP，差距縮小了！", good:false };
+  }
+  if (id === "treasure"){
+    if (state.treasureBonus){
+      addScore(A, 30); addScore(B, 30);
+      floatText(A, "+30", "heal"); floatText(B, "+30", "heal");
+      return { text:"礦脈更大了！兩隊各 +30 分，寶藏搶答繼續有效！", good:true };
+    }
+    state.treasureBonus = true;
+    floatText(A, "寶藏搶答！", "info"); floatText(B, "寶藏搶答！", "info");
+    return { text:"下一題先答對的隊伍多拿 80 分＋能量，搶啊！", good:true };
+  }
+  if (id === "river"){
+    shuffleStageOptions(A); shuffleStageOptions(B);
+    floatText(A, "選項交換！", "info"); floatText(B, "選項交換！", "info");
+    return { text:"兩邊選項位置全交換了，看清楚再點！", good:false };
+  }
+  if (id === "fossil"){
+    if (info.tied){
+      var ha = eventHeal(A, 9), hb = eventHeal(B, 9);
+      return { text:"化石的力量兩邊共享：" + esc(A.name) + " +" + ha + "、" + esc(B.name) + " +" + hb + " HP", good:true };
+    }
+    var hd = eventHeal(info.trailer, 18);
+    return { text:"落後的 " + esc(info.trailer.name) + " 回復 " + hd + " HP，還有機會逆轉！", good:true };
+  }
+  if (id === "landslide"){
+    A.streak = 0; B.streak = 0;
+    if (info.tied){
+      var ea = Math.min(12, A.energy), eb = Math.min(12, B.energy);
+      A.energy -= ea; B.energy -= eb;
+      return { text:"兩隊連擊中斷，能量各被打散 " + Math.max(ea, eb) + " 點！", good:false };
+    }
+    var lostEn = Math.min(25, info.leader.energy);
+    info.leader.energy -= lostEn;
+    floatText(info.leader, "能量 -" + lostEn, "dmg");
+    return { text:esc(info.leader.name) + " 能量被打散 " + lostEn + " 點，兩隊連擊中斷！", good:false };
+  }
+  /* crystal */
+  if (info.tied){
+    gainEnergy(A, 15); gainEnergy(B, 15);
+    floatText(A, "能量 +15", "heal"); floatText(B, "能量 +15", "heal");
+    return { text:"水晶光芒兩邊共享，兩隊能量各 +15！", good:true };
+  }
+  var t = info.trailer;
+  gainEnergy(t, 20);
+  var pool = ITEM_KEYS.filter(function(k){ return t.items[k] < 3; });
+  if (pool.length){
+    var gift = pool[Math.floor(Math.random() * pool.length)];
+    t.items[gift]++;
+    floatText(t, "抽到" + ITEMS[gift].name + "！", "heal");
+    toast(t, "彩虹水晶送你「" + ITEMS[gift].name + "」道具卡，能量 +20");
+    return { text:esc(t.name) + " 得到「" + ITEMS[gift].name + "」道具卡，能量 +20，逆轉開始！", good:true };
+  }
+  addScore(t, 50);
+  return { text:esc(t.name) + " 道具已滿，改拿 +50 分，能量 +20！", good:true };
+}
+function startEvent(){
+  if (state.eventActive || state.gameOver || state.mini.active) return;
+  state.eventPending = false;
+  state.eventActive = true;
+  state.eventCount++;
+  var ev = pickEvent();
+  state.lastEvent = ev.id;
+  state.eventPauseStart = Date.now();
+  /* pause freeze / answer-lock clocks, same as the mini-game */
+  ["A","B"].forEach(function(team){
+    var pl = state.players[team];
+    clearTimeout(pl.lockTimer); pl.lockTimer = null;
+    var lov = el(pl,"lock"); if (lov) lov.classList.remove("on");
+    var fov = el(pl,"freeze"); if (fov) fov.classList.remove("on");
+  });
+  var ov = $("eventOverlay");
+  ov.className = "ev-" + ev.id;
+  $("eventArt").innerHTML = eventSVG(ev.id);
+  $("eventTitle").textContent = ev.title;
+  $("eventDesc").textContent = ev.desc;
+  var result = $("eventResult");
+  result.textContent = "";
+  result.className = "event-result";
+  var btn = $("eventBtn");
+  btn.disabled = true;
+  btn.textContent = "事件發生中…";
+  var card = $("eventCard");
+  card.style.animation = "none"; void card.offsetWidth; card.style.animation = "";
+  var fill = $("eventProgressFill");
+  fill.style.transition = "none"; fill.style.width = "100%";
+  void fill.offsetWidth;
+  fill.style.transition = "width 3.6s linear"; fill.style.width = "0%";
+  ensureAudio();
+  SFX.eventCard();
+  renderEventMeter();
+  var token = state.token;
+  eventTimeout(function(){
+    if (token !== state.token || !state.eventActive || state.gameOver) return;
+    var outcome = applyEvent(ev.id);
+    result.innerHTML = outcome.text;
+    result.className = "event-result show" + (outcome.good ? " good" : "");
+    SFX.event(ev.id);
+    if (ev.id === "earthquake" || ev.id === "volcano" || ev.id === "landslide") screenShake(true);
+    else if (ev.id === "flood" || ev.id === "river") screenShake(false);
+    if (ev.id === "volcano" || ev.id === "treasure" || ev.id === "crystal" || ev.id === "fossil") screenFlash(ev.id === "volcano");
+    var colors = { earthquake:"#c9a95e", flood:"#7fd4ff", volcano:"#ff8a3c", treasure:"#ffd166",
+                   river:"#7fd4ff", fossil:"#e8d9ae", landslide:"#a8b2ba", crystal:"#b48ae0" };
+    spawnParticles(window.innerWidth/2, window.innerHeight*0.4, colors[ev.id] || "#ffd166", 44, true);
+    shockwave(window.innerWidth/2, window.innerHeight*0.4, true);
+    ["A","B"].forEach(function(team){
+      renderStats(state.players[team]);
+      renderItems(state.players[team]);
+    });
+    btn.disabled = false;
+    btn.textContent = "繼續戰鬥";
+  }, 820);
+  eventTimeout(function(){
+    if (token !== state.token) return;
+    closeEvent();
+  }, 3650);
+}
+function closeEvent(){
+  if (!state.eventActive) return;
+  state.eventTimers.forEach(function(id){ clearTimeout(id); });
+  state.eventTimers = [];
+  state.eventActive = false;
+  $("eventOverlay").classList.add("hidden");
+  /* resume freeze / answer-lock clocks where they left off */
+  var shift = Date.now() - state.eventPauseStart;
+  ["A","B"].forEach(function(team){
+    var pl = state.players[team];
+    if (!pl) return;
+    if (pl.frozenUntil > state.eventPauseStart) pl.frozenUntil += shift;
+    if (pl.answerLockedUntil > state.eventPauseStart){
+      pl.answerLockedUntil += shift;
+      var remain = pl.answerLockedUntil - Date.now();
+      if (remain > 0 && !state.gameOver){
+        if (pl.pendingReplace){
+          scheduleReplace(pl, remain, pl.level >= 10 ? "密碼順序重置，重新點" : "換新題目，這一關答對才過關");
+          setLockOverlay(pl, "答錯鎖定！", "事件結束，繼續答題");
+        } else {
+          setLockOverlay(pl, "答錯鎖定！", "對方先答對就搶走攻擊");
+          var token = state.token, gen = pl.stageGen;
+          pl.lockTimer = setTimeout(function(){
+            if (token !== state.token || gen !== pl.stageGen || state.gameOver) return;
+            pl.answerLockedUntil = 0;
+            var lov = el(pl,"lock"); if (lov) lov.classList.remove("on");
+            toast(pl, "鎖定解除，想清楚再點！");
+          }, remain);
+        }
+      }
+    }
+  });
+  if (state.gameOver) return;
+  ["A","B"].forEach(function(team){
+    renderStats(state.players[team]);
+    renderItems(state.players[team]);
+  });
+  renderEventMeter();
+  tick();
+  maybeStartEvent(1000); /* another event may have come due meanwhile */
+}
+
 /* ================= WIN ================= */
 function win(winner, reason){
   if (state.gameOver) return;
   state.gameOver = true;
-  cancelMini();
+  cancelMini(); cancelEvent();
   clearInterval(state.timerId);
   var loser = opponent(winner);
   var elapsed = state.elapsedMs;
@@ -3575,9 +4278,11 @@ function launchConfetti(){
 $("startBtn").addEventListener("click", function(){ ensureAudio(); SFX.start(); initGame(); });
 $("againBtn").addEventListener("click", function(){ ensureAudio(); SFX.start(); initGame(); });
 $("spinBtn").addEventListener("click", spinSlot);
+$("eventBtn").addEventListener("click", function(){ ensureAudio(); SFX.click(); closeEvent(); });
 function backToSelect(){
   state.token++;
-  cancelMini();
+  cancelMini(); cancelEvent();
+  state.eventPending = false; state.treasureBonus = false;
   state.gameOver = true;
   clearInterval(state.timerId);
   renderCharGrid("A"); renderCharGrid("B");
@@ -3606,7 +4311,7 @@ document.addEventListener("pointerdown", function(ev){
   if (!btn || btn.disabled || btn.classList.contains("mute-btn")) return;
   /* buttons with their own richer sound are handled by their handlers */
   if (btn.hasAttribute("data-action") || btn.hasAttribute("data-mini") || btn.classList.contains("char-card")) return;
-  if (["startBtn","againBtn","spinBtn","rulesBtn","rulesClose"].indexOf(btn.id) >= 0) return;
+  if (["startBtn","againBtn","spinBtn","rulesBtn","rulesClose","eventBtn"].indexOf(btn.id) >= 0) return;
   var host = btn.closest("[data-team]");
   SFX.click(host ? host.getAttribute("data-team") : null);
 });
