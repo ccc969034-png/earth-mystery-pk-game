@@ -1034,6 +1034,95 @@
     .fighter.on-fire .flame-ring, .bet-btn.has-bet, .mini-side.winner, .mini-side.winner .m-art, .mini-clock.urgent,
     .t-flow, .t-wave, .t-lava, .t-smoke, .t-spark, .t-drift, .t-glow, .event-art, .event-meter.ready, #eventOverlay::before, .event-fx { animation: none !important; }
   }
+
+  /* ===== CHAR CARD LAYOUT FIX: icon on top, full horizontal name below ===== */
+  .char-card {
+    overflow: visible;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6px 8px;
+    gap: 3px;
+  }
+  .char-card .art {
+    display: block;
+    width: clamp(52px, 11.5vh, 104px);
+    height: clamp(52px, 11.5vh, 104px);
+    flex: none;
+    line-height: 0;
+  }
+  .char-card > span:last-child, .char-card .cinfo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    overflow-wrap: normal;
+    word-break: keep-all;
+  }
+  .char-card .cname {
+    display: block;
+    white-space: nowrap;
+    font-size: clamp(16px, min(2.7vh, 2.2vw), 25px);
+    line-height: 1.2;
+  }
+  .char-card .cmeta {
+    display: block;
+    white-space: nowrap;
+    font-size: clamp(12px, min(1.85vh, 1.55vw), 15.5px);
+    line-height: 1.3;
+    color: #e8dcc2;
+    font-weight: 800;
+    margin-top: 1px;
+  }
+  .char-card .cmeta .clv { font-size: inherit; }
+  .char-card .cult {
+    white-space: nowrap;
+    font-size: clamp(11.5px, min(1.8vh, 1.45vw), 15px);
+    line-height: 1.3;
+    margin-top: 1px;
+  }
+  .char-card .xp-bar { width: min(150px, 82%); max-width: 150px; margin: 4px auto 0; }
+
+  /* portrait / narrow: each panel is full-width, so 3 columns x 2 rows
+     gives every card room for a horizontal name */
+  @media (max-aspect-ratio: 1/1), (max-width: 720px) {
+    .char-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .char-card { padding: 5px 4px; gap: 2px; }
+    .char-card .art { width: clamp(38px, 6.2vh, 60px); height: clamp(38px, 6.2vh, 60px); }
+    .char-card .cname { font-size: 15.5px; }
+    .char-card .cmeta { font-size: 11.5px; }
+    .char-card .catk-label { display: none; }
+    .char-card .cult { display: none; }
+    .char-card .xp-bar { display: none; }
+  }
+
+  /* short landscape screens (e.g. phone on its side): shrink icon + text,
+     keep the two panels side by side so rows stay tall enough */
+  @media (max-height: 560px) {
+    .sel-head { padding: 5px 14px 2px; }
+    .sel-head h1 { font-size: 19px; }
+    .sel-head .sub { display: none; }
+    .sel-foot { padding-top: 2px; gap: 2px; }
+    #startBtn { padding: 7px 40px; font-size: 17px; }
+    .sel-hint { font-size: 11.5px; }
+    .char-card { padding: 3px 6px; gap: 1px; }
+    .char-card .art { width: clamp(26px, 7.5vh, 42px); height: clamp(26px, 7.5vh, 42px); }
+    .char-card .cname { font-size: 14.5px; }
+    .char-card .cmeta { font-size: 11.5px; }
+    .char-card .catk-label { display: none; }
+    .char-card .cult { display: none; }
+    .char-card .xp-bar { display: none; }
+  }
+  @media (max-height: 560px) and (min-aspect-ratio: 1/1) {
+    .sel-split { grid-template-columns: minmax(0,1fr) minmax(0,1fr); grid-template-rows: minmax(0,1fr); }
+    .char-grid { grid-template-columns: minmax(0,1fr) minmax(0,1fr); grid-template-rows: repeat(3, minmax(0,1fr)); }
+  }
 </style>
 </head>
 <body>
@@ -2622,8 +2711,8 @@ function renderCharGrid(team){
     var ultText = c.ultName + " " + ultNow + " 傷害" + (lv>=3 ? "・強化" : "");
     return '<button type="button" class="char-card'+(picked?" picked":"")+'" data-team="'+team+'" data-char="'+c.id+'" aria-pressed="'+(picked?"true":"false")+'">'
       + '<span class="art">'+charSVG(c.id)+'</span>'
-      + '<span><span class="cname">'+c.name+'</span> <span class="clv">Lv'+lv+'</span>'
-      + '<div class="catk">攻擊：'+c.atk+'</div>'
+      + '<span class="cinfo"><span class="cname">'+c.name+'</span>'
+      + '<span class="cmeta"><span class="clv">Lv'+lv+'</span>・<span class="catk-label">攻擊：</span>'+c.atk+'</span>'
       + '<div class="cult">'+ultText+'</div>'
       + '<div class="xp-bar"><i style="width:'+pct+'%"></i></div>'
       + '</span>'
