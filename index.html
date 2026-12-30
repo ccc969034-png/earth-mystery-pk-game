@@ -434,6 +434,148 @@
   .slot-lights i:nth-child(even){ background:#ff8fab; box-shadow:0 0 10px #ff8fab; animation-delay:.25s; }
   @keyframes lightBlink { 50%{opacity:.25} }
 
+
+  /* ===== BET / DRAW / FLAME / PROGRESSION ===== */
+  .bet-btn {
+    flex:1.15; border-radius:13px; border:2.5px solid #e8c97e; color:#4a2c05;
+    background:linear-gradient(180deg,#ffe9b8,#ffc95e);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0;
+    padding:5px 2px; min-height:48px; font-weight:900; font-size:12px; line-height:1.2;
+    box-shadow:0 4px 0 rgba(0,0,0,.35);
+  }
+  .bet-btn .bet-amt { font-family:"Baloo 2","Noto Sans TC",sans-serif; font-size:16px; font-weight:800; }
+  .bet-btn:disabled { opacity:.45; cursor:not-allowed; }
+  .bet-btn.has-bet { border-color:#fff3d6; animation:betPulse .6s ease-in-out infinite alternate; }
+  @keyframes betPulse { from{transform:scale(1)} to{transform:scale(1.05); box-shadow:0 0 18px rgba(255,201,94,.85)} }
+  .fighter .flame-ring {
+    position:absolute; inset:-14px -10px 2px; border-radius:50%; pointer-events:none; display:none;
+    background:radial-gradient(circle at 50% 78%, rgba(255,209,102,.85), rgba(242,84,45,.55) 46%, rgba(242,84,45,0) 72%);
+    filter:blur(2px);
+  }
+  .fighter.on-fire .flame-ring { display:block; animation:flameFlicker .38s ease-in-out infinite alternate; }
+  @keyframes flameFlicker { from{transform:scale(.94) translateY(3px); opacity:.75} to{transform:scale(1.08) translateY(-4px); opacity:1} }
+  .draw-pop {
+    position:absolute; left:50%; top:38%; transform:translate(-50%,-50%); z-index:12; pointer-events:none;
+    background:linear-gradient(180deg,#fff3d0,#ffd98a); color:#5c3a05; border:3px solid #fff;
+    border-radius:18px; padding:10px 18px; font-weight:900; font-size:clamp(16px,2.6vh,22px);
+    box-shadow:0 14px 34px rgba(0,0,0,.5); text-align:center; animation:drawPop 1.5s ease forwards; white-space:nowrap;
+  }
+  .draw-pop small { display:block; font-size:12px; color:#8a5a10; }
+  @keyframes drawPop { 0%{opacity:0; transform:translate(-50%,-30%) scale(.5) rotate(-7deg)} 18%{opacity:1; transform:translate(-50%,-50%) scale(1.12) rotate(2deg)} 32%{transform:translate(-50%,-50%) scale(1)} 82%{opacity:1} 100%{opacity:0; transform:translate(-50%,-72%) scale(.96)} }
+  .char-grid { grid-template-rows:1fr 1fr 1fr; }
+  .char-card { position:relative; }
+  .char-card.locked { filter:grayscale(.9) brightness(.72); cursor:not-allowed; }
+  .char-card.locked .art { opacity:.55; }
+  .char-lock { position:absolute; right:8px; top:8px; width:26px; height:26px; color:#ffd166; }
+  .char-lock svg { width:100%; height:100%; }
+  .xp-bar { height:8px; border-radius:999px; background:rgba(0,0,0,.5); border:1.5px solid rgba(255,255,255,.35); overflow:hidden; margin-top:4px; max-width:170px; }
+  .xp-bar > i { display:block; height:100%; background:linear-gradient(90deg,#8bf0a4,#ffd166); }
+  .clv { font-size:11.5px; font-weight:900; color:#8bf0a4; }
+  .prog-msg { background:#fff0c4; border:2.5px dashed #e09a2b; border-radius:16px; padding:10px 14px; font-weight:900; line-height:1.65; margin-bottom:14px; color:#7a4a05; }
+  .prog-msg:empty { display:none; }
+
+  /* ===== MINI GAME OVERLAY ===== */
+  #miniOverlay {
+    position:fixed; inset:0; z-index:56; display:flex; flex-direction:column; gap:8px;
+    padding:10px 12px calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    background:linear-gradient(180deg, rgba(18,24,32,.97), rgba(38,28,18,.97));
+  }
+  .mini-head { text-align:center; color:#f5efe4; }
+  .mini-title { font-size:clamp(20px,3.6vh,32px); font-weight:900; letter-spacing:.04em; text-shadow:0 3px 0 rgba(0,0,0,.45); }
+  .mini-title .gold { color:#ffd166; }
+  .mini-how { font-size:clamp(13px,2.1vh,17px); font-weight:800; color:#e8dcc2; margin-top:1px; }
+  .mini-timer-row { display:flex; align-items:center; gap:10px; max-width:860px; width:100%; margin:5px auto 0; }
+  .mini-clock { font-family:"Baloo 2",sans-serif; font-weight:800; font-size:clamp(22px,3.6vh,34px); color:#ffd166; min-width:52px; text-align:center; }
+  .mini-clock.urgent { color:#ff7b6b; animation:betPulse .3s ease-in-out infinite alternate; }
+  .mini-timer-bar { flex:1; height:16px; border-radius:999px; background:rgba(0,0,0,.6); border:2px solid rgba(255,255,255,.35); overflow:hidden; }
+  .mini-timer-bar > i { display:block; height:100%; width:100%; background:linear-gradient(90deg,#4ecb71,#ffd166); transition:width .12s linear; }
+  .mini-split { flex:1; min-height:0; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; }
+  .mini-side { min-width:0; min-height:0; border-radius:20px; padding:10px; display:flex; flex-direction:column; gap:8px; border:3px solid rgba(255,255,255,.18); position:relative; overflow:hidden; }
+  .mini-side[data-team="A"] { background:linear-gradient(180deg, rgba(28,92,124,.85), rgba(10,30,48,.9)); }
+  .mini-side[data-team="B"] { background:linear-gradient(180deg, rgba(128,58,24,.85), rgba(56,24,10,.9)); }
+  .mini-side.winner { border-color:#ffd166; box-shadow:0 0 0 4px rgba(255,209,102,.5), 0 0 42px rgba(255,180,60,.65); animation:miniWin .55s ease-in-out infinite alternate; }
+  @keyframes miniWin { from{transform:scale(1)} to{transform:scale(1.018)} }
+  .mini-side-head { display:flex; align-items:center; gap:9px; color:#fff; }
+  .mini-side-head .m-art { width:clamp(42px,7vh,64px); height:clamp(42px,7vh,64px); flex:none; }
+  .mini-side-head .m-art svg { width:100%; height:100%; display:block; }
+  .mini-side.winner .m-art { animation:ultCast .8s ease infinite; }
+  .mini-side-head .m-name { font-weight:900; font-size:clamp(15px,2.5vh,21px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .mini-side-head .m-task { font-size:clamp(12px,1.9vh,15px); font-weight:800; color:#ffe9b8; }
+  .mini-score { margin-left:auto; text-align:center; background:rgba(0,0,0,.45); border:2px solid rgba(255,255,255,.35); border-radius:14px; padding:2px 14px; }
+  .mini-score .n { font-family:"Baloo 2",sans-serif; font-weight:800; font-size:clamp(24px,4.4vh,40px); line-height:1.05; color:#ffd166; }
+  .mini-score .l { font-size:10.5px; font-weight:900; letter-spacing:.14em; color:#e8dcc2; }
+  .mini-body { flex:1; min-height:0; display:flex; flex-direction:column; }
+  .mini-feedback { min-height:26px; text-align:center; font-weight:900; font-size:clamp(14px,2.3vh,19px); color:#ffe9b8; }
+  .mini-feedback.good { color:#8bf0a4; } .mini-feedback.bad { color:#ff9a8a; }
+  .collect-grid { flex:1; min-height:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(3,minmax(0,1fr)); gap:9px; }
+  .collect-btn {
+    border-radius:16px; border:3px solid rgba(255,255,255,.3); color:#fff; min-height:52px;
+    background:linear-gradient(180deg, rgba(255,255,255,.17), rgba(0,0,0,.3));
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+    font-weight:900; font-size:clamp(14px,2.4vh,20px); padding:4px; box-shadow:0 5px 0 rgba(0,0,0,.35);
+    touch-action:manipulation;
+  }
+  .collect-btn svg { width:clamp(30px,5.4vh,52px); height:clamp(30px,5.4vh,52px); }
+  .collect-btn:active { transform:translateY(3px); box-shadow:0 2px 0 rgba(0,0,0,.35); }
+  .collect-btn.got { background:linear-gradient(180deg,#4ecb71,#2b9e4f); border-color:#b9f5cb; }
+  .collect-btn.bad { background:linear-gradient(180deg,#e05252,#b02a2a); border-color:#ffb3b3; animation:hitshake .4s ease; }
+  .river-wrap { flex:1; min-height:0; display:flex; flex-direction:column; gap:9px; }
+  .river-stone {
+    align-self:center; width:min(92%,430px); min-height:clamp(62px,11vh,96px); border-radius:20px;
+    border:3.5px solid #e8c97e; color:#4a2c05; background:linear-gradient(180deg,#fff3d0,#ffd98a);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; padding:7px 14px;
+    font-weight:900; font-size:clamp(16px,2.9vh,24px); line-height:1.3; text-align:center;
+    box-shadow:0 7px 0 #b96f12, 0 14px 26px rgba(0,0,0,.4); cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none;
+    position:relative; z-index:3;
+  }
+  .river-stone small { font-size:12px; color:#8a5a10; font-weight:900; }
+  .river-stone.selected { border-color:#fff; box-shadow:0 0 0 4px rgba(255,209,102,.75), 0 7px 0 #b96f12; }
+  .river-stone.dragging { cursor:grabbing; transition:none; }
+  .river-stone.good { background:linear-gradient(180deg,#b9f5cb,#4ecb71); border-color:#eaffef; }
+  .river-stone.bad { animation:hitshake .4s ease; background:linear-gradient(180deg,#ffc4c4,#ff9a9a); }
+  .river-zones { flex:1; min-height:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+  .river-zone {
+    border-radius:18px; border:3.5px dashed rgba(255,255,255,.55); color:#fff; min-height:74px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:8px 4px;
+    font-weight:900; touch-action:manipulation;
+  }
+  .river-zone .z-name { font-size:clamp(19px,3.4vh,30px); }
+  .river-zone .z-sub { font-size:clamp(11.5px,1.9vh,15px); color:#eaf6ff; line-height:1.35; text-align:center; }
+  .river-zone[data-zone="up"] { background:linear-gradient(180deg, rgba(90,120,90,.75), rgba(40,70,60,.85)); }
+  .river-zone[data-zone="mid"] { background:linear-gradient(180deg, rgba(35,140,190,.75), rgba(18,80,130,.85)); }
+  .river-zone[data-zone="down"] { background:linear-gradient(180deg, rgba(70,170,200,.7), rgba(150,130,70,.85)); }
+  .river-zone.hot { border-style:solid; border-color:#ffd166; box-shadow:0 0 0 4px rgba(255,209,102,.55); transform:scale(1.03); }
+  .hard-wrap { flex:1; min-height:0; display:flex; flex-direction:column; gap:9px; }
+  .hard-mineral {
+    align-self:center; width:min(92%,430px); border-radius:20px; padding:9px 16px; text-align:center;
+    background:linear-gradient(180deg,#fffaf0,#f7ead2); color:#33302a; border:3.5px solid #e8c97e;
+    box-shadow:0 10px 24px rgba(0,0,0,.4); position:relative; overflow:hidden;
+  }
+  .hard-mineral .hm-name { font-size:clamp(21px,3.8vh,32px); font-weight:900; }
+  .hard-mineral .hm-sub { font-size:clamp(12.5px,2vh,16px); font-weight:800; color:#8a6a35; }
+  .hard-mineral .scratch-line { position:absolute; left:8%; top:52%; width:84%; height:5px; border-radius:99px; background:#7a5a20; transform:rotate(-9deg) scaleX(0); transform-origin:left center; }
+  .hard-mineral.scratched .scratch-line { animation:scratchIn .32s ease forwards; }
+  @keyframes scratchIn { to{transform:rotate(-9deg) scaleX(1)} }
+  .hard-mineral.good { border-color:#4ecb71; } .hard-mineral.bad { animation:hitshake .4s ease; border-color:#e05252; }
+  .tool-grid { flex:1; min-height:0; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-rows:1fr 1fr; gap:9px; }
+  .tool-btn {
+    border-radius:16px; border:3px solid rgba(255,255,255,.3); color:#fff; min-height:52px;
+    background:linear-gradient(180deg, rgba(255,255,255,.17), rgba(0,0,0,.3));
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0; padding:5px;
+    font-weight:900; font-size:clamp(16px,2.9vh,24px); box-shadow:0 5px 0 rgba(0,0,0,.35); touch-action:manipulation;
+  }
+  .tool-btn small { font-size:12px; color:#ffe9b8; font-weight:900; }
+  .tool-btn:active { transform:translateY(3px); box-shadow:0 2px 0 rgba(0,0,0,.35); }
+  .tool-btn.got { background:linear-gradient(180deg,#4ecb71,#2b9e4f); border-color:#b9f5cb; }
+  .tool-btn.bad { background:linear-gradient(180deg,#e05252,#b02a2a); border-color:#ffb3b3; animation:hitshake .4s ease; }
+  .mini-result {
+    position:absolute; left:50%; top:46%; transform:translate(-50%,-50%); z-index:5; text-align:center;
+    background:rgba(16,12,6,.94); border:4px solid #ffd166; border-radius:24px; padding:18px 34px;
+    color:#ffe9b8; font-weight:900; font-size:clamp(22px,4.6vh,40px); line-height:1.4; max-width:92%;
+    box-shadow:0 24px 60px rgba(0,0,0,.6); animation:drawPop 2.4s ease forwards; pointer-events:none;
+  }
+  .mini-result small { display:block; font-size:clamp(14px,2.4vh,19px); color:#fff; }
+
   /* portrait / narrow: stack panels top-bottom */
   @media (max-aspect-ratio: 1/1), (max-width: 720px) {
     #gameScreen { grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(0,1fr) 48px minmax(0,1fr); }
@@ -468,6 +610,24 @@
     .bubble.has-pic .q-text { font-size: 13px; line-height: 1.3; }
     .opt-btn { min-height: 40px; font-size: 13px; padding: 5px 9px; }
     .item-btn, .ult-btn { min-height: 44px; }
+    .bet-btn { min-height:44px; font-size:11px; } .bet-btn .bet-amt { font-size:14px; }
+    .mini-split { grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr) minmax(0,1fr); gap:8px; }
+    .mini-side { padding:7px; gap:5px; }
+    .mini-feedback { min-height:20px; font-size:13px; }
+    .collect-btn { min-height:40px; font-size:13px; } .collect-btn svg { width:26px; height:26px; }
+    .collect-grid, .tool-grid, .river-zones { gap:6px; }
+    .river-stone { min-height:52px; font-size:15px; padding:5px 10px; }
+    .river-zone { min-height:52px; } .river-zone .z-name { font-size:17px; } .river-zone .z-sub { font-size:10.5px; }
+    .hard-mineral { padding:5px 12px; } .hard-mineral .hm-name { font-size:19px; }
+    .tool-btn { min-height:40px; font-size:15px; }
+    .char-card { padding:4px 7px; gap:6px; }
+    .char-card .art { width:34px; height:34px; }
+    .char-card .cname { font-size:14px; line-height:1.25; }
+    .char-card .catk { display:none; }
+    .char-card .cult { font-size:10.5px; line-height:1.3; margin-top:1px; }
+    .clv { font-size:10px; }
+    .char-lock { width:19px; height:19px; right:5px; top:5px; }
+    .xp-bar { display:none; }
   }
   /* short screens: hide key row, tighten */
   @media (max-height: 860px) {
@@ -488,7 +648,8 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .fighter.bob .art, .ult-btn.ready, .opt-btn.peek, .match-btn.peek, .pw-btn.peek, .freeze-overlay svg,
-    body.shake, body.shake-big, #gameScreen.ult-mode, .slot-lights i, .reel.win-cell, .lock-overlay svg { animation: none !important; }
+    body.shake, body.shake-big, #gameScreen.ult-mode, .slot-lights i, .reel.win-cell, .lock-overlay svg,
+    .fighter.on-fire .flame-ring, .bet-btn.has-bet, .mini-side.winner, .mini-side.winner .m-art, .mini-clock.urgent { animation: none !important; }
   }
 </style>
 </head>
@@ -499,7 +660,7 @@
   <div class="sel-head">
     <div>
       <h1>大地的奧秘 <span class="pk">雙人 PK</span> 闖關</h1>
-      <div class="sub">岩石・礦物・河流 — 解開 10 道關卡，拼出密碼打開大地之門！</div>
+      <div class="sub">岩石・礦物・河流 — 答題、操作挑戰、賭分抽卡，解開 10 道關卡打開大地之門！</div>
     </div>
     <div class="head-btns">
       <button class="ghost-btn" id="rulesBtn" type="button">玩法</button>
@@ -547,6 +708,24 @@
 <div id="countdown" class="hidden"><div class="cd-num" id="cdNum">3</div></div>
 <canvas id="confetti" class="hidden"></canvas>
 
+<!-- ===== MINI GAME ===== -->
+<div id="miniOverlay" class="hidden" role="dialog" aria-label="操作挑戰小遊戲">
+  <div class="mini-head">
+    <div class="mini-title" id="miniTitle">操作挑戰</div>
+    <div class="mini-how" id="miniHow"></div>
+    <div class="mini-timer-row">
+      <div class="mini-clock" id="miniClock">15</div>
+      <div class="mini-timer-bar"><i id="miniTimerFill"></i></div>
+      <div class="mini-clock" aria-hidden="true">VS</div>
+    </div>
+  </div>
+  <div class="mini-split">
+    <div class="mini-side" data-team="A" id="miniSideA"></div>
+    <div class="mini-side" data-team="B" id="miniSideB"></div>
+  </div>
+  <div class="mini-result hidden" id="miniResult"></div>
+</div>
+
 <!-- ===== RULES ===== -->
 <div class="overlay hidden" id="rulesOverlay">
   <div class="card">
@@ -555,11 +734,14 @@
       <li>兩隊在<b>同一個畫面</b>同時答題競速，各自闖自己的關卡。</li>
       <li>共 <b>10 關</b>：選擇題、<b>卡通圖片題</b>（看圖選答案）與配對題交錯出現，每過一關解鎖密碼的一個字。兩隊題目相同、選項順序不同。題庫共<b>選擇題 145 題、配對 20 組、圖片題 36 題</b>，每局隨機抽題，同一概念不重複出現，上一局出過的題目下一局也會避開。</li>
       <li>獲勝的一方還可以<b>轉水果盤</b>：三個水果一樣拿獎盃加 300 分，兩個一樣加 100 分！</li>
-      <li>答對就<b>攻擊對手</b>（選擇題 -12 HP，配對每組 -3 HP），連續答對有連擊加成。</li>
+      <li>答對就<b>攻擊對手</b>（選擇題 -12 HP，配對每組 -3 HP），連續答對有連擊加成，<b>連對 3 題角色燃起火焰</b>。</li>
+      <li><b>操作小遊戲穿插：</b>任一隊先過<b>第 2、4、6、8 關</b>就觸發 15 秒操作挑戰，左右兩邊<b>同時操作競速</b>（收集礦物岩石、拖石頭到河流上中下游、選工具刻劃礦物，三種輪替）。小遊戲贏的隊伍<b>額外攻擊對手 14 HP</b> 並加分，平手兩隊都加分。</li>
+      <li><b>搶答賭分：</b>每隊開局有 100 分本金。每題答題前點下方<b>「賭分」</b>可下注 20／50／100 分：答對贏回<b>雙倍</b>（淨賺下注分數），答錯<b>扣掉下注分數</b>。配對題要全部配對完成才贏賭分，配錯就輸掉。</li>
       <li>答錯自己 <b>-10 HP</b> 並<b>鎖定答題 3 秒</b>（選項變灰、顯示倒數，鎖定期間不能點）。鎖定期間對方先答對，就<b>搶走這次攻擊</b>：對方攻擊你，你這題直接換新題目。</li>
       <li>每題<b>最多答 2 次</b>：兩次都錯就換新題目（還在同一關，答對才解鎖密碼字，不能亂點到對為止）。密碼門答錯同樣扣血鎖定，同一位置錯 2 次順序重置。</li>
       <li>答對累積<b>能量</b>，集滿 100 點可施放角色絕招。</li>
-      <li>道具卡：<b>冰凍</b>凍住對手、<b>護盾</b>擋下一次攻擊、<b>雙倍</b>下一次攻擊傷害加倍、<b>偷看</b>提示正確答案。過關會隨機獲得。</li>
+      <li><b>道具卡抽卡：</b>每答對 2 題抽一張道具卡（配對完成算 1 題），連對抽得更快。<b>冰凍</b>凍住對手、<b>護盾</b>擋下一次攻擊、<b>雙倍</b>下一次攻擊傷害加倍、<b>偷看</b>提示正確答案。</li>
+      <li><b>角色養成：</b>贏的一方角色得 60 經驗值、輸的也有 20。角色升級絕招傷害變高，<b>Lv3 解鎖強化絕招</b>；全場累計贏 1 場解鎖新角色<b>冰河巨獸</b>，贏 3 場解鎖<b>沙丘蠍王</b>。養成進度保留在本頁，連續再玩、重新選角都不會消失（重新整理頁面會重置）。</li>
       <li>10 關全過後，把解鎖的 10 個字<b>依正確順序</b>點出來開門；先開門或先把對手打到 0 HP 的隊伍獲勝！</li>
     </ul>
     <div class="card-btns"><button class="primary-btn" id="rulesClose" type="button">知道了</button></div>
@@ -572,6 +754,7 @@
     <div class="win-art" id="winArt"></div>
     <div class="win-title" id="winTitle"></div>
     <div class="win-reason" id="winReason"></div>
+    <div class="prog-msg" id="progMsg"></div>
     <div class="slot-wrap" id="slotWrap">
       <div class="slot-lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="slot-title" id="slotTitle">獲勝獎勵・水果盤</div>
@@ -593,10 +776,12 @@
 var PASSWORD = "流水會侵蝕搬運和堆積"; // 10 chars, one per level
 
 var CHARACTERS = [
-  { id:"rock", name:"岩石巨人", atk:"投擲巨石", ultName:"隕石重擊", ultDesc:"絕招：造成 26 點傷害", color:"#9aa3ad" },
-  { id:"river", name:"河流精靈", atk:"水流衝擊", ultName:"洪流漩渦", ultDesc:"絕招：16 傷害＋凍結對手 3 秒", color:"#4fc3e8" },
-  { id:"volcano", name:"火山怪", atk:"熔岩彈", ultName:"熔岩爆發", ultDesc:"絕招：20 傷害＋獲得護盾", color:"#f07f3c" },
-  { id:"fossil", name:"化石龍", atk:"化石骨刺", ultName:"時光咆哮", ultDesc:"絕招：16 傷害＋回復 14 HP", color:"#e8d9ae" }
+  { id:"rock", name:"岩石巨人", atk:"投擲巨石", ultName:"隕石重擊", ultDmg:26, ultDesc:"絕招：造成 26 點傷害", color:"#9aa3ad" },
+  { id:"river", name:"河流精靈", atk:"水流衝擊", ultName:"洪流漩渦", ultDmg:16, ultDesc:"絕招：16 傷害＋凍結對手 3 秒", color:"#4fc3e8" },
+  { id:"volcano", name:"火山怪", atk:"熔岩彈", ultName:"熔岩爆發", ultDmg:20, ultDesc:"絕招：20 傷害＋獲得護盾", color:"#f07f3c" },
+  { id:"fossil", name:"化石龍", atk:"化石骨刺", ultName:"時光咆哮", ultDmg:16, ultDesc:"絕招：16 傷害＋回復 14 HP", color:"#e8d9ae" },
+  { id:"glacier", name:"冰河巨獸", atk:"冰塊投擲", ultName:"冰河崩塌", ultDmg:18, ultDesc:"絕招：18 傷害＋凍結對手 3 秒", color:"#aee6ff", unlockWins:1 },
+  { id:"dune", name:"沙丘蠍王", atk:"沙暴針", ultName:"沙塵暴", ultDmg:20, ultDesc:"絕招：20 傷害＋下一次攻擊雙倍", color:"#e8c97e", unlockWins:3 }
 ];
 
 /* MCQ bank: [question, correct, wrong1, wrong2, wrong3, explanation, conceptGroup] — conceptGroup may join groups with + */
@@ -1213,6 +1398,8 @@ function icon(name, color){
     sound:'<path d="M4 9.5 v5 h3.5 L13 19 V5 L7.5 9.5Z" fill="'+c+'"/><path d="M16 9 a4.2 4.2 0 0 1 0 6 M18.5 6.5 a8 8 0 0 1 0 11" stroke="'+c+'" stroke-width="2.1" fill="none" stroke-linecap="round"/>',
     mute:'<path d="M4 9.5 v5 h3.5 L13 19 V5 L7.5 9.5Z" fill="'+c+'"/><path d="M16 9.5 l5.5 5.5 M21.5 9.5 L16 15" stroke="'+c+'" stroke-width="2.2" stroke-linecap="round"/>',
     home:'<path d="M4 11 L12 3.5 L20 11 M6.5 9.5 V20.5 H17.5 V9.5" stroke="'+c+'" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+    coin:'<circle cx="12" cy="12" r="9" fill="#ffd166" stroke="#b96f12" stroke-width="2"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="900" fill="#7a4a05" font-family="Baloo 2, sans-serif">$</text>',
+    flame:'<path d="M12 2 C14 7 19 9.5 19 15 a7 7 0 0 1-14 0 C5 11 8 8.5 9.5 5.5 C10.5 8 11.5 9 12.5 9.5 C12 7 11.8 4.5 12 2Z" fill="#f2542d"/><path d="M12 21 a4.2 4.2 0 0 1-4.2-4.2 C7.8 14 10 12.6 12 9.5 C14 12.6 16.2 14 16.2 16.8 A4.2 4.2 0 0 1 12 21Z" fill="#ffd166"/>',
     lock:'<rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="'+c+'"/><path d="M8 10.5 V7.5 a4 4 0 0 1 8 0 v3" fill="none" stroke="'+c+'" stroke-width="2.6"/><circle cx="12" cy="15" r="2" fill="#2b2020"/><path d="M12 16.5 v2" stroke="#2b2020" stroke-width="2" stroke-linecap="round"/>'
   };
   return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (paths[name]||"") + '</svg>';
@@ -1262,6 +1449,32 @@ function charSVG(id){
     + '<path d="M48 88 q13-8 26 0 q-3 10-13 10 q-10 0-13-10Z" fill="#33190a"/>'
     + '<path d="M52 86 l4 7 4-6 4 6 4-7" fill="#fff3d6"/>'
     + '<path d="M30 104 q8-6 15 0 M76 104 q8-6 15 0" stroke="#ff8a3c" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg>';
+  if (id === "glacier") return '<svg viewBox="0 0 120 120" aria-hidden="true">'
+    + '<defs><linearGradient id="'+u+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dff6ff"/><stop offset="1" stop-color="#6fc3e8"/></linearGradient></defs>'
+    + '<path d="M24 84 L10 62 L26 54 L34 72Z" fill="#8fd4f2"/><path d="M96 84 L110 62 L94 54 L86 72Z" fill="#8fd4f2"/>'
+    + '<circle cx="13" cy="56" r="10" fill="#bfeaff"/><circle cx="107" cy="56" r="10" fill="#bfeaff"/>'
+    + '<path d="M30 112 L26 58 L42 24 L60 12 L80 26 L94 58 L90 112Z" fill="url(#'+u+')" stroke="#3d8ab5" stroke-width="3" stroke-linejoin="round"/>'
+    + '<path d="M42 24 L54 48 L44 76 M80 26 L68 52 L78 82 M60 12 L60 40" stroke="#eaf9ff" stroke-width="3" fill="none" stroke-linecap="round"/>'
+    + '<path d="M42 24 L34 8 L50 16Z M80 26 L88 8 L72 16Z" fill="#eaf9ff" stroke="#3d8ab5" stroke-width="2" stroke-linejoin="round"/>'
+    + '<circle cx="50" cy="58" r="5.5" fill="#fff"/><circle cx="72" cy="58" r="5.5" fill="#fff"/>'
+    + '<circle cx="51" cy="59" r="2.8" fill="#0d3a56"/><circle cx="73" cy="59" r="2.8" fill="#0d3a56"/>'
+    + '<path d="M43 48 l13 4 M79 48 l-13 4" stroke="#2a6a8f" stroke-width="4" stroke-linecap="round"/>'
+    + '<path d="M50 80 q11 7 22 0" stroke="#0d3a56" stroke-width="4" fill="none" stroke-linecap="round"/>'
+    + '<path d="M52 82 l4 8 4-7 4 7 4-8" fill="#ffffff"/>'
+    + '<ellipse cx="42" cy="112" rx="13" ry="6" fill="#6fc3e8"/><ellipse cx="80" cy="112" rx="13" ry="6" fill="#6fc3e8"/></svg>';
+  if (id === "dune") return '<svg viewBox="0 0 120 120" aria-hidden="true">'
+    + '<defs><linearGradient id="'+u+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2d492"/><stop offset="1" stop-color="#c98f3a"/></linearGradient></defs>'
+    + '<path d="M92 78 Q116 74 112 44 Q100 56 88 58Z" fill="#c98f3a"/><path d="M112 44 l6-14-16 4Z" fill="#8a5a10"/>'
+    + '<circle cx="24" cy="52" r="15" fill="url(#'+u+')" stroke="#8a5a10" stroke-width="3"/>'
+    + '<circle cx="96" cy="52" r="15" fill="url(#'+u+')" stroke="#8a5a10" stroke-width="3"/>'
+    + '<path d="M14 44 q10-8 20 0 M86 44 q10-8 20 0" stroke="#8a5a10" stroke-width="3.4" fill="none" stroke-linecap="round"/>'
+    + '<ellipse cx="60" cy="76" rx="34" ry="32" fill="url(#'+u+')" stroke="#8a5a10" stroke-width="3"/>'
+    + '<path d="M34 62 q26-12 52 0 M32 80 q28-12 56 0" stroke="#a8742a" stroke-width="3" fill="none" stroke-linecap="round"/>'
+    + '<circle cx="48" cy="70" r="6" fill="#fff"/><circle cx="72" cy="70" r="6" fill="#fff"/>'
+    + '<circle cx="49" cy="71" r="3" fill="#4a2c05"/><circle cx="73" cy="71" r="3" fill="#4a2c05"/>'
+    + '<path d="M40 59 l14 5 M80 59 l-14 5" stroke="#6e4508" stroke-width="4" stroke-linecap="round"/>'
+    + '<path d="M50 90 q10-6 20 0" stroke="#6e4508" stroke-width="3.6" fill="none" stroke-linecap="round"/>'
+    + '<path d="M30 104 l-12 8 M44 108 l-8 9 M76 108 l8 9 M90 104 l12 8" stroke="#8a5a10" stroke-width="6" stroke-linecap="round"/></svg>';
   /* fossil dragon */
   return '<svg viewBox="0 0 120 120" aria-hidden="true">'
     + '<defs><linearGradient id="'+u+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2e3bc"/><stop offset="1" stop-color="#d3b878"/></linearGradient></defs>'
@@ -1284,6 +1497,8 @@ function charSVG(id){
 function projectileSVG(charId, ult){
   if (charId === "river") return '<svg viewBox="0 0 60 60"><path d="M30 4 C30 4 12 28 12 40 a18 16 0 0 0 36 0 C48 28 30 4 30 4Z" fill="#35a7d8" stroke="#bfeaff" stroke-width="3"/><circle cx="24" cy="38" r="4" fill="#d8f4ff"/></svg>';
   if (charId === "volcano") return '<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="19" fill="#ff7a2e" stroke="#ffd166" stroke-width="3"/><path d="M16 24 q8-8 16-2 M22 40 q10 6 20-2" stroke="#c33d00" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M30 4 q4 8 0 13 q-5-5 0-13Z" fill="#ffb340"/></svg>';
+  if (charId === "glacier") return '<svg viewBox="0 0 60 60"><path d="M30 4 L48 24 L40 52 L18 52 L10 24Z" fill="#bfeaff" stroke="#3d8ab5" stroke-width="3" stroke-linejoin="round"/><path d="M30 4 L30 52 M10 24 L48 24" stroke="#eaf9ff" stroke-width="3"/></svg>';
+  if (charId === "dune") return '<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="19" fill="#e8c97e" stroke="#a8742a" stroke-width="3"/><path d="M14 24 q16-10 32 0 M14 38 q16-10 32 0" stroke="#a8742a" stroke-width="3.6" fill="none" stroke-linecap="round"/><circle cx="24" cy="20" r="3" fill="#fff3d0"/><circle cx="40" cy="44" r="3" fill="#fff3d0"/></svg>';
   if (charId === "fossil") return '<svg viewBox="0 0 60 60"><path d="M30 8 a22 22 0 1 1-22 22 a15 15 0 1 0 15-15 a9 9 0 1 1-9 9" fill="none" stroke="#e8d9ae" stroke-width="7" stroke-linecap="round"/></svg>';
   return '<svg viewBox="0 0 60 60"><path d="M14 44 L10 24 L26 10 L46 14 L52 34 L40 50 L20 52Z" fill="#8d97a3" stroke="#525c66" stroke-width="3" stroke-linejoin="round"/><path d="M26 10 L32 28 L22 42 M46 14 L36 30" stroke="#5d6773" stroke-width="2.6" fill="none"/></svg>';
 }
@@ -1578,6 +1793,63 @@ var SFX = {
     tone(2300, 0.45, "sine", 0.9, 0.045, 0.3, 3000);
     [0, 0.28, 0.56, 0.92].forEach(function(t){ thump(t, 0.16, pan, 140, 60); });
   },
+  drawCard:function(side){ /* item card flip + sparkle */
+    var pan = panOf(side), m = pitchOf(side);
+    noiseHit(0.14, 0, 0.11, pan, 2400, 1.4, "bandpass", 5200);
+    [1047, 1319, 1568].forEach(function(f, i){ tone(f * m, 0.22, "triangle", 0.06 + i * 0.08, 0.17, pan); });
+    tone(2093 * m, 0.34, "sine", 0.32, 0.13, pan);
+  },
+  bet:function(side, amt){ /* coins clink, pitch rises with stake */
+    var pan = panOf(side), m = pitchOf(side) * (1 + (amt || 0) / 400);
+    [1568, 2093, 2637].forEach(function(f, i){ tone(f * m, 0.14, "sine", i * 0.055, 0.12, pan); });
+    noiseHit(0.12, 0, 0.08, pan, 6200, 3, "bandpass");
+  },
+  betWin:function(side){
+    var pan = panOf(side), m = pitchOf(side);
+    [784, 1047, 1319, 1568].forEach(function(f, i){ tone(f * m, 0.24, "triangle", i * 0.09, 0.17, pan); });
+    [0.1, 0.2, 0.3].forEach(function(t){ tone(2637 * m, 0.13, "sine", t, 0.10, pan); });
+  },
+  betLose:function(side){
+    var pan = panOf(side), m = pitchOf(side);
+    [659, 523, 392].forEach(function(f, i){ tone(f * m, 0.2, "triangle", i * 0.11, 0.14, pan); });
+    noiseHit(0.18, 0, 0.07, pan, 900, 0.8, "lowpass", 300);
+  },
+  miniStart:function(){
+    [523, 659, 784, 1047].forEach(function(f, i){ tone(f, 0.2, "square", i * 0.09, 0.07, 0); tone(f * 2, 0.2, "sine", i * 0.09, 0.10, 0); });
+    rumble(0, 0.35, 0.10, 0);
+  },
+  miniTick:function(urgent){
+    tone(urgent ? 1175 : 880, 0.12, "square", 0, urgent ? 0.11 : 0.07, 0);
+    if (urgent) tone(1568, 0.12, "sine", 0.02, 0.09, 0);
+  },
+  miniGood:function(side, step){
+    var pan = panOf(side), m = pitchOf(side) * (1 + Math.min(step || 0, 10) * 0.03);
+    tone(880 * m, 0.12, "triangle", 0, 0.17, pan);
+    tone(1319 * m, 0.18, "triangle", 0.06, 0.17, pan);
+    noiseHit(0.1, 0, 0.06, pan, 4800, 2, "bandpass", 7200);
+  },
+  miniBad:function(side){
+    var pan = panOf(side), m = pitchOf(side);
+    tone(220 * m, 0.18, "sawtooth", 0, 0.11, pan, 165 * m);
+    noiseHit(0.14, 0, 0.08, pan, 800, 0.8, "lowpass", 260);
+  },
+  scratch:function(side, ok){
+    var pan = panOf(side);
+    noiseHit(0.28, 0, 0.16, pan, ok ? 3400 : 700, 1.1, "bandpass", ok ? 900 : 2400);
+    if (ok) tone(1568 * pitchOf(side), 0.16, "sine", 0.16, 0.10, pan);
+  },
+  miniWin:function(side){
+    var pan = panOf(side) * 0.6, m = pitchOf(side);
+    [659, 784, 1047, 1319, 1568].forEach(function(f, i){ tone(f * m, 0.3, "triangle", i * 0.12, 0.19, pan); });
+    noiseHit(0.9, 0.08, 0.11, 0, 1300, 0.5, "bandpass", 2200);
+    [0, 0.24, 0.48].forEach(function(t){ thump(t, 0.15, pan, 140, 60); });
+  },
+  levelUp:function(side){
+    var pan = panOf(side) * 0.6, m = pitchOf(side);
+    [523, 659, 784, 1047, 1319, 1568].forEach(function(f, i){ tone(f * m, 0.3, "triangle", i * 0.11, 0.18, pan); });
+    tone(2093 * m, 0.55, "sine", 0.7, 0.14, pan);
+    noiseHit(0.6, 0.1, 0.09, 0, 3600, 1.6, "bandpass", 6400);
+  },
   reelTick:function(){ tone(1180, 0.045, "square", 0, 0.06, 0); },
   reelStop:function(i){
     var pan = [-0.4, 0, 0.4][i || 0] || 0;
@@ -1605,8 +1877,26 @@ var state = {
   selection:{ A:null, B:null },
   players:{}, questions:[], picQuestions:[], picLevels:{}, matchSets:[], itemRewards:[],
   startedAt:0, elapsedMs:0, timerId:null, gameOver:false, locked:true, token:0,
-  winInfo:null, slotSpun:false, recentKeys:{}, usedKeys:{}
+  winInfo:null, slotSpun:false, recentKeys:{}, usedKeys:{},
+  /* character progression kept for this page session: rematches and
+     re-selecting keep XP / unlocks; reloading the page resets it */
+  progression:{ totalWins:0, chars:{} },
+  mini:{ active:false, phase:"idle", type:null, timerId:null, timeouts:[], scores:{A:0,B:0}, sides:{}, content:null, pauseStart:0, lastTickSec:-1 },
+  miniOrder:[], miniCount:0, miniCheckpoints:{}, miniQueued:false
 };
+CHARACTERS.forEach(function(c){ state.progression.chars[c.id] = { xp:0, wins:0 }; });
+var XP_LEVELS = [0, 60, 140, 240, 360]; /* cumulative XP for Lv1..Lv5 */
+function charProg(id){ return state.progression.chars[id] || { xp:0, wins:0 }; }
+function charLevel(id){
+  var xp = charProg(id).xp, lv = 1;
+  for (var i=0;i<XP_LEVELS.length;i++) if (xp >= XP_LEVELS[i]) lv = i+1;
+  return lv;
+}
+function charUnlocked(c){ return !c.unlockWins || state.progression.totalWins >= c.unlockWins; }
+function ultDamage(p){
+  var c = charById(p.charId);
+  return c.ultDmg + (charLevel(p.charId)-1)*3;
+}
 function $(id){ return document.getElementById(id); }
 function shuffle(arr){ var a=arr.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
 function esc(s){ return String(s).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
@@ -1623,14 +1913,29 @@ var MCQ_LEVELS = [0,1,3,4,6,7,9];
 function renderCharGrid(team){
   var grid = $("charGrid"+team);
   grid.innerHTML = CHARACTERS.map(function(c){
-    return '<button type="button" class="char-card" data-team="'+team+'" data-char="'+c.id+'" aria-pressed="false">'
+    var unlocked = charUnlocked(c);
+    var lv = charLevel(c.id), prog = charProg(c.id);
+    var nextXp = lv < 5 ? XP_LEVELS[lv] : XP_LEVELS[4];
+    var prevXp = XP_LEVELS[lv-1];
+    var pct = lv >= 5 ? 100 : Math.round((prog.xp-prevXp)/(nextXp-prevXp)*100);
+    var picked = state.selection[team] === c.id;
+    var ultNow = c.ultDmg + (lv-1)*3;
+    var ultText = unlocked
+      ? c.ultName + " " + ultNow + " 傷害" + (lv>=3 ? "・強化" : "")
+      : "累計贏 " + c.unlockWins + " 場解鎖";
+    return '<button type="button" class="char-card'+(picked?" picked":"")+(unlocked?"":" locked")+'" data-team="'+team+'" data-char="'+c.id+'" aria-pressed="'+(picked?"true":"false")+'"'+(unlocked?"":" disabled")+'>'
       + '<span class="art">'+charSVG(c.id)+'</span>'
-      + '<span><span class="cname">'+c.name+'</span>'
+      + '<span><span class="cname">'+c.name+'</span> <span class="clv">'+(unlocked ? "Lv"+lv : "未解鎖")+'</span>'
       + '<div class="catk">攻擊：'+c.atk+'</div>'
-      + '<div class="cult">'+c.ultName+' — '+c.ultDesc.replace("絕招：","")+'</div></span></button>';
+      + '<div class="cult">'+ultText+'</div>'
+      + (unlocked ? '<div class="xp-bar"><i style="width:'+pct+'%"></i></div>' : '')
+      + '</span>'
+      + (unlocked ? '' : '<span class="char-lock">'+icon("lock")+'</span>')
+      + '</button>';
   }).join("");
   grid.querySelectorAll(".char-card").forEach(function(btn){
     btn.addEventListener("click", function(){
+      if (btn.disabled) return;
       ensureAudio(); SFX.pick(team);
       state.selection[team] = btn.getAttribute("data-char");
       grid.querySelectorAll(".char-card").forEach(function(b){
@@ -1641,7 +1946,8 @@ function renderCharGrid(team){
   });
 }
 function updateStartBtn(){
-  var ready = state.selection.A && state.selection.B;
+  var ready = state.selection.A && state.selection.B
+    && charUnlocked(charById(state.selection.A)) && charUnlocked(charById(state.selection.B));
   $("startBtn").disabled = !ready;
   $("selHint").textContent = ready
     ? charById(state.selection.A).name + " VS " + charById(state.selection.B).name + "，準備開戰！"
@@ -1658,8 +1964,9 @@ function renderMuteBtns(){
 /* ================= GAME SETUP ================= */
 function newPlayer(team, name, charId){
   return {
-    team:team, name:name, charId:charId, hp:MAX_HP, energy:0, score:0,
+    team:team, name:name, charId:charId, hp:MAX_HP, energy:0, score:100,
     streak:0, maxStreak:0, correct:0, wrong:0, level:0, keys:0,
+    bet:0, betResolved:false, stageAttempted:false, drawProgress:0, miniWins:0,
     shield:false, double:false, frozenUntil:0,
     items:{ freeze:0, shield:0, double:0, peek:0 },
     stageData:null, locked:false, pwIndex:0, finished:false,
@@ -1680,7 +1987,7 @@ function panelHTML(p){
   return ''
   + '<div class="stats">'
   +   '<div class="stats-top">'
-  +     '<span class="p-name">'+esc(p.name)+'</span><span class="p-charname">'+c.name+'</span>'
+  +     '<span class="p-name">'+esc(p.name)+'</span><span class="p-charname">'+c.name+' Lv'+charLevel(p.charId)+'</span>'
   +     '<span class="level-badge" data-el="level">LEVEL 1/10</span>'
   +     '<span class="stat-chip">'+icon("clock")+'<span><span class="lbl">TIME</span> <span data-el="time">00:00</span></span></span>'
   +     '<span class="stat-chip">'+icon("star")+'<span><span class="lbl">SCORE</span> <span data-el="score">0</span></span></span>'
@@ -1693,7 +2000,7 @@ function panelHTML(p){
   + '</div>'
   + '<div class="play-area">'
   +   '<div class="arena">'
-  +     '<div class="fighter bob" data-el="fighter"><span class="shield-ring"></span><span class="streak-badge" data-el="streak"></span>'
+  +     '<div class="fighter bob" data-el="fighter"><span class="flame-ring"></span><span class="shield-ring"></span><span class="streak-badge" data-el="streak"></span>'
   +       '<div class="art">'+charSVG(p.charId)+'</div>'
   +       '<div class="buff-row" data-el="buffs"></div>'
   +     '</div>'
@@ -1704,7 +2011,9 @@ function panelHTML(p){
   +   '<div class="freeze-overlay" data-el="freeze">'+icon("snow")+'<div class="fz-t">被凍住了！</div><div class="fz-s" data-el="freezeSec">4</div></div>'
   +   '<div class="lock-overlay" data-el="lock" role="status" aria-live="polite">'+icon("lock")+'<div class="lk-t" data-el="lockTitle">答錯鎖定！</div><div class="lk-s" data-el="lockSec">3</div><div class="lk-sub" data-el="lockSub">對方先答對就搶走攻擊</div></div>'
   + '</div>'
-  + '<div class="bottom-bar">'+items
+  + '<div class="bottom-bar">'
+  +   '<button type="button" class="bet-btn" data-action="bet" data-el="betbtn" aria-label="賭分：答題前下注，答對贏雙倍，答錯扣分"><span>賭分</span><span class="bet-amt" data-el="betamt">0</span></button>'
+  +   items
   +   '<button type="button" class="ult-btn" data-action="ult" disabled><span>'+c.ultName+'</span><span class="ult-sub" data-el="ultsub">能量 0/100</span></button>'
   + '</div>'
   + '<div class="float-layer" data-el="floats"></div>';
@@ -1760,6 +2069,9 @@ function drawGameQuestions(){
 
 function initGame(){
   state.token++;
+  cancelMini();
+  state.miniOrder = shuffle(["collect","river","hardness"]);
+  state.miniCount = 0; state.miniCheckpoints = {}; state.miniQueued = false;
   state.gameOver = false; state.locked = true;
   /* 3 of the 7 choice levels become picture questions (same for both teams) */
   state.picLevels = {};
@@ -1823,7 +2135,8 @@ function countdown(){
 
 function tick(){
   if (state.gameOver) return;
-  state.elapsedMs += 200;
+  if (!state.mini.active) state.elapsedMs += 200;
+  else if (state.mini.phase === "play") miniTickUpdate(200);
   var now = Date.now();
   ["A","B"].forEach(function(t){
     var p = state.players[t];
@@ -1862,6 +2175,7 @@ function drawReplacement(p, type){
 function setupStage(p, replacement){
   p.stageGen = (p.stageGen || 0) + 1;
   p.wrongAttempts = 0; p.pendingReplace = false; p.stealPending = false; p.answerLockedUntil = 0;
+  p.bet = 0; p.betResolved = false; p.stageAttempted = false;
   var lockOv = el(p,"lock"); if (lockOv) lockOv.classList.remove("on");
   var type = levelType(p.level);
   if (type === "mcq" || type === "pic"){
@@ -1937,6 +2251,14 @@ function renderStage(p){
   }
 }
 
+function renderBet(p){
+  var btn = el(p,"betbtn"); if (!btn) return;
+  var isPw = p.stageData && p.stageData.type === "password";
+  el(p,"betamt").textContent = isPw ? "—" : p.bet;
+  btn.classList.toggle("has-bet", p.bet > 0 && !p.betResolved);
+  btn.disabled = isPw || p.betResolved || p.stageAttempted || state.gameOver;
+  btn.querySelector("span").textContent = p.betResolved ? "賭分結算" : (p.stageAttempted && p.bet>0 ? "已下注" : "賭分");
+}
 function renderStats(p){
   el(p,"level").textContent = p.level >= 10 ? "密碼門" : "LEVEL " + (p.level+1) + "/10";
   el(p,"score").textContent = p.score;
@@ -1945,7 +2267,7 @@ function renderStats(p){
   el(p,"enbar").style.width = Math.min(100, p.energy) + "%";
   el(p,"ennum").textContent = Math.min(100, p.energy);
   var streak = el(p,"streak");
-  if (p.streak >= 2){ streak.textContent = "連擊 ×" + p.streak; streak.classList.add("on"); }
+  if (p.streak >= 2){ streak.textContent = (p.streak>=3 ? "火焰連擊 ×" : "連擊 ×") + p.streak; streak.classList.add("on"); }
   else streak.classList.remove("on");
   var buffs = "";
   if (p.shield) buffs += '<span class="buff-tag shield">護盾</span>';
@@ -1956,7 +2278,9 @@ function renderStats(p){
   var ready = p.energy >= 100 && !state.gameOver;
   ultBtn.disabled = !ready;
   ultBtn.classList.toggle("ready", ready);
-  el(p,"ultsub").textContent = ready ? "點我施放絕招！" : "能量 " + Math.min(100,p.energy) + "/100";
+  el(p,"ultsub").textContent = ready ? "點我施放！" + ultDamage(p) + " 傷害" : "能量 " + Math.min(100,p.energy) + "/100・" + ultDamage(p) + " 傷害";
+  renderBet(p);
+  el(p,"fighter").classList.toggle("on-fire", p.streak >= 3);
   var keyChips = el(p,"keys").querySelectorAll(".key-chip");
   keyChips.forEach(function(chip, i){
     if (i < p.keys){ chip.classList.add("got"); chip.textContent = PASSWORD[i]; }
@@ -2147,6 +2471,62 @@ function selfDamage(p, amt, why){
 function gainEnergy(p, amt){ p.energy = Math.min(100, p.energy + amt); }
 function addScore(p, amt){ p.score = Math.max(0, p.score + amt); }
 
+/* ---- betting: stake set before first attempt of a stage;
+   correct wins double back (net +stake), wrong loses the stake ---- */
+function cycleBet(p){
+  if (!canAct(p) || isAnswerLocked(p)) { toast(p, "現在不能下注"); return; }
+  if (!p.stageData || p.stageData.type === "password"){ toast(p, "密碼門不能賭分"); return; }
+  if (p.betResolved){ toast(p, "這一題賭分已結算，下一題再賭"); return; }
+  if (p.stageAttempted){ toast(p, "已經開始答題，下注鎖定了"); return; }
+  ensureAudio();
+  var amounts = [0,20,50,100], next = 0;
+  for (var i=0;i<amounts.length;i++){
+    if (amounts[i] > p.bet && amounts[i] <= p.score){ next = amounts[i]; break; }
+  }
+  if (next === 0 && p.bet === 0 && p.score < 20){ toast(p, "分數不足 20，不能下注"); SFX.miniBad(p); return; }
+  p.bet = next;
+  if (next > 0){ SFX.bet(p, next); toast(p, "下注 " + next + " 分：答對贏雙倍，答錯扣 " + next + " 分"); floatText(p, "賭 " + next, "info"); }
+  else { SFX.click(p); toast(p, "取消下注"); }
+  renderBet(p);
+}
+function settleBet(p, won){
+  if (!p.bet || p.betResolved) return;
+  p.betResolved = true;
+  if (won){
+    addScore(p, p.bet);
+    floatText(p, "賭分贏 +" + p.bet, "heal");
+    SFX.betWin(p);
+  } else {
+    addScore(p, -p.bet);
+    floatText(p, "賭分輸 -" + p.bet, "dmg");
+    SFX.betLose(p);
+  }
+  renderStats(p);
+}
+/* ---- item card draw: every 2 correct questions draw a card ---- */
+function drawItemCard(p){
+  var pool = ITEM_KEYS.filter(function(k){ return p.items[k] < 3; });
+  if (!pool.length){
+    addScore(p, 30);
+    floatText(p, "道具滿了 +30 分", "info");
+    renderStats(p);
+    return;
+  }
+  var item = pool[Math.floor(Math.random()*pool.length)];
+  p.items[item]++;
+  renderItems(p);
+  SFX.drawCard(p);
+  var pop = document.createElement("div");
+  pop.className = "draw-pop";
+  pop.innerHTML = "抽到道具卡：" + ITEMS[item].name + "<small>" + ITEMS[item].desc + "</small>";
+  $("panel"+p.team).appendChild(pop);
+  setTimeout(function(){ if (pop.parentNode) pop.remove(); }, 1550);
+  var token = state.token;
+  setTimeout(function(){
+    if (token === state.token && !state.gameOver && !state.mini.active)
+      toast(p, "抽到道具卡：" + ITEMS[item].name + "（" + ITEMS[item].desc + "）");
+  }, 700);
+}
 function onCorrect(p, baseDmg, scoreGain, energyGain, label, allowCombo){
   p.streak++; p.maxStreak = Math.max(p.maxStreak, p.streak); p.correct++;
   var comboBonus = (allowCombo && p.streak >= 3) ? Math.min(6, (p.streak-2)*2) : 0;
@@ -2157,6 +2537,8 @@ function onCorrect(p, baseDmg, scoreGain, energyGain, label, allowCombo){
   if (enBefore < 100 && p.energy >= 100) setTimeout(function(){ if (!state.gameOver) SFX.charge(p); }, 420);
   dealDamage(p, opponent(p), baseDmg + comboBonus, label, false);
   maybeSteal(p);
+  p.drawProgress += (allowCombo ? 1 : 0.25) + ((allowCombo && p.streak >= 3) ? 0.5 : 0);
+  while (p.drawProgress >= 2){ p.drawProgress -= 2; drawItemCard(p); }
   if (comboBonus > 0) floatText(p, "連擊 +" + comboBonus, "info");
   renderStats(p);
 }
@@ -2175,15 +2557,20 @@ function levelClear(p){
   SFX.levelClear(p);
   toast(p, "解鎖密碼字：「" + PASSWORD[cleared] + "」");
   floatText(p, "「" + PASSWORD[cleared] + "」", "info");
-  var rewardAt = { 1:1, 4:2, 7:3 }; // after clearing level 2 / 5 / 8
-  if (rewardAt[cleared] !== undefined){
-    var item = state.itemRewards[rewardAt[cleared]];
-    p.items[item]++;
-    setTimeout(function(){ if(!state.gameOver){ toast(p, "獲得道具卡：" + ITEMS[item].name); SFX.item(p); } }, 1500);
-    renderItems(p);
-  }
   setupStage(p);
   renderStats(p);
+  /* operation mini-game checkpoints: first to clear level 2/4/6/8 */
+  if ([1,3,5,7].indexOf(cleared) >= 0 && !state.miniCheckpoints[cleared]){
+    state.miniCheckpoints[cleared] = true;
+    if (!state.mini.active && !state.miniQueued && !state.gameOver){
+      state.miniQueued = true;
+      var token = state.token;
+      setTimeout(function(){
+        state.miniQueued = false;
+        if (token === state.token && !state.gameOver && !state.mini.active) startMini();
+      }, 1150);
+    }
+  }
 }
 
 /* ================= ACTIONS ================= */
@@ -2266,6 +2653,7 @@ function maybeSteal(att){
 function answerOpt(p, btn){
   if (!canAnswer(p)) return;
   ensureAudio();
+  p.stageAttempted = true; renderBet(p);
   var i = parseInt(btn.getAttribute("data-i"), 10);
   var opt = p.stageData.opts[i];
   if (opt.correct){
@@ -2274,6 +2662,7 @@ function answerOpt(p, btn){
     $("panel"+p.team).querySelectorAll(".opt-btn").forEach(function(b){ if(b!==btn) b.classList.add("dim"); });
     SFX.correct(p, p.streak + 1);
     toast(p, p.stageData.q[5]);
+    settleBet(p, true);
     onCorrect(p, 12, 100, 18, charById(p.charId).atk, true);
     var token = state.token;
     setTimeout(function(){
@@ -2284,6 +2673,7 @@ function answerOpt(p, btn){
   } else {
     p.stageData.wrongOpts[i] = true;
     btn.classList.add("wrong"); btn.disabled = true;
+    settleBet(p, false);
     var attempts = handleWrong(p);
     if (state.gameOver) return;
     if (attempts >= MAX_WRONG){
@@ -2308,12 +2698,14 @@ function matchTap(p, side, btn){
   if (side === "L") d.selLeft = (d.selLeft === id ? null : id);
   else d.selRight = (d.selRight === id ? null : id);
   if (d.selLeft === null || d.selRight === null){ renderStage(p); return; }
+  p.stageAttempted = true; renderBet(p);
   var leftBtn = $("panel"+p.team).querySelector('[data-action="matchL"][data-id="'+d.selLeft+'"]');
   var rightBtn = $("panel"+p.team).querySelector('[data-action="matchR"][data-id="'+d.selRight+'"]');
   if (d.selLeft === d.selRight){
     d.done[id] = true; d.doneCount++;
     d.selLeft = null; d.selRight = null;
     SFX.pair(p, d.doneCount);
+    if (d.doneCount >= 4) settleBet(p, true);
     onCorrect(p, 3, 25, 6, charById(p.charId).atk, false);
     if (d.doneCount >= 4){
       p.locked = true;
@@ -2332,6 +2724,7 @@ function matchTap(p, side, btn){
     if (leftBtn) leftBtn.classList.add("bad");
     if (rightBtn) rightBtn.classList.add("bad");
     d.selLeft = null; d.selRight = null;
+    settleBet(p, false);
     var attempts = handleWrong(p);
     if (state.gameOver) return;
     toast(p, attempts >= MAX_WRONG
@@ -2435,9 +2828,12 @@ function useUlt(p){
   p.energy = 0;
   SFX.ult(p);
   var c = charById(p.charId);
-  toast(p, "絕招「" + c.ultName + "」！");
+  var lv = charLevel(p.charId);
+  var dmg = ultDamage(p);
+  var ultLabel = (lv >= 3 ? "強化・" : "") + c.ultName;
+  toast(p, "絕招「" + ultLabel + "」" + dmg + " 傷害！");
   var banner = $("ultBanner");
-  banner.textContent = c.ultName + "！";
+  banner.textContent = ultLabel + "！";
   banner.classList.remove("show"); void banner.offsetWidth;
   banner.classList.add("show");
   var gs = $("gameScreen");
@@ -2445,27 +2841,521 @@ function useUlt(p){
   gs.classList.add("ult-mode");
   screenFlash(true);
   setTimeout(function(){ gs.classList.remove("ult-mode"); banner.classList.remove("show"); }, 1250);
-  if (p.charId === "rock"){
-    dealDamage(p, def, 26, c.ultName, true);
-  } else if (p.charId === "river"){
+  if (p.charId === "river" || p.charId === "glacier"){
     def.frozenUntil = Math.max(def.frozenUntil, Date.now()) + 3000;
-    dealDamage(p, def, 16, c.ultName, true);
+    dealDamage(p, def, dmg, ultLabel, true);
     setTimeout(tick, 50);
   } else if (p.charId === "volcano"){
     p.shield = true;
-    dealDamage(p, def, 20, c.ultName, true);
+    dealDamage(p, def, dmg, ultLabel, true);
   } else if (p.charId === "fossil"){
     p.hp = Math.min(MAX_HP, p.hp + 14);
     floatText(p, "+14", "heal");
-    dealDamage(p, def, 16, c.ultName, true);
+    dealDamage(p, def, dmg, ultLabel, true);
+  } else if (p.charId === "dune"){
+    dealDamage(p, def, dmg, ultLabel, true);
+    p.double = true;
+    floatText(p, "下一次攻擊雙倍", "info");
+  } else {
+    dealDamage(p, def, dmg, ultLabel, true);
+  }
+  /* Lv3+ enhanced ult: extra guard (volcano heals instead, it already shields) */
+  if (lv >= 3){
+    if (p.charId === "volcano"){
+      p.hp = Math.min(MAX_HP, p.hp + 10);
+      floatText(p, "強化絕招 +10 HP", "heal");
+    } else if (!p.shield){
+      p.shield = true;
+      floatText(p, "強化絕招・護盾", "info");
+    }
   }
   renderStats(p); renderStats(def);
 }
+
+
+/* ================= OPERATION MINI-GAMES =================
+   Triggered when a team first clears level 2/4/6/8. Both sides play the
+   same 15-second task at once; winner lands an extra attack. */
+var MINI_INFO = {
+  collect:{ title:"操作挑戰・收集礦物岩石", how:"只點指定的種類，點錯扣 1 分！15 秒內收集越多越好" },
+  river:{ title:"操作挑戰・河流侵蝕搬運", how:"把石頭拖到正確位置（或直接點位置）：上游侵蝕、中游搬運、下游堆積" },
+  hardness:{ title:"操作挑戰・硬度刻劃", how:"看清楚題目，選對工具刻劃礦物！硬度大的才能留下痕跡" }
+};
+var COLLECT_CATS = { igneous:"火成岩", sedimentary:"沉積岩", metamorphic:"變質岩", mineral:"礦物" };
+var COLLECT_ITEMS = [
+  { name:"花崗岩", cat:"igneous", color:"#9aa3ad" }, { name:"玄武岩", cat:"igneous", color:"#4a4a52" },
+  { name:"安山岩", cat:"igneous", color:"#7d6a5a" }, { name:"浮石", cat:"igneous", color:"#d8cbb2" },
+  { name:"黑曜岩", cat:"igneous", color:"#2e2a33" },
+  { name:"砂岩", cat:"sedimentary", color:"#e0b878" }, { name:"頁岩", cat:"sedimentary", color:"#8a7a68" },
+  { name:"石灰岩", cat:"sedimentary", color:"#e8e0cc" }, { name:"礫岩", cat:"sedimentary", color:"#b09a7a" },
+  { name:"大理岩", cat:"metamorphic", color:"#f2ede2" }, { name:"板岩", cat:"metamorphic", color:"#5a6a7a" },
+  { name:"片岩", cat:"metamorphic", color:"#9a8ab0" },
+  { name:"石英", cat:"mineral", color:"#cfeaff" }, { name:"方解石", cat:"mineral", color:"#ffe9b8" },
+  { name:"滑石", cat:"mineral", color:"#c8ecc8" }, { name:"磁鐵礦", cat:"mineral", color:"#3a3a44" },
+  { name:"黃鐵礦", cat:"mineral", color:"#ffd166" }, { name:"紫水晶", cat:"mineral", color:"#b48ae0" }
+];
+var RIVER_CLUES = [
+  { text:"峽谷和瀑布", zone:"up", why:"上游侵蝕強，形成峽谷瀑布" },
+  { text:"大又尖的石塊", zone:"up", why:"上游石塊大又尖" },
+  { text:"侵蝕作用最強", zone:"up", why:"上游流速快、侵蝕最強" },
+  { text:"V 形山谷", zone:"up", why:"上游向下侵蝕成 V 形谷" },
+  { text:"石頭被帶往下游", zone:"mid", why:"中游搬運作用明顯" },
+  { text:"石塊漸漸磨圓", zone:"mid", why:"搬運途中石塊互相碰撞磨圓" },
+  { text:"搬運泥沙和石塊", zone:"mid", why:"中游主要在搬運" },
+  { text:"沙洲和三角洲", zone:"down", why:"下游堆積形成沙洲三角洲" },
+  { text:"圓滑的小石子", zone:"down", why:"下游石子小又圓" },
+  { text:"泥沙堆積下來", zone:"down", why:"下游流速慢、泥沙堆積" },
+  { text:"沖積扇", zone:"down", why:"出山口堆積成沖積扇" }
+];
+var RIVER_ZONES = [
+  { id:"up", name:"上游", sub:"流速快<br>侵蝕作用" },
+  { id:"mid", name:"中游", sub:"帶著泥沙石塊<br>搬運作用" },
+  { id:"down", name:"下游", sub:"流速慢<br>堆積作用" }
+];
+var HARD_MINERALS = [
+  { name:"石膏", h:2 }, { name:"方解石", h:3 }, { name:"螢石", h:4 },
+  { name:"磷灰石", h:5 }, { name:"長石", h:6 }
+];
+var HARD_TOOLS = [
+  { name:"指甲", h:2.5 }, { name:"銅幣", h:3.5 }, { name:"鋼釘", h:5.5 }, { name:"石英", h:7 }
+];
+function rockIcon(item){
+  var sparkle = item.cat === "mineral"
+    ? '<path d="M38 8 l2.4 6 6 2.4-6 2.4L38 25l-2.4-6.2-6-2.4 6-2.4Z" fill="#fff3d6"/>' : '';
+  return '<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M12 46 L8 26 L24 12 L44 15 L53 34 L42 50 L20 52Z" fill="'+item.color+'" stroke="rgba(0,0,0,.45)" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 12 L31 30 L20 46 M44 15 L34 32" stroke="rgba(0,0,0,.3)" stroke-width="2.2" fill="none"/>'+sparkle+'</svg>';
+}
+function miniTimeout(fn, ms){
+  var id = setTimeout(fn, ms);
+  state.mini.timeouts.push(id);
+  return id;
+}
+function cancelMini(){
+  var m = state.mini;
+  clearInterval(m.timerId); m.timerId = null;
+  m.timeouts.forEach(function(id){ clearTimeout(id); });
+  m.timeouts = [];
+  m.active = false; m.phase = "idle";
+  var ov = $("miniOverlay"); if (ov) ov.classList.add("hidden");
+}
+function buildMiniContent(type){
+  if (type === "collect"){
+    var cats = Object.keys(COLLECT_CATS);
+    var target = cats[Math.floor(Math.random()*cats.length)];
+    var correct = COLLECT_ITEMS.filter(function(it){ return it.cat === target; });
+    var wrong = COLLECT_ITEMS.filter(function(it){ return it.cat !== target; });
+    var pickedCorrect = shuffle(correct).slice(0,4);
+    var grid = shuffle(pickedCorrect.concat(shuffle(wrong).slice(0, 9 - pickedCorrect.length)));
+    var queue = [];
+    for (var i=0;i<90;i++){
+      var pool = Math.random() < 0.45 ? correct : wrong;
+      queue.push(pool[Math.floor(Math.random()*pool.length)]);
+    }
+    return { target:target, grid:grid, queue:queue };
+  }
+  if (type === "river"){
+    var seq = [];
+    while (seq.length < 20) seq = seq.concat(shuffle(RIVER_CLUES));
+    return { seq:seq.slice(0,20) };
+  }
+  var modes = shuffle(["scratch","noscratch","scratch","noscratch","scratch","noscratch","scratch","noscratch","scratch","noscratch","scratch","noscratch","scratch","noscratch","scratch","noscratch","scratch","noscratch","scratch","noscratch"]);
+  var rounds = modes.map(function(mode){
+    /* every round must have at least one correct tool:
+       scratch needs a harder tool, no-scratch needs a softer/equal one */
+    var pool = HARD_MINERALS.filter(function(mn){
+      return HARD_TOOLS.some(function(t){ return mode === "scratch" ? t.h > mn.h : t.h <= mn.h; });
+    });
+    return { mineral:pool[Math.floor(Math.random()*pool.length)], mode:mode };
+  });
+  return { seq:rounds };
+}
+function miniSideEl(team){ return $("miniSide"+team); }
+function setMiniScore(team){
+  var n = miniSideEl(team).querySelector(".mini-score .n");
+  if (n) n.textContent = state.mini.scores[team];
+}
+function miniFeedback(team, msg, cls){
+  var f = miniSideEl(team).querySelector(".mini-feedback");
+  if (!f) return;
+  f.textContent = msg;
+  f.className = "mini-feedback" + (cls ? " " + cls : "");
+}
+function miniTaskText(){
+  var m = state.mini;
+  if (m.type === "collect") return "只收集「" + COLLECT_CATS[m.content.target] + "」！";
+  if (m.type === "river") return "石頭該放哪裡？拖過去！";
+  return "選對工具刻劃礦物！";
+}
+function renderMiniSide(team){
+  var p = state.players[team], m = state.mini;
+  var side = miniSideEl(team);
+  side.classList.remove("winner");
+  side.innerHTML =
+    '<div class="mini-side-head"><span class="m-art">'+charSVG(p.charId)+'</span>'
+    + '<span><div class="m-name">'+esc(p.name)+'</div><div class="m-task">'+miniTaskText()+'</div></span>'
+    + '<span class="mini-score"><div class="n">0</div><div class="l">SCORE</div></span></div>'
+    + '<div class="mini-feedback">準備…</div>'
+    + '<div class="mini-body"></div>';
+  var body = side.querySelector(".mini-body");
+  if (m.type === "collect"){
+    body.innerHTML = '<div class="collect-grid">' + m.sides[team].grid.map(function(it,i){
+      return '<button type="button" class="collect-btn" data-mini="collect" data-team="'+team+'" data-i="'+i+'">'+rockIcon(it)+'<span>'+it.name+'</span></button>';
+    }).join("") + '</div>';
+  } else if (m.type === "river"){
+    body.innerHTML = '<div class="river-wrap">'
+      + '<div class="river-stone" data-team="'+team+'" role="button" aria-label="拖曳石頭到正確位置"></div>'
+      + '<div class="river-zones">' + RIVER_ZONES.map(function(z){
+          return '<button type="button" class="river-zone" data-mini="zone" data-team="'+team+'" data-zone="'+z.id+'"><span class="z-name">'+z.name+'</span><span class="z-sub">'+z.sub+'</span></button>';
+        }).join("") + '</div></div>';
+    renderRiverStone(team);
+    attachStoneDrag(team);
+  } else {
+    body.innerHTML = '<div class="hard-wrap">'
+      + '<div class="hard-mineral"><span class="scratch-line"></span><div class="hm-name"></div><div class="hm-sub"></div></div>'
+      + '<div class="tool-grid">' + HARD_TOOLS.map(function(t,i){
+          return '<button type="button" class="tool-btn" data-mini="tool" data-team="'+team+'" data-i="'+i+'"><span>'+t.name+'</span><small>硬度 '+t.h+'</small></button>';
+        }).join("") + '</div></div>';
+    renderHardRound(team);
+  }
+}
+function renderRiverStone(team){
+  var m = state.mini, side = m.sides[team];
+  var clue = m.content.seq[side.idx % m.content.seq.length];
+  var stone = miniSideEl(team).querySelector(".river-stone");
+  if (!stone) return;
+  stone.classList.remove("good","bad","selected","dragging");
+  stone.style.transform = "";
+  stone.innerHTML = esc(clue.text) + '<small>拖到上游／中游／下游，或直接點位置</small>';
+}
+function renderHardRound(team){
+  var m = state.mini, side = m.sides[team];
+  var round = m.content.seq[side.idx % m.content.seq.length];
+  var box = miniSideEl(team).querySelector(".hard-mineral");
+  if (!box) return;
+  box.classList.remove("good","bad","scratched");
+  box.querySelector(".hm-name").textContent = round.mineral.name + "（硬度 " + round.mineral.h + "）";
+  box.querySelector(".hm-sub").textContent = round.mode === "scratch"
+    ? "選一個能刻劃它的工具（硬度比它大）"
+    : "選一個刻不動它的工具（硬度比它小或相等）";
+  miniSideEl(team).querySelectorAll(".tool-btn").forEach(function(b){
+    b.classList.remove("got","bad"); b.disabled = false;
+  });
+}
+function startMini(){
+  var m = state.mini;
+  if (m.active || state.gameOver) return;
+  ensureAudio();
+  m.type = state.miniOrder[state.miniCount % state.miniOrder.length];
+  state.miniCount++;
+  m.content = buildMiniContent(m.type);
+  m.scores = { A:0, B:0 };
+  m.sides = {
+    A:{ grid:m.content.grid ? m.content.grid.slice() : null, ptr:0, idx:0, streak:0, selected:false, busy:false },
+    B:{ grid:m.content.grid ? m.content.grid.slice() : null, ptr:0, idx:0, streak:0, selected:false, busy:false }
+  };
+  m.active = true; m.phase = "intro"; m.lastTickSec = -1;
+  m.pauseStart = Date.now();
+  state.locked = true; /* pause answering/items/ult/bets during the challenge */
+  ["A","B"].forEach(function(t){
+    var pl = state.players[t];
+    clearTimeout(pl.lockTimer); pl.lockTimer = null;
+    var lov = el(pl,"lock"); if (lov) lov.classList.remove("on");
+    var fov = el(pl,"freeze"); if (fov) fov.classList.remove("on");
+  });
+  $("miniTitle").innerHTML = MINI_INFO[m.type].title.replace("操作挑戰", '<span class="gold">操作挑戰</span>');
+  $("miniHow").textContent = MINI_INFO[m.type].how;
+  $("miniClock").textContent = "15";
+  $("miniClock").classList.remove("urgent");
+  $("miniTimerFill").style.width = "100%";
+  $("miniResult").classList.add("hidden");
+  renderMiniSide("A"); renderMiniSide("B");
+  $("miniOverlay").classList.remove("hidden");
+  SFX.miniStart();
+  var token = state.token;
+  miniTimeout(function(){
+    if (token !== state.token || !m.active || state.gameOver) return;
+    m.phase = "play";
+    m.remainMs = 15000;
+    SFX.go();
+    miniFeedback("A", "開始！", "good"); miniFeedback("B", "開始！", "good");
+    miniTickUpdate(0);
+  }, 1800);
+}
+function miniTickUpdate(decrementMs){
+  var m = state.mini;
+  if (!m.active || m.phase !== "play") return;
+  if (state.gameOver){ cancelMini(); return; }
+  /* countdown is driven by the main game tick (200ms), so it stays in
+     sync for both sides even if the tab is throttled */
+  m.remainMs = Math.max(0, (m.remainMs == null ? 15000 : m.remainMs) - (decrementMs || 0));
+  var remain = m.remainMs;
+  var sec = Math.max(0, Math.ceil(remain/1000));
+  $("miniClock").textContent = sec;
+  $("miniClock").classList.toggle("urgent", sec <= 5);
+  $("miniTimerFill").style.width = Math.max(0, remain/15000*100) + "%";
+  if (sec !== m.lastTickSec){
+    m.lastTickSec = sec;
+    if (sec <= 5 && sec > 0) SFX.miniTick(true);
+    else if (sec === 10) SFX.miniTick(false);
+  }
+  if (remain <= 0) endMini();
+}
+function endMini(){
+  var m = state.mini;
+  if (!m.active || m.phase === "result") return;
+  m.phase = "result";
+  clearInterval(m.timerId); m.timerId = null;
+  $("miniClock").textContent = "0";
+  $("miniTimerFill").style.width = "0%";
+  var a = m.scores.A, b = m.scores.B;
+  var winner = a === b ? null : state.players[a > b ? "A" : "B"];
+  var result = $("miniResult");
+  if (winner){
+    miniSideEl(winner.team).classList.add("winner");
+    result.innerHTML = esc(winner.name) + " 操作挑戰獲勝！<small>" + a + " : " + b + "・額外攻擊對手 14 HP</small>";
+    SFX.miniWin(winner);
+    launchConfetti();
+  } else {
+    result.innerHTML = "平手！<small>" + a + " : " + b + "・兩隊都加 40 分</small>";
+    SFX.prize(state.players.A);
+  }
+  result.classList.remove("hidden");
+  var token = state.token;
+  miniTimeout(function(){
+    if (token !== state.token) return;
+    finishMini(winner);
+  }, 2400);
+}
+function finishMini(winner){
+  var m = state.mini;
+  var shift = Date.now() - m.pauseStart;
+  m.active = false; m.phase = "idle";
+  $("miniOverlay").classList.add("hidden");
+  /* resume freeze / answer-lock clocks where they left off */
+  ["A","B"].forEach(function(t){
+    var pl = state.players[t];
+    if (pl.frozenUntil > m.pauseStart) pl.frozenUntil += shift;
+    if (pl.answerLockedUntil > m.pauseStart){
+      pl.answerLockedUntil += shift;
+      var remain = pl.answerLockedUntil - Date.now();
+      if (remain > 0){
+        if (pl.pendingReplace){
+          scheduleReplace(pl, remain, pl.level >= 10 ? "密碼順序重置，重新點" : "換新題目，這一關答對才過關");
+          setLockOverlay(pl, "答錯鎖定！", "操作挑戰結束，繼續答題");
+        } else {
+          setLockOverlay(pl, "答錯鎖定！", "對方先答對就搶走攻擊");
+          var token = state.token, gen = pl.stageGen;
+          pl.lockTimer = setTimeout(function(){
+            if (token !== state.token || gen !== pl.stageGen || state.gameOver) return;
+            pl.answerLockedUntil = 0;
+            var ov = el(pl,"lock"); if (ov) ov.classList.remove("on");
+            toast(pl, "鎖定解除，想清楚再點！");
+          }, remain);
+        }
+      }
+    }
+  });
+  if (state.gameOver) return;
+  state.locked = false;
+  if (winner){
+    var loser = opponent(winner);
+    winner.miniWins++;
+    addScore(winner, 100);
+    gainEnergy(winner, 15);
+    addScore(loser, 20);
+    toast(winner, "操作挑戰獲勝！+100 分，額外攻擊！");
+    toast(loser, "操作挑戰落敗 +20 分，小心額外攻擊");
+    floatText(winner, "操作勝利！", "info");
+    fighterAnim(winner, "ult-cast");
+    var dbl = winner.double; winner.double = false; /* extra attack is a flat 14 */
+    dealDamage(winner, loser, 14, "操作挑戰勝利", false);
+    winner.double = dbl;
+  } else {
+    ["A","B"].forEach(function(t){
+      addScore(state.players[t], 40);
+      gainEnergy(state.players[t], 10);
+      toast(state.players[t], "操作挑戰平手，兩隊 +40 分");
+    });
+  }
+  renderStats(state.players.A); renderStats(state.players.B);
+  tick();
+}
+/* ---- mini inputs ---- */
+function collectTap(team, idx, btn){
+  var m = state.mini;
+  if (!m.active || m.phase !== "play" || btn.disabled) return;
+  ensureAudio();
+  var side = m.sides[team], item = side.grid[idx], p = state.players[team];
+  if (item.cat === m.content.target){
+    side.streak++;
+    m.scores[team] += 2;
+    btn.disabled = true;
+    btn.classList.add("got");
+    SFX.miniGood(p, side.streak);
+    miniFeedback(team, "收集到" + item.name + " +2", "good");
+    setMiniScore(team);
+    miniTimeout(function(){
+      if (!m.active) return;
+      var next = m.content.queue[side.ptr % m.content.queue.length]; side.ptr++;
+      side.grid[idx] = next;
+      btn.innerHTML = rockIcon(next) + '<span>' + next.name + '</span>';
+      btn.classList.remove("got");
+      btn.disabled = false;
+    }, 190);
+  } else {
+    side.streak = 0;
+    m.scores[team] = Math.max(0, m.scores[team] - 1);
+    btn.disabled = true;
+    btn.classList.add("bad");
+    SFX.miniBad(p);
+    miniFeedback(team, item.name + "是" + COLLECT_CATS[item.cat] + "，不是" + COLLECT_CATS[m.content.target] + " -1", "bad");
+    setMiniScore(team);
+    miniTimeout(function(){ btn.classList.remove("bad"); btn.disabled = false; }, 900);
+  }
+}
+function riverPlace(team, zoneId){
+  var m = state.mini;
+  if (!m.active || m.phase !== "play") return;
+  ensureAudio();
+  var side = m.sides[team], p = state.players[team];
+  if (side.busy) return;
+  var clue = m.content.seq[side.idx % m.content.seq.length];
+  var stone = miniSideEl(team).querySelector(".river-stone");
+  side.busy = true; side.selected = false;
+  if (zoneId === clue.zone){
+    side.streak++;
+    m.scores[team] += 3;
+    if (stone) stone.classList.add("good");
+    SFX.miniGood(p, side.streak);
+    miniFeedback(team, "答對 +3・" + clue.why, "good");
+  } else {
+    side.streak = 0;
+    m.scores[team] = Math.max(0, m.scores[team] - 1);
+    if (stone) stone.classList.add("bad");
+    SFX.miniBad(p);
+    var zoneName = RIVER_ZONES.filter(function(z){ return z.id === clue.zone; })[0].name;
+    miniFeedback(team, "應該放" + zoneName + " -1・" + clue.why, "bad");
+  }
+  setMiniScore(team);
+  side.idx++;
+  miniTimeout(function(){
+    side.busy = false;
+    if (m.active) renderRiverStone(team);
+  }, 430);
+}
+function hardTap(team, toolIdx, btn){
+  var m = state.mini;
+  if (!m.active || m.phase !== "play" || btn.disabled) return;
+  ensureAudio();
+  var side = m.sides[team], p = state.players[team];
+  if (side.busy) return;
+  side.busy = true;
+  var round = m.content.seq[side.idx % m.content.seq.length];
+  var tool = HARD_TOOLS[toolIdx];
+  var canScratch = tool.h > round.mineral.h;
+  var ok = round.mode === "scratch" ? canScratch : !canScratch;
+  var box = miniSideEl(team).querySelector(".hard-mineral");
+  if (box && canScratch) box.classList.add("scratched");
+  SFX.scratch(p, canScratch);
+  miniSideEl(team).querySelectorAll(".tool-btn").forEach(function(b){ b.disabled = true; });
+  if (ok){
+    side.streak++;
+    m.scores[team] += 3;
+    btn.classList.add("got");
+    if (box) box.classList.add("good");
+    SFX.miniGood(p, side.streak);
+    miniFeedback(team, round.mode === "scratch"
+      ? tool.name + "硬度 " + tool.h + " > " + round.mineral.h + "，刻出痕跡 +3"
+      : tool.name + "硬度 " + tool.h + " ≤ " + round.mineral.h + "，刻不動 +3", "good");
+  } else {
+    side.streak = 0;
+    m.scores[team] = Math.max(0, m.scores[team] - 1);
+    btn.classList.add("bad");
+    if (box) box.classList.add("bad");
+    SFX.miniBad(p);
+    miniFeedback(team, round.mode === "scratch"
+      ? tool.name + "硬度 " + tool.h + " 不夠大，刻不動 -1"
+      : tool.name + "硬度 " + tool.h + " 太大，會刻出痕跡 -1", "bad");
+  }
+  setMiniScore(team);
+  side.idx++;
+  miniTimeout(function(){
+    side.busy = false;
+    if (m.active) renderHardRound(team);
+  }, 620);
+}
+function riverZoneAt(team, x, y){
+  var found = null;
+  miniSideEl(team).querySelectorAll(".river-zone").forEach(function(z){
+    var r = z.getBoundingClientRect();
+    if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) found = z;
+  });
+  return found;
+}
+function attachStoneDrag(team){
+  var stone = miniSideEl(team).querySelector(".river-stone");
+  if (!stone) return;
+  var drag = null;
+  stone.addEventListener("pointerdown", function(ev){
+    if (!state.mini.active || state.mini.phase !== "play") return;
+    ensureAudio();
+    drag = { id:ev.pointerId, x:ev.clientX, y:ev.clientY, moved:false };
+    try { stone.setPointerCapture(ev.pointerId); } catch(e){}
+    stone.classList.add("dragging");
+    ev.preventDefault();
+  });
+  stone.addEventListener("pointermove", function(ev){
+    if (!drag || ev.pointerId !== drag.id) return;
+    var dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
+    if (Math.abs(dx) + Math.abs(dy) > 8) drag.moved = true;
+    stone.style.transform = "translate(" + dx + "px," + dy + "px) scale(1.04)";
+    var zone = riverZoneAt(team, ev.clientX, ev.clientY);
+    miniSideEl(team).querySelectorAll(".river-zone").forEach(function(z){
+      z.classList.toggle("hot", !!zone && z === zone);
+    });
+    ev.preventDefault();
+  });
+  function finishDrag(ev){
+    if (!drag || ev.pointerId !== drag.id) return;
+    var wasMoved = drag.moved;
+    drag = null;
+    stone.classList.remove("dragging");
+    stone.style.transform = "";
+    miniSideEl(team).querySelectorAll(".river-zone").forEach(function(z){ z.classList.remove("hot"); });
+    if (!wasMoved){
+      var side = state.mini.sides[team];
+      side.selected = !side.selected;
+      stone.classList.toggle("selected", side.selected);
+      SFX.tap(state.players[team]);
+      if (side.selected) miniFeedback(team, "再點上游／中游／下游放下石頭", "");
+      return;
+    }
+    var zone = riverZoneAt(team, ev.clientX, ev.clientY);
+    if (zone) riverPlace(team, zone.getAttribute("data-zone"));
+    else miniFeedback(team, "把石頭拖到上游／中游／下游放開", "bad");
+  }
+  stone.addEventListener("pointerup", finishDrag);
+  stone.addEventListener("pointercancel", function(ev){
+    if (!drag || ev.pointerId !== drag.id) return;
+    drag = null;
+    stone.classList.remove("dragging");
+    stone.style.transform = "";
+  });
+}
+$("miniOverlay").addEventListener("click", function(e){
+  var btn = e.target.closest("[data-mini]");
+  if (!btn || btn.disabled) return;
+  var team = btn.getAttribute("data-team");
+  var kind = btn.getAttribute("data-mini");
+  if (kind === "collect") collectTap(team, parseInt(btn.getAttribute("data-i"),10), btn);
+  else if (kind === "zone") riverPlace(team, btn.getAttribute("data-zone"));
+  else if (kind === "tool") hardTap(team, parseInt(btn.getAttribute("data-i"),10), btn);
+});
 
 /* ================= WIN ================= */
 function win(winner, reason){
   if (state.gameOver) return;
   state.gameOver = true;
+  cancelMini();
   clearInterval(state.timerId);
   var loser = opponent(winner);
   var elapsed = state.elapsedMs;
@@ -2487,7 +3377,26 @@ function win(winner, reason){
   if (reason === "door") SFX.door(winner); else SFX.ko(loser);
   var winToken = state.token;
   setTimeout(function(){ if (winToken === state.token) SFX.win(winner); }, reason === "door" ? 550 : 750);
-  state.winInfo = { winner:winner, loser:loser, reason:reason, elapsed:elapsed, slotBonus:0 };
+  /* character progression: winner +60 XP, loser +20 XP */
+  var progLines = [];
+  var beforeUnlocked = {};
+  CHARACTERS.forEach(function(c){ beforeUnlocked[c.id] = charUnlocked(c); });
+  [[winner,60],[loser,20]].forEach(function(pair){
+    var pl = pair[0], gain = pair[1];
+    var lvBefore = charLevel(pl.charId);
+    charProg(pl.charId).xp += gain;
+    var lvAfter = charLevel(pl.charId);
+    progLines.push(esc(pl.name) + " 的" + charById(pl.charId).name + " +" + gain + " 經驗值（Lv" + lvAfter + "）"
+      + (lvAfter > lvBefore ? "，升級了！絕招傷害提升" + (lvAfter>=3 && lvBefore<3 ? "，解鎖強化絕招" : "") : ""));
+    if (lvAfter > lvBefore) setTimeout(function(){ if (state.token === winToken) SFX.levelUp(pl); }, 1500);
+  });
+  charProg(winner.charId).wins++;
+  state.progression.totalWins++;
+  CHARACTERS.forEach(function(c){
+    if (!beforeUnlocked[c.id] && charUnlocked(c))
+      progLines.push("解鎖新角色：" + c.name + "！重新選角就可以用");
+  });
+  state.winInfo = { winner:winner, loser:loser, reason:reason, elapsed:elapsed, slotBonus:0, progLines:progLines };
   var token = state.token;
   setTimeout(function(){
     if (token !== state.token) return;
@@ -2496,6 +3405,7 @@ function win(winner, reason){
     $("winReason").textContent = reason === "door"
       ? "拼出密碼「" + PASSWORD + "」，率先打開大地之門（勝利獎勵 +200 分）"
       : "把對手打到 0 HP，KO 獲勝！（勝利獎勵 +200 分）";
+    $("progMsg").innerHTML = (state.winInfo.progLines || []).join("<br>");
     renderScoreTable();
     $("victoryOverlay").classList.remove("hidden");
     setupSlot(winner);
@@ -2507,10 +3417,10 @@ function renderScoreTable(){
   function row(p, isWinner){
     return '<tr'+(isWinner?' class="winner-row"':'')+'><td>'+(isWinner?"★ ":"")+esc(p.name)+'<br><small>'+charById(p.charId).name+'</small></td>'
       + '<td class="big">'+p.score+'</td><td>'+p.correct+'</td><td>×'+p.maxStreak+'</td>'
-      + '<td>'+Math.max(0,p.hp)+'</td><td>'+fmtTime(info.elapsed)+'</td></tr>';
+      + '<td>'+p.miniWins+'</td><td>'+Math.max(0,p.hp)+'</td><td>'+fmtTime(info.elapsed)+'</td></tr>';
   }
   $("scoreTable").innerHTML =
-    '<tr><th>隊伍</th><th>SCORE</th><th>答對</th><th>最高連擊</th><th>剩餘 HP</th><th>TIME</th></tr>'
+    '<tr><th>隊伍</th><th>SCORE</th><th>答對</th><th>連擊</th><th>操作勝</th><th>HP</th><th>TIME</th></tr>'
     + row(info.winner, true) + row(info.loser, false);
 }
 
@@ -2657,6 +3567,7 @@ function launchConfetti(){
     else if (action === "matchL") matchTap(p, "L", btn);
     else if (action === "matchR") matchTap(p, "R", btn);
     else if (action === "pw") passwordTap(p, btn);
+    else if (action === "bet") cycleBet(p);
     else if (action === "item") useItem(p, btn.getAttribute("data-item"));
     else if (action === "ult") useUlt(p);
   });
@@ -2666,8 +3577,10 @@ $("againBtn").addEventListener("click", function(){ ensureAudio(); SFX.start(); 
 $("spinBtn").addEventListener("click", spinSlot);
 function backToSelect(){
   state.token++;
+  cancelMini();
   state.gameOver = true;
   clearInterval(state.timerId);
+  renderCharGrid("A"); renderCharGrid("B");
   $("victoryOverlay").classList.add("hidden");
   $("countdown").classList.add("hidden");
   $("gameScreen").classList.add("hidden");
@@ -2692,7 +3605,7 @@ document.addEventListener("pointerdown", function(ev){
   var btn = ev.target && ev.target.closest ? ev.target.closest("button") : null;
   if (!btn || btn.disabled || btn.classList.contains("mute-btn")) return;
   /* buttons with their own richer sound are handled by their handlers */
-  if (btn.hasAttribute("data-action") || btn.classList.contains("char-card")) return;
+  if (btn.hasAttribute("data-action") || btn.hasAttribute("data-mini") || btn.classList.contains("char-card")) return;
   if (["startBtn","againBtn","spinBtn","rulesBtn","rulesClose"].indexOf(btn.id) >= 0) return;
   var host = btn.closest("[data-team]");
   SFX.click(host ? host.getAttribute("data-team") : null);
