@@ -469,10 +469,8 @@
   .summon-card .s-art { width:clamp(56px,13vh,112px); height:clamp(56px,13vh,112px); flex:none; }
   .summon-card .s-art svg { width:100%; height:100%; display:block; filter:drop-shadow(0 5px 6px rgba(0,0,0,.45)); }
   .summon-card .s-txt { min-width:0; }
-  .summon-card .s-name { font-weight:900; font-size:clamp(14px,2.4vh,19px); line-height:1.25; }
-  .summon-card .s-skill { font-weight:900; font-size:clamp(11.5px,1.9vh,14px); color:#ffd166; line-height:1.35; }
-  .summon-card .s-effect { font-weight:700; font-size:clamp(11px,1.8vh,13px); color:#f5efe4; line-height:1.4; }
-  .summon-card .s-science { font-weight:700; font-size:11px; color:#c9bfe8; line-height:1.4; margin-top:2px; }
+  .summon-card .s-name { font-weight:900; font-size:clamp(16px,2.8vh,22px); line-height:1.25; }
+  .summon-card .s-skill { font-weight:900; font-size:clamp(13px,2.2vh,17px); color:#ffd166; line-height:1.4; margin-top:3px; }
   /* summon cinematic covers the caster's half only */
   #summonOverlay {
     position:fixed; top:0; bottom:0; left:0; width:calc(50% - 28px); z-index:57;
@@ -513,13 +511,12 @@
     font-size:clamp(15px,2.7vh,21px); font-weight:900; color:#4a2703; background:linear-gradient(180deg,#ffe08a,#ffb340);
     border:3px solid #fff3d6; border-radius:999px; padding:4px 20px; box-shadow:0 8px 22px rgba(0,0,0,.45);
   }
-  .summon-science { font-size:clamp(12.5px,2.1vh,16px); font-weight:800; color:#f5efe4; text-shadow:0 2px 0 rgba(0,0,0,.6); max-width:640px; line-height:1.45; margin-top:5px; }
   @media (max-aspect-ratio: 1/1), (max-width: 720px) {
     .summon-grid { grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:minmax(0,1fr) minmax(0,1fr); gap:7px; }
     .summon-card { flex-direction:column; text-align:center; gap:2px; padding:6px 5px; justify-content:center; }
     .summon-card .s-art { width:clamp(44px,9vh,64px); height:clamp(44px,9vh,64px); }
-    .summon-card .s-name { font-size:13.5px; }
-    .summon-card .s-science { display:none; }
+    .summon-card .s-name { font-size:14.5px; }
+    .summon-card .s-skill { font-size:12px; }
     .summon-btn { min-height:44px; font-size:12px; } .summon-btn .sum-sub { font-size:9.5px; }
     .summon-btn .sum-main svg { width:15px; height:15px; }
     .ult-btn { font-size:11.5px; white-space:nowrap; } .ult-btn .ult-sub { display:none; }
@@ -528,7 +525,6 @@
     .bottom-bar { gap:5px; }
   }
   @media (max-height: 560px) {
-    .summon-card .s-science { display:none; }
     .summon-card .s-art { width:52px; height:52px; }
     .summon-btn { min-height:42px; }
   }
@@ -593,10 +589,6 @@
   @keyframes drawPop { 0%{opacity:0; transform:translate(-50%,-30%) scale(.5) rotate(-7deg)} 18%{opacity:1; transform:translate(-50%,-50%) scale(1.12) rotate(2deg)} 32%{transform:translate(-50%,-50%) scale(1)} 82%{opacity:1} 100%{opacity:0; transform:translate(-50%,-72%) scale(.96)} }
   .char-grid { grid-template-rows:1fr 1fr 1fr; }
   .char-card { position:relative; }
-  .char-card.locked { filter:grayscale(.9) brightness(.72); cursor:not-allowed; }
-  .char-card.locked .art { opacity:.55; }
-  .char-lock { position:absolute; right:8px; top:8px; width:26px; height:26px; color:#ffd166; }
-  .char-lock svg { width:100%; height:100%; }
   .xp-bar { height:8px; border-radius:999px; background:rgba(0,0,0,.5); border:1.5px solid rgba(255,255,255,.35); overflow:hidden; margin-top:4px; max-width:170px; }
   .xp-bar > i { display:block; height:100%; background:linear-gradient(90deg,#8bf0a4,#ffd166); }
   .clv { font-size:11.5px; font-weight:900; color:#8bf0a4; }
@@ -1160,7 +1152,7 @@
       <li><b>召喚獸：</b>答對還會累積<b>召喚值</b>（選擇題 +20、連對 3 題起額外 +5、配對每組 +5、密碼字 +2、操作挑戰獲勝 +15），集滿 100 點下方<b>「召喚獸」</b>按鈕會亮起來。點下去在自己那半邊選一隻召喚獸（選的時候對手照常答題，要快！），召喚獸只在自己那一邊衝出來攻擊對手，另一邊照常答題不被遮住。召喚後<b>冷卻 20 秒</b>才能再召喚，冷卻期間召喚值照常累積。召喚獸攻擊<b>可以被護盾擋下</b>（擋下時附加效果也不生效，但回血、護盾這類自己效果照常），而且<b>不受雙倍影響、也不消耗雙倍</b>。被冰凍、操作挑戰中不能召喚；隨機事件進行中先等事件結束再召喚（答題照常）。</li>
       <li><b>六隻大地召喚獸：</b><b>花崗岩怪獸</b>「岩石重擊」30 傷害（岩漿在地下慢慢冷卻，看得見礦物顆粒）；<b>玄武岩柱巨人</b>「柱盾重擊」16 傷害＋自己獲得護盾（熔岩快速冷卻形成六角柱）；<b>三葉蟲化石龍</b>「化石治癒」10 傷害＋自己回復 22 HP（古生代海洋生物的化石）；<b>河流巨鱷</b>「洪水沖擊」14 傷害＋沖走對手 1 張道具卡，沒有道具就沖散 15 能量（河流侵蝕搬運的力量）；<b>火山熔岩獸</b>「熔岩灼傷」12 傷害＋灼傷對手每秒 4 HP 共 3 秒（熔岩冷卻形成火成岩）；<b>石英水晶獸</b>「水晶閃光」12 傷害＋閃光洗牌對手選項位置（石英硬度 7，能刻劃玻璃）。</li>
       <li><b>道具卡抽卡：</b>每答對 2 題抽一張道具卡（配對完成算 1 題），連對抽得更快。<b>冰凍</b>凍住對手、<b>護盾</b>擋下一次攻擊、<b>雙倍</b>下一次攻擊傷害加倍、<b>偷看</b>提示正確答案。</li>
-      <li><b>角色養成：</b>贏的一方角色得 60 經驗值、輸的也有 20。角色升級絕招傷害變高，<b>Lv3 解鎖強化絕招</b>；全場累計贏 1 場解鎖新角色<b>冰河巨獸</b>，贏 3 場解鎖<b>沙丘蠍王</b>。養成進度會<b>保存在這台裝置的瀏覽器裡</b>，連續再玩、重新選角、重新整理頁面都不會消失（換裝置或清除瀏覽資料才會重置），和電與磁 PK 版一樣。</li>
+      <li><b>角色養成：</b>贏的一方角色得 60 經驗值、輸的也有 20。角色升級絕招傷害變高，<b>Lv3 解鎖強化絕招</b>。六位角色一開始<b>全部開放</b>，不用解鎖。養成進度會<b>保存在這台裝置的瀏覽器裡</b>，連續再玩、重新選角、重新整理頁面都不會消失（換裝置或清除瀏覽資料才會重置），和電與磁 PK 版一樣。</li>
       <li>10 關全過後，把解鎖的 10 個字<b>依正確順序</b>點出來開門；先開門或先把對手打到 0 HP 的隊伍獲勝！</li>
     </ul>
     <div class="card-btns"><button class="primary-btn" id="rulesClose" type="button">知道了</button></div>
@@ -1199,8 +1191,8 @@ var CHARACTERS = [
   { id:"river", name:"河流精靈", atk:"水流衝擊", ultName:"洪流漩渦", ultDmg:16, ultDesc:"絕招：16 傷害＋凍結對手 3 秒", color:"#4fc3e8" },
   { id:"volcano", name:"火山怪", atk:"熔岩彈", ultName:"熔岩爆發", ultDmg:20, ultDesc:"絕招：20 傷害＋獲得護盾", color:"#f07f3c" },
   { id:"fossil", name:"化石龍", atk:"化石骨刺", ultName:"時光咆哮", ultDmg:16, ultDesc:"絕招：16 傷害＋回復 14 HP", color:"#e8d9ae" },
-  { id:"glacier", name:"冰河巨獸", atk:"冰塊投擲", ultName:"冰河崩塌", ultDmg:18, ultDesc:"絕招：18 傷害＋凍結對手 3 秒", color:"#aee6ff", unlockWins:1 },
-  { id:"dune", name:"沙丘蠍王", atk:"沙暴針", ultName:"沙塵暴", ultDmg:20, ultDesc:"絕招：20 傷害＋下一次攻擊雙倍", color:"#e8c97e", unlockWins:3 }
+  { id:"glacier", name:"冰河巨獸", atk:"冰塊投擲", ultName:"冰河崩塌", ultDmg:18, ultDesc:"絕招：18 傷害＋凍結對手 3 秒", color:"#aee6ff" },
+  { id:"dune", name:"沙丘蠍王", atk:"沙暴針", ultName:"沙塵暴", ultDmg:20, ultDesc:"絕招：20 傷害＋下一次攻擊雙倍", color:"#e8c97e" }
 ];
 
 /* MCQ bank: [question, correct, wrong1, wrong2, wrong3, explanation, conceptGroup] — conceptGroup may join groups with + */
@@ -1808,24 +1800,12 @@ var ITEM_KEYS = ["freeze","shield","double","peek"];
    20s cooldown after each summon. */
 var SUMMON_CD_MS = 20000;
 var SUMMONS = [
-  { id:"granite", name:"花崗岩怪獸", skill:"岩石重擊", dmg:30, color:"#c9a0a8",
-    effect:"造成 30 點大傷害",
-    science:"花崗岩是岩漿在地下慢慢冷卻形成的火成岩，看得見一顆顆礦物。" },
-  { id:"basalt", name:"玄武岩柱巨人", skill:"柱盾重擊", dmg:16, color:"#6a7a8a",
-    effect:"16 傷害＋自己獲得護盾",
-    science:"玄武岩是熔岩流到地表快速冷卻形成的，常裂成六角形柱子。" },
-  { id:"trilobite", name:"三葉蟲化石龍", skill:"化石治癒", dmg:10, color:"#e8d9ae",
-    effect:"10 傷害＋自己回復 22 HP",
-    science:"三葉蟲是古生代的海洋生物，它的化石能告訴我們古代的環境。" },
-  { id:"croc", name:"河流巨鱷", skill:"洪水沖擊", dmg:14, color:"#4fae7a",
-    effect:"14 傷害＋沖走對手 1 張道具卡（沒有道具則沖散 15 能量）",
-    science:"河流有侵蝕、搬運、堆積的力量，洪水連大石頭都能沖走。" },
-  { id:"lava", name:"火山熔岩獸", skill:"熔岩灼傷", dmg:12, color:"#ff7a2e",
-    effect:"12 傷害＋灼傷對手每秒 4 HP、共 3 秒",
-    science:"火山噴出的熔岩冷卻凝固後，就形成新的火成岩。" },
-  { id:"quartz", name:"石英水晶獸", skill:"水晶閃光", dmg:12, color:"#b48ae0",
-    effect:"12 傷害＋閃光洗牌對手選項位置",
-    science:"石英是常見的礦物，硬度 7，可以在玻璃上留下刻痕。" }
+  { id:"granite", name:"花崗岩怪獸", skill:"岩石重擊", dmg:30, color:"#c9a0a8", effect:"30 傷害" },
+  { id:"basalt", name:"玄武岩柱巨人", skill:"柱盾重擊", dmg:16, color:"#6a7a8a", effect:"16 傷害＋護盾" },
+  { id:"trilobite", name:"三葉蟲化石龍", skill:"化石治癒", dmg:10, color:"#e8d9ae", effect:"10 傷害＋回血 22" },
+  { id:"croc", name:"河流巨鱷", skill:"洪水沖擊", dmg:14, color:"#4fae7a", effect:"14 傷害＋沖走道具" },
+  { id:"lava", name:"火山熔岩獸", skill:"熔岩灼傷", dmg:12, color:"#ff7a2e", effect:"12 傷害＋灼傷 3 秒" },
+  { id:"quartz", name:"石英水晶獸", skill:"水晶閃光", dmg:12, color:"#b48ae0", effect:"12 傷害＋洗牌選項" }
 ];
 function summonById(id){
   for (var i=0;i<SUMMONS.length;i++) if (SUMMONS[i].id===id) return SUMMONS[i];
@@ -2589,7 +2569,7 @@ function charLevel(id){
   for (var i=0;i<XP_LEVELS.length;i++) if (xp >= XP_LEVELS[i]) lv = i+1;
   return lv;
 }
-function charUnlocked(c){ return !c.unlockWins || state.progression.totalWins >= c.unlockWins; }
+function charUnlocked(c){ return true; } /* all characters unlocked from the start; progression only raises level/ult damage */
 var PROG_KEY = "da-di-pk-progression-v1";
 function saveProgression(){
   try { localStorage.setItem(PROG_KEY, JSON.stringify(state.progression)); } catch(e){}
@@ -2633,24 +2613,20 @@ var MCQ_LEVELS = [0,1,3,4,6,7,9];
 function renderCharGrid(team){
   var grid = $("charGrid"+team);
   grid.innerHTML = CHARACTERS.map(function(c){
-    var unlocked = charUnlocked(c);
     var lv = charLevel(c.id), prog = charProg(c.id);
     var nextXp = lv < 5 ? XP_LEVELS[lv] : XP_LEVELS[4];
     var prevXp = XP_LEVELS[lv-1];
     var pct = lv >= 5 ? 100 : Math.round((prog.xp-prevXp)/(nextXp-prevXp)*100);
     var picked = state.selection[team] === c.id;
     var ultNow = c.ultDmg + (lv-1)*3;
-    var ultText = unlocked
-      ? c.ultName + " " + ultNow + " 傷害" + (lv>=3 ? "・強化" : "")
-      : "累計贏 " + c.unlockWins + " 場解鎖";
-    return '<button type="button" class="char-card'+(picked?" picked":"")+(unlocked?"":" locked")+'" data-team="'+team+'" data-char="'+c.id+'" aria-pressed="'+(picked?"true":"false")+'"'+(unlocked?"":" disabled")+'>'
+    var ultText = c.ultName + " " + ultNow + " 傷害" + (lv>=3 ? "・強化" : "");
+    return '<button type="button" class="char-card'+(picked?" picked":"")+'" data-team="'+team+'" data-char="'+c.id+'" aria-pressed="'+(picked?"true":"false")+'">'
       + '<span class="art">'+charSVG(c.id)+'</span>'
-      + '<span><span class="cname">'+c.name+'</span> <span class="clv">'+(unlocked ? "Lv"+lv : "未解鎖")+'</span>'
+      + '<span><span class="cname">'+c.name+'</span> <span class="clv">Lv'+lv+'</span>'
       + '<div class="catk">攻擊：'+c.atk+'</div>'
       + '<div class="cult">'+ultText+'</div>'
-      + (unlocked ? '<div class="xp-bar"><i style="width:'+pct+'%"></i></div>' : '')
+      + '<div class="xp-bar"><i style="width:'+pct+'%"></i></div>'
       + '</span>'
-      + (unlocked ? '' : '<span class="char-lock">'+icon("lock")+'</span>')
       + '</button>';
   }).join("");
   grid.querySelectorAll(".char-card").forEach(function(btn){
@@ -2666,8 +2642,7 @@ function renderCharGrid(team){
   });
 }
 function updateStartBtn(){
-  var ready = state.selection.A && state.selection.B
-    && charUnlocked(charById(state.selection.A)) && charUnlocked(charById(state.selection.B));
+  var ready = state.selection.A && state.selection.B;
   $("startBtn").disabled = !ready;
   $("selHint").textContent = ready
     ? charById(state.selection.A).name + " VS " + charById(state.selection.B).name + "，準備開戰！"
@@ -3744,12 +3719,10 @@ function openSummonTray(p){
     + '<button type="button" class="summon-close" data-action="summonClose">先不召喚</button></div>'
     + '<div class="summon-grid">'
     + SUMMONS.map(function(b){
-        return '<button type="button" class="summon-card" data-action="summonPick" data-beast="'+b.id+'" aria-label="召喚'+b.name+'：'+b.effect+'">'
+        return '<button type="button" class="summon-card" data-action="summonPick" data-beast="'+b.id+'" aria-label="召喚'+b.name+'：'+b.skill+'，'+b.effect+'">'
           + '<span class="s-art">'+summonSVG(b.id)+'</span>'
           + '<span class="s-txt"><span class="s-name">'+b.name+'</span>'
-          + '<div class="s-skill">「'+b.skill+'」'+b.dmg+' 傷害</div>'
-          + '<div class="s-effect">'+b.effect+'</div>'
-          + '<div class="s-science">'+b.science+'</div></span></button>';
+          + '<div class="s-skill">'+b.skill+'・'+b.effect+'</div></span></button>';
       }).join("")
     + '</div>';
   tray.classList.remove("hidden");
@@ -3799,7 +3772,6 @@ function castSummon(p, beastId){
     + '<div class="summon-beast">' + summonSVG(beast.id) + '</div></div>'
     + '<div class="summon-name">' + beast.name + '</div>'
     + '<div class="summon-skill">「' + beast.skill + '」' + beast.effect + '</div>'
-    + '<div class="summon-science">' + beast.science + '</div>'
     + '</div>';
   var dur = reducedMotion ? 950 : 1750;
   var impactAt = reducedMotion ? 480 : 1050;
@@ -5265,8 +5237,6 @@ function win(winner, reason){
   setTimeout(function(){ if (winToken === state.token) SFX.win(winner); }, reason === "door" ? 550 : 750);
   /* character progression: winner +60 XP, loser +20 XP */
   var progLines = [];
-  var beforeUnlocked = {};
-  CHARACTERS.forEach(function(c){ beforeUnlocked[c.id] = charUnlocked(c); });
   [[winner,60],[loser,20]].forEach(function(pair){
     var pl = pair[0], gain = pair[1];
     var lvBefore = charLevel(pl.charId);
@@ -5278,11 +5248,7 @@ function win(winner, reason){
   });
   charProg(winner.charId).wins++;
   state.progression.totalWins++;
-  saveProgression(); /* XP / unlocks persist in this browser */
-  CHARACTERS.forEach(function(c){
-    if (!beforeUnlocked[c.id] && charUnlocked(c))
-      progLines.push("解鎖新角色：" + c.name + "！重新選角就可以用");
-  });
+  saveProgression(); /* XP persists in this browser */
   state.winInfo = { winner:winner, loser:loser, reason:reason, elapsed:elapsed, slotBonus:0, progLines:progLines };
   var token = state.token;
   setTimeout(function(){
