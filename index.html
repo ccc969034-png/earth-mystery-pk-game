@@ -795,6 +795,143 @@
     .event-card { padding:12px 16px 14px; }
   }
 
+
+  /* ===== EVOLUTION / CHEST / REVERSAL / PERSONAL EVENTS ===== */
+  .bottom-bar > button { min-width:0; }
+  .fighter { transition:transform .45s cubic-bezier(.2,.9,.3,1.35); transform-origin:50% 92%; }
+  .fighter .art { position:relative; z-index:1; }
+  .fighter.evo1 { transform:scale(1.14); }
+  .fighter.evo2 { transform:scale(1.27); }
+  .evo-aura {
+    position:absolute; inset:-13px -11px 0; border-radius:50%; pointer-events:none; opacity:0; z-index:0;
+    background:conic-gradient(from 0deg, transparent 0 12%, rgba(255,209,102,.85) 18%, transparent 30% 46%, rgba(255,160,60,.8) 54%, transparent 66% 82%, rgba(255,233,168,.9) 90%, transparent 100%);
+    -webkit-mask:radial-gradient(circle, transparent 58%, #000 62%, #000 78%, transparent 82%);
+            mask:radial-gradient(circle, transparent 58%, #000 62%, #000 78%, transparent 82%);
+  }
+  .fighter.evo1 .evo-aura, .fighter.evo2 .evo-aura { opacity:.9; animation:auraSpin 3.2s linear infinite; }
+  .fighter.evo2 .evo-aura {
+    background:conic-gradient(from 0deg, transparent 0 10%, rgba(255,90,60,.95) 17%, transparent 28% 42%, rgba(255,209,102,.95) 50%, transparent 62% 76%, rgba(180,138,224,.95) 85%, transparent 96%);
+    animation-duration:1.9s; filter:drop-shadow(0 0 10px rgba(255,160,60,.9));
+  }
+  @keyframes auraSpin { to { transform:rotate(360deg); } }
+  .evo-badge {
+    position:absolute; top:-6px; left:-10px; z-index:3; display:none;
+    background:linear-gradient(180deg,#ffe08a,#f28c28); color:#4a2703; font-weight:900; font-size:11.5px;
+    border:2px solid #fff3d6; border-radius:999px; padding:2px 8px; box-shadow:0 3px 9px rgba(0,0,0,.45); white-space:nowrap;
+  }
+  .fighter.evo1 .evo-badge, .fighter.evo2 .evo-badge { display:block; }
+  .fighter.evo2 .evo-badge { background:linear-gradient(180deg,#ffb37f,#e0522d); color:#fff; border-color:#ffe3c2; }
+  .fighter.evolving .art { animation:evolvePop .95s cubic-bezier(.2,.9,.3,1.4); filter:drop-shadow(0 0 26px rgba(255,209,102,1)); }
+  @keyframes evolvePop { 0%{transform:scale(.7) rotate(-7deg)} 35%{transform:scale(1.45) rotate(5deg) translateY(-16px)} 60%{transform:scale(1.2) rotate(-3deg)} 100%{transform:scale(1)} }
+  .fighter.devolving .art { animation:devolvePop .7s ease; filter:grayscale(.55); }
+  @keyframes devolvePop { 0%{transform:scale(1.25)} 40%{transform:scale(.78) rotate(-5deg) translateY(8px)} 100%{transform:scale(1)} }
+  .buff-tag.evo { color:#ffe9b8; border-color:#ffd166; background:rgba(140,80,5,.7); }
+  .evo-pop, .chest-pop {
+    position:absolute; left:50%; top:34%; transform:translate(-50%,-50%); z-index:18; pointer-events:none;
+    background:linear-gradient(180deg,#fff3d0,#ffd98a); color:#5c3a05; border:3.5px solid #fff;
+    border-radius:20px; padding:11px 20px; font-weight:900; font-size:clamp(17px,2.9vh,24px);
+    box-shadow:0 16px 38px rgba(0,0,0,.55); text-align:center; animation:drawPop 1.9s ease forwards; max-width:92%;
+  }
+  .evo-pop small, .chest-pop small { display:block; font-size:13px; color:#8a5a10; margin-top:1px; }
+  .evo-pop.down { background:linear-gradient(180deg,#e8e2d4,#c9bfa8); color:#4a4033; }
+  .chest-pop.trap { background:linear-gradient(180deg,#ffc4c4,#ff9a9a); color:#6e1414; border-color:#ffe3e3; }
+  .chest-pop.trap small { color:#8a2a2a; }
+
+  .chest-btn {
+    position:absolute; right:8px; top:clamp(82px,17%,128px); z-index:13; width:92px;
+    border:3px solid #ffd166; border-radius:18px; padding:6px 6px 7px; color:#4a2703;
+    background:radial-gradient(circle at 50% 32%, rgba(255,243,208,.97), rgba(255,201,94,.94) 68%, rgba(240,140,40,.94));
+    box-shadow:0 0 0 4px rgba(255,209,102,.4), 0 14px 30px rgba(0,0,0,.5), 0 0 30px rgba(255,180,60,.75);
+    display:flex; flex-direction:column; align-items:center; gap:1px; font-weight:900;
+    animation:chestDrop .55s cubic-bezier(.2,.9,.3,1.35) both, chestWiggle .5s ease-in-out .6s infinite alternate;
+  }
+  @keyframes chestDrop { 0%{opacity:0; transform:translateY(-90px) scale(.6) rotate(-10deg)} 65%{opacity:1; transform:translateY(8px) scale(1.08) rotate(3deg)} 100%{opacity:1; transform:none} }
+  @keyframes chestWiggle { from{transform:rotate(-3.5deg) scale(1)} to{transform:rotate(3.5deg) scale(1.06)} }
+  .chest-btn .chest-art { width:64px; height:52px; pointer-events:none; }
+  .chest-btn .chest-art svg { width:100%; height:100%; display:block; filter:drop-shadow(0 5px 6px rgba(0,0,0,.4)); }
+  .chest-btn .chest-label { font-size:13.5px; line-height:1.2; pointer-events:none; }
+  .chest-btn .chest-sub { font-size:10.5px; color:#8a4a05; line-height:1.2; pointer-events:none; white-space:nowrap; }
+  .chest-timer { width:100%; height:7px; border-radius:99px; background:rgba(90,50,5,.35); overflow:hidden; margin-top:3px; pointer-events:none; }
+  .chest-timer i { display:block; height:100%; width:100%; background:linear-gradient(90deg,#e0522d,#ffd166); }
+  .chest-btn.expiring { border-color:#ff8a7a; animation:chestWiggle .22s ease-in-out infinite alternate; }
+
+  .reversal-btn {
+    flex:1.08; border-radius:13px; border:2.5px solid rgba(255,255,255,.3); color:#e8dcc2;
+    background:linear-gradient(180deg, rgba(110,60,50,.55), rgba(60,28,24,.6));
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0;
+    padding:5px 2px; min-height:48px; font-weight:900; font-size:12.5px; line-height:1.22; white-space:nowrap;
+    box-shadow:0 4px 0 rgba(0,0,0,.35);
+  }
+  .reversal-btn .rev-sub { font-size:10px; font-weight:800; color:#d8b8a8; }
+  .reversal-btn:disabled { opacity:.62; cursor:not-allowed; }
+  .reversal-btn.ready {
+    border-color:#fff3d6; color:#fff; opacity:1; cursor:pointer;
+    background:linear-gradient(180deg,#ff9e57,#d63a1e);
+    animation:reversalPulse .55s ease-in-out infinite alternate;
+  }
+  .reversal-btn.ready .rev-sub { color:#ffe9b8; }
+  @keyframes reversalPulse { from{transform:scale(1); box-shadow:0 4px 0 rgba(0,0,0,.35), 0 0 6px rgba(255,110,50,.6)} to{transform:scale(1.07); box-shadow:0 4px 0 rgba(0,0,0,.35), 0 0 26px rgba(255,110,50,1)} }
+  .reversal-btn.used { filter:grayscale(.8); }
+
+  #reversalOverlay {
+    position:fixed; inset:0; z-index:59; display:grid; place-items:center; overflow:hidden;
+    background:radial-gradient(circle at 50% 62%, rgba(255,140,50,.5), transparent 52%), rgba(34,10,4,.74);
+  }
+  .reversal-stage { display:flex; flex-direction:column; align-items:center; gap:4px; padding:12px; text-align:center; max-width:96vw; }
+  .reversal-kicker { font-size:clamp(16px,3vh,24px); font-weight:900; letter-spacing:.28em; text-indent:.28em; color:#ffe9b8; text-shadow:0 3px 0 rgba(0,0,0,.6); animation:eventKicker .5s ease both; }
+  .reversal-art { width:clamp(220px,46vh,390px); height:clamp(220px,46vh,390px); max-width:84vw; max-height:84vw; animation:reversalErupt 1.9s cubic-bezier(.2,.8,.3,1) both; }
+  .reversal-art svg { width:100%; height:100%; display:block; filter:drop-shadow(0 18px 22px rgba(0,0,0,.6)); }
+  @keyframes reversalErupt { 0%{opacity:0; transform:translateY(90px) scale(.55)} 28%{opacity:1; transform:translateY(-8px) scale(1.1) rotate(-2deg)} 48%{transform:translateY(0) scale(1.04) rotate(1.5deg)} 78%{opacity:1} 100%{opacity:0; transform:translateY(-46px) scale(1.14)} }
+  .reversal-name { font-size:clamp(32px,6.8vh,58px); font-weight:900; line-height:1.15; color:#ffd166; text-shadow:0 5px 0 rgba(0,0,0,.6), 0 0 46px rgba(255,110,40,.95); animation:eventKicker .55s ease both; }
+  .reversal-effect { font-size:clamp(15px,2.7vh,21px); font-weight:900; color:#fff; background:linear-gradient(180deg,#ff9e57,#d63a1e); border:3px solid #ffe3c2; border-radius:999px; padding:4px 20px; box-shadow:0 8px 22px rgba(0,0,0,.45); }
+
+  .event-target {
+    display:inline-block; margin-top:9px; font-weight:900; font-size:clamp(15px,2.6vh,20px);
+    border-radius:999px; padding:4px 18px; color:#fff; border:3px solid #fff;
+    box-shadow:0 6px 16px rgba(0,0,0,.35); animation:betPulse .5s ease-in-out infinite alternate;
+  }
+  .event-target.target-A { background:linear-gradient(180deg,#35a7d8,#1668a0); }
+  .event-target.target-B { background:linear-gradient(180deg,#f07f3c,#c24e14); }
+  .panel.event-target { box-shadow:inset 0 0 0 5px #ffd166, inset 0 0 60px rgba(255,190,60,.55); animation:panelTargetFlash .5s ease-in-out infinite alternate; z-index:3; }
+  @keyframes panelTargetFlash { from{filter:brightness(1.12)} to{filter:brightness(1.45) saturate(1.35)} }
+  .panel.event-dim { filter:brightness(.68) saturate(.75); }
+  @media (max-aspect-ratio: 1/1), (max-width: 720px) {
+    .chest-btn { width:78px; top:74px; right:6px; padding:4px 4px 5px; }
+    .chest-btn .chest-art { width:52px; height:42px; }
+    .chest-btn .chest-label { font-size:12px; }
+    .reversal-btn { min-height:44px; font-size:10.5px; }
+    .reversal-btn .rev-sub { font-size:9px; }
+    /* 8 bottom buttons on a narrow panel: rebalance so no label truncates */
+    .bottom-bar { gap:4px; }
+    .bottom-bar .bet-btn { flex:.8; }
+    .bottom-bar .item-btn { flex:.78; }
+    .bottom-bar .item-btn > span:not(.cnt) { font-size:10px; }
+    .bottom-bar .item-btn svg { width:17px; height:17px; }
+    .bottom-bar .item-btn .cnt { right:-2px; top:-6px; min-width:18px; height:18px; font-size:11px; }
+    .bottom-bar .summon-btn { flex:1; font-size:11px; }
+    .bottom-bar .ult-btn { flex:1.2; font-size:11px; }
+    .bottom-bar .reversal-btn { flex:1.05; }
+    .evo-badge { font-size:10px; left:-6px; padding:1px 6px; }
+  }
+  @media (max-height: 560px) {
+    .chest-btn { width:72px; top:68px; }
+    .chest-btn .chest-art { width:46px; height:38px; }
+    .chest-btn .chest-sub { display:none; }
+    .reversal-btn { min-height:42px; font-size:10.5px; }
+    .reversal-btn .rev-sub { display:none; }
+    .bottom-bar { gap:4px; }
+    .bottom-bar .bet-btn { flex:.8; }
+    .bottom-bar .item-btn { flex:.78; }
+    .bottom-bar .item-btn > span:not(.cnt) { font-size:10px; }
+    .bottom-bar .summon-btn { flex:1; font-size:11px; }
+    .bottom-bar .ult-btn { flex:1.2; font-size:11px; }
+    .bottom-bar .reversal-btn { flex:1.05; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .evo-aura, .fighter.evolving .art, .fighter.devolving .art, .chest-btn, .reversal-btn.ready,
+    .reversal-art, .event-target, .panel.event-target { animation:none !important; }
+  }
+
   /* portrait / narrow: stack panels top-bottom */
   @media (max-aspect-ratio: 1/1), (max-width: 720px) {
     #gameScreen { grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(0,1fr) 48px minmax(0,1fr); }
@@ -880,7 +1017,7 @@
   <div class="sel-head">
     <div>
       <h1>大地的奧秘 <span class="pk">雙人 PK</span> 闖關</h1>
-      <div class="sub">岩石・礦物・河流 — 答題、操作挑戰、賭分抽卡、隨機事件、地形變化與召喚獸，解開 10 道關卡打開大地之門！</div>
+      <div class="sub">岩石・礦物・河流 — 答題、操作挑戰、神秘寶箱、逆轉絕招、角色進化、個人突發事件與召喚獸，解開 10 道關卡打開大地之門！</div>
     </div>
     <div class="head-btns">
       <button class="ghost-btn" id="rulesBtn" type="button">玩法</button>
@@ -927,6 +1064,7 @@
 <div id="flashOverlay"></div>
 <div id="ultBanner"></div>
 <div id="summonOverlay" class="hidden" role="dialog" aria-label="召喚獸攻擊" aria-live="polite"></div>
+<div id="reversalOverlay" class="hidden" role="dialog" aria-label="逆轉絕招" aria-live="polite"></div>
 <div id="countdown" class="hidden"><div class="cd-num" id="cdNum">3</div></div>
 <canvas id="confetti" class="hidden"></canvas>
 
@@ -935,11 +1073,12 @@
 <div id="eventOverlay" class="hidden" role="dialog" aria-label="大地隨機事件">
   <div class="event-fx"></div>
   <div class="event-wrap">
-    <div class="event-kicker">大地隨機事件</div>
+    <div class="event-kicker" id="eventKicker">大地突發事件</div>
     <div class="event-card" id="eventCard">
       <div class="event-art" id="eventArt"></div>
       <div class="event-title" id="eventTitle"></div>
       <div class="event-desc" id="eventDesc"></div>
+      <div><span class="event-target" id="eventTarget"></span></div>
       <div class="event-result" id="eventResult" role="status" aria-live="polite"></div>
       <button id="eventBtn" type="button" disabled>事件發生中…</button>
     </div>
@@ -974,7 +1113,10 @@
       <li>共 <b>10 關</b>：選擇題、<b>卡通圖片題</b>（看圖選答案）與配對題交錯出現，每過一關解鎖密碼的一個字。兩隊題目相同、選項順序不同。題庫共<b>選擇題 145 題、配對 20 組、圖片題 36 題</b>，每局隨機抽題，同一概念不重複出現，上一局出過的題目下一局也會避開。</li>
       <li>獲勝的一方還可以<b>轉水果盤</b>：三個水果一樣拿獎盃加 300 分，兩個一樣加 100 分！</li>
       <li>答對就<b>攻擊對手</b>（選擇題 -12 HP，配對每組 -3 HP），連續答對有連擊加成，<b>連對 3 題角色燃起火焰</b>。</li>
-      <li><b>隨機事件：</b>兩隊合計每過 <b>2 關</b>就抽一張大地事件卡，全屏動畫後立刻生效：<b>地震</b>雙方扣血、<b>洪水</b>沖走領先者的道具、<b>火山爆發</b>領先者扣血、<b>寶藏礦脈</b>下一題先答對多拿 80 分、<b>河流改道</b>兩邊選項位置全交換、<b>化石發現</b>落後者回血，還有山崩與彩虹水晶。落後越多，越容易抽到幫忙逆轉的事件；事件傷害不會把人打到 0 HP，至少保留 1 HP。</li>
+      <li><b>角色進化：</b><b>連對 3 題進化一階</b>（變大、攻擊 +3），<b>連對 6 題進化二階</b>（變更大、攻擊 +6，絕招也變強）；<b>答錯退化一階</b>，連擊歸零。配對全部完成算連對 1 題。進化階段會顯示在角色旁邊。</li>
+      <li><b>個人突發事件：</b>兩隊合計每過 <b>2 關</b>就抽一張大地事件卡，而且<b>只針對一邊</b>——有時左邊中招、有時右邊中招，卡片會標明是哪一隊、那一邊畫面會閃爍，另一邊不受影響。<b>地震</b>落石只砸中招者、<b>洪水</b>沖走中招者的道具、<b>火山爆發</b>岩漿噴中招者、<b>寶藏礦脈</b>只給中招者下一題 +80 分、<b>河流改道</b>只洗牌中招者的選項、<b>化石發現</b>中招者回血，還有山崩與彩虹水晶。壞事比較常找領先者、好事比較常找落後者，落後越多越容易抽到幫忙逆轉的事件；事件傷害不會把人打到 0 HP，至少保留 1 HP。</li>
+      <li><b>神秘寶箱：</b>比賽中寶箱會<b>隨機掉在左邊或右邊某一側</b>（落後的一邊比較常掉到），只有那一側的玩家能在 <b>8 秒內</b>點開抽獎：偷對手一張道具卡、凍結對手 3 秒、召喚值 +35、回復 24 HP、低機率交換雙方血量，也可能開到<b>空箱陷阱</b>扣 12 HP（至少保留 1 HP）。沒及時點開寶箱就會消失。</li>
+      <li><b>逆轉絕招：</b>血量掉到 <b>54 HP 以下（30%）</b>時，下方紅色「逆轉絕招」按鈕會亮起來，<b>一場只能用一次</b>：全屏「火山爆發逆轉」造成 <b>34 傷害</b>並回復自己 <b>26 HP</b>（護盾可以擋下傷害，但回血照常）。留到最危險的時候再放！</li>
       <li><b>地形變化：</b>每過一關地形就跟著變——河流<b>上游（侵蝕）→中游（搬運）→下游（堆積）→海岸→火山→礦坑</b>，之後再進峽谷瀑布、海蝕地形、火山口與水晶礦坑，最後到大地之門。兩邊地形各自跟著自己的進度走，看背景就知道對方闖到哪了。</li>
       <li><b>操作小遊戲穿插：</b>任一隊先過<b>第 2、4、6、8 關</b>就觸發 15 秒操作挑戰，左右兩邊<b>同時操作競速</b>（收集礦物岩石、拖石頭到河流上中下游、選工具刻劃礦物，三種輪替）。小遊戲贏的隊伍<b>額外攻擊對手 14 HP</b> 並加分，平手兩隊都加分。</li>
       <li><b>搶答賭分：</b>每隊開局有 100 分本金。每題答題前點下方<b>「賭分」</b>可下注 20／50／100 分：答對贏回<b>雙倍</b>（淨賺下注分數），答錯<b>扣掉下注分數</b>。配對題要全部配對完成才贏賭分，配錯就輸掉。</li>
@@ -984,7 +1126,7 @@
       <li><b>召喚獸：</b>答對還會累積<b>召喚值</b>（選擇題 +20、連對 3 題起額外 +5、配對每組 +5、密碼字 +2、操作挑戰獲勝 +15），集滿 100 點下方<b>「召喚獸」</b>按鈕會亮起來。點下去在自己那半邊選一隻召喚獸（選的時候對手照常答題，要快！），召喚獸會全屏衝出來攻擊對手。召喚後<b>冷卻 20 秒</b>才能再召喚，冷卻期間召喚值照常累積。召喚獸攻擊<b>可以被護盾擋下</b>（擋下時附加效果也不生效，但回血、護盾這類自己效果照常），而且<b>不受雙倍影響、也不消耗雙倍</b>。被冰凍、操作挑戰和隨機事件進行中不能召喚。</li>
       <li><b>六隻大地召喚獸：</b><b>花崗岩怪獸</b>「岩石重擊」30 傷害（岩漿在地下慢慢冷卻，看得見礦物顆粒）；<b>玄武岩柱巨人</b>「柱盾重擊」16 傷害＋自己獲得護盾（熔岩快速冷卻形成六角柱）；<b>三葉蟲化石龍</b>「化石治癒」10 傷害＋自己回復 22 HP（古生代海洋生物的化石）；<b>河流巨鱷</b>「洪水沖擊」14 傷害＋沖走對手 1 張道具卡，沒有道具就沖散 15 能量（河流侵蝕搬運的力量）；<b>火山熔岩獸</b>「熔岩灼傷」12 傷害＋灼傷對手每秒 4 HP 共 3 秒（熔岩冷卻形成火成岩）；<b>石英水晶獸</b>「水晶閃光」12 傷害＋閃光洗牌對手選項位置（石英硬度 7，能刻劃玻璃）。</li>
       <li><b>道具卡抽卡：</b>每答對 2 題抽一張道具卡（配對完成算 1 題），連對抽得更快。<b>冰凍</b>凍住對手、<b>護盾</b>擋下一次攻擊、<b>雙倍</b>下一次攻擊傷害加倍、<b>偷看</b>提示正確答案。</li>
-      <li><b>角色養成：</b>贏的一方角色得 60 經驗值、輸的也有 20。角色升級絕招傷害變高，<b>Lv3 解鎖強化絕招</b>；全場累計贏 1 場解鎖新角色<b>冰河巨獸</b>，贏 3 場解鎖<b>沙丘蠍王</b>。養成進度保留在本頁，連續再玩、重新選角都不會消失（重新整理頁面會重置）。</li>
+      <li><b>角色養成：</b>贏的一方角色得 60 經驗值、輸的也有 20。角色升級絕招傷害變高，<b>Lv3 解鎖強化絕招</b>；全場累計贏 1 場解鎖新角色<b>冰河巨獸</b>，贏 3 場解鎖<b>沙丘蠍王</b>。養成進度會<b>保存在這台裝置的瀏覽器裡</b>，連續再玩、重新選角、重新整理頁面都不會消失（換裝置或清除瀏覽資料才會重置），和電與磁 PK 版一樣。</li>
       <li>10 關全過後，把解鎖的 10 個字<b>依正確順序</b>點出來開門；先開門或先把對手打到 0 HP 的隊伍獲勝！</li>
     </ul>
     <div class="card-btns"><button class="primary-btn" id="rulesClose" type="button">知道了</button></div>
@@ -2320,6 +2462,67 @@ var SFX = {
       rumble(0.05, 0.45, 0.08, 0);
     }
   },
+  chestAppear:function(side){ /* treasure chest drops on one side */
+    var pan = panOf(side), m = pitchOf(side);
+    [1319, 1568, 2093, 2637].forEach(function(f, i){ tone(f * m, 0.2, "sine", i * 0.07, 0.13, pan); });
+    thump(0.3, 0.2, pan, 150, 55);
+    noiseHit(0.35, 0.28, 0.1, pan, 900, 0.8, "bandpass", 2400);
+  },
+  chestOpen:function(side){ /* lid creak + coins */
+    var pan = panOf(side), m = pitchOf(side);
+    tone(392 * m, 0.28, "sawtooth", 0, 0.07, pan, 784 * m);
+    noiseHit(0.3, 0, 0.1, pan, 1400, 1.4, "bandpass", 3600);
+    [0.16, 0.24, 0.32, 0.42].forEach(function(t, i){ tone((2093 + i * 260) * m, 0.16, "sine", t, 0.12, pan); });
+    [784, 1047, 1319, 1568].forEach(function(f, i){ tone(f * m, 0.26, "triangle", 0.2 + i * 0.09, 0.16, pan); });
+  },
+  chestTrap:function(side){ /* empty box trap springs */
+    var pan = panOf(side), m = pitchOf(side);
+    tone(880 * m, 0.3, "square", 0, 0.1, pan, 220 * m);
+    noiseHit(0.4, 0.05, 0.16, pan, 700, 0.8, "lowpass", 160);
+    thump(0.18, 0.34, pan, 130, 40);
+    rumble(0.18, 0.4, 0.14, pan);
+  },
+  chestSwap:function(side){ /* HP swap whoosh both ways */
+    var pan = panOf(side);
+    noiseHit(0.65, 0, 0.18, pan, 600, 0.7, "bandpass", 3400);
+    noiseHit(0.6, 0.3, 0.16, -pan, 3400, 0.7, "bandpass", 600);
+    tone(523, 0.55, "sine", 0.05, 0.12, pan, 1047);
+    tone(1047, 0.5, "sine", 0.35, 0.12, -pan, 523);
+  },
+  evolve:function(side, stage){ /* character evolution fanfare */
+    var pan = panOf(side), m = pitchOf(side);
+    noiseHit(0.7, 0, 0.13, pan, 700, 0.9, "bandpass", 4200);
+    [523, 659, 784, 1047].forEach(function(f, i){ tone(f * m, 0.3, "triangle", i * 0.1, 0.18, pan); });
+    if (stage >= 2) [1047, 1319, 1568, 2093].forEach(function(f, i){ tone(f * m, 0.34, "triangle", 0.42 + i * 0.1, 0.18, pan); });
+    tone(2093 * m, 0.55, "sine", stage >= 2 ? 0.85 : 0.45, 0.14, pan);
+    thump(0.35, 0.24, pan, 140, 50);
+  },
+  devolve:function(side){
+    var pan = panOf(side), m = pitchOf(side);
+    [784, 659, 523, 392].forEach(function(f, i){ tone(f * m, 0.22, "triangle", 0.05 + i * 0.1, 0.13, pan); });
+    noiseHit(0.45, 0, 0.09, pan, 2400, 1, "bandpass", 500);
+  },
+  reversalReady:function(side){ /* low-HP reversal unlocks */
+    var pan = panOf(side), m = pitchOf(side);
+    [988, 740, 988, 1319].forEach(function(f, i){ tone(f * m, 0.16, "square", i * 0.13, 0.09, pan); });
+    rumble(0.1, 0.55, 0.14, pan);
+    tone(1568 * m, 0.45, "triangle", 0.55, 0.15, pan);
+  },
+  reversal:function(side){ /* volcano eruption comeback */
+    var pan = panOf(side) * 0.6, m = pitchOf(side);
+    rumble(0, 1.1, 0.26, pan);
+    tone(110 * m, 0.9, "sawtooth", 0.05, 0.13, pan, 440 * m);
+    noiseHit(0.9, 0.1, 0.2, pan, 600, 0.6, "bandpass", 3200);
+    thump(0.85, 0.52, pan, 95, 30);
+    noiseHit(0.95, 0.88, 0.27, pan, 1000, 0.55, "lowpass", 150);
+    [1.0, 1.22, 1.46].forEach(function(t){ noiseHit(0.3, t, 0.15, t < 1.2 ? -0.35 : 0.35, 2600, 0.9, "bandpass", 480); });
+    [659, 880, 1175, 1568].forEach(function(f, i){ tone(f * m, 0.34, "triangle", 1.05 + i * 0.12, 0.17, pan); });
+  },
+  targetAlert:function(side){ /* personal event locks onto one side */
+    var pan = panOf(side);
+    [1175, 1175, 1568].forEach(function(f, i){ tone(f, 0.15, "square", i * 0.14, 0.09, pan); });
+    noiseHit(0.35, 0, 0.09, pan, 1800, 1.2, "bandpass", 4200);
+  },
   prize:function(side){
     var pan = panOf(side), m = pitchOf(side);
     [659, 880, 1047, 1319].forEach(function(f, i){ tone(f * m, 0.24, "triangle", i * 0.11, 0.17, pan); });
@@ -2335,13 +2538,14 @@ var state = {
   players:{}, questions:[], picQuestions:[], picLevels:{}, matchSets:[], itemRewards:[],
   startedAt:0, elapsedMs:0, timerId:null, gameOver:false, locked:true, token:0,
   winInfo:null, slotSpun:false, recentKeys:{}, usedKeys:{},
-  /* character progression kept for this page session: rematches and
-     re-selecting keep XP / unlocks; reloading the page resets it */
+  /* character progression saved in this browser (localStorage), like the
+     electric-magnet PK: rematches, re-selecting and reloading keep XP */
   progression:{ totalWins:0, chars:{} },
   mini:{ active:false, phase:"idle", type:null, timerId:null, timeouts:[], scores:{A:0,B:0}, sides:{}, content:null, pauseStart:0, lastTickSec:-1 },
   miniOrder:[], miniCount:0, miniCheckpoints:{}, miniQueued:false,
-  eventActive:false, eventPending:false, eventClears:0, eventCount:0, lastEvent:null, treasureBonus:false, eventTimers:[], eventPauseStart:0,
-  summonActive:false, summonTimers:[], summonPauseStart:0
+  eventActive:false, eventPending:false, eventClears:0, eventCount:0, lastEvent:null, treasureBonus:null, eventTimers:[], eventPauseStart:0, eventTargetTeam:null,
+  summonActive:false, summonTimers:[], summonPauseStart:0,
+  chest:null, chestTimer:null, lastChestTeam:null, chestSameSide:0, reversalActive:false
 };
 CHARACTERS.forEach(function(c){ state.progression.chars[c.id] = { xp:0, wins:0 }; });
 var XP_LEVELS = [0, 60, 140, 240, 360]; /* cumulative XP for Lv1..Lv5 */
@@ -2352,10 +2556,33 @@ function charLevel(id){
   return lv;
 }
 function charUnlocked(c){ return !c.unlockWins || state.progression.totalWins >= c.unlockWins; }
+var PROG_KEY = "da-di-pk-progression-v1";
+function saveProgression(){
+  try { localStorage.setItem(PROG_KEY, JSON.stringify(state.progression)); } catch(e){}
+}
+function loadProgression(){
+  try {
+    var raw = localStorage.getItem(PROG_KEY);
+    if (!raw) return;
+    var data = JSON.parse(raw);
+    if (!data || typeof data !== "object") return;
+    var wins = Math.floor(Number(data.totalWins));
+    if (isFinite(wins) && wins > 0) state.progression.totalWins = Math.min(wins, 9999);
+    CHARACTERS.forEach(function(c){
+      var saved = data.chars && data.chars[c.id];
+      if (!saved) return;
+      var xp = Math.floor(Number(saved.xp)), cw = Math.floor(Number(saved.wins));
+      if (isFinite(xp) && xp > 0) state.progression.chars[c.id].xp = Math.min(xp, 99999);
+      if (isFinite(cw) && cw > 0) state.progression.chars[c.id].wins = Math.min(cw, 9999);
+    });
+  } catch(e){}
+}
 function ultDamage(p){
   var c = charById(p.charId);
-  return c.ultDmg + (charLevel(p.charId)-1)*3;
+  return c.ultDmg + (charLevel(p.charId)-1)*3 + (p.evo || 0)*4;
 }
+var REVERSAL_HP = 54; /* 30% of MAX_HP */
+var REVERSAL_DMG = 34, REVERSAL_HEAL = 26;
 function $(id){ return document.getElementById(id); }
 function shuffle(arr){ var a=arr.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
 function esc(s){ return String(s).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
@@ -2428,6 +2655,7 @@ function newPlayer(team, name, charId){
     bet:0, betResolved:false, stageAttempted:false, drawProgress:0, miniWins:0,
     shield:false, double:false, frozenUntil:0,
     summon:0, summonCooldownMs:0, summonCount:0, burnTicks:0, burnTimerMs:0, burnSource:null,
+    evo:0, evoStreak:0, evoMax:0, reversalUsed:false, reversalAnnounced:false, chestOpened:0,
     items:{ freeze:0, shield:0, double:0, peek:0 },
     stageData:null, locked:false, pwIndex:0, finished:false,
     wrongAttempts:0, answerLockedUntil:0, lockTimer:null, pendingReplace:false, stealPending:false, stageGen:0
@@ -2463,7 +2691,7 @@ function panelHTML(p){
   + '</div>'
   + '<div class="play-area">'
   +   '<div class="arena">'
-  +     '<div class="fighter bob" data-el="fighter"><span class="flame-ring"></span><span class="shield-ring"></span><span class="streak-badge" data-el="streak"></span>'
+  +     '<div class="fighter bob" data-el="fighter"><span class="evo-aura"></span><span class="flame-ring"></span><span class="shield-ring"></span><span class="evo-badge" data-el="evobadge"></span><span class="streak-badge" data-el="streak"></span>'
   +       '<div class="art">'+charSVG(p.charId)+'</div>'
   +       '<div class="buff-row" data-el="buffs"></div>'
   +     '</div>'
@@ -2479,6 +2707,7 @@ function panelHTML(p){
   +   items
   +   '<button type="button" class="summon-btn" data-action="summon" data-el="summonbtn" disabled aria-label="召喚獸：召喚值集滿 100 點後，選一隻大地召喚獸攻擊對手"><span class="sum-main">'+icon("paw")+'召喚獸</span><span class="sum-sub" data-el="sumsub">0/100</span></button>'
   +   '<button type="button" class="ult-btn" data-action="ult" disabled><span>'+c.ultName+'</span><span class="ult-sub" data-el="ultsub">能量 0/100</span></button>'
+  +   '<button type="button" class="reversal-btn" data-action="reversal" data-el="revbtn" disabled aria-label="逆轉絕招：血量 54 以下啟動，一場一次，火山爆發逆轉 34 傷害並回復 26 HP"><span data-el="revlabel">逆轉絕招</span><span class="rev-sub" data-el="revsub">HP≤54 啟動</span></button>'
   + '</div>'
   + '<div class="float-layer" data-el="floats"></div>'
   + '<div class="summon-tray hidden" data-el="sumtray" role="dialog" aria-label="選擇召喚獸"></div>';
@@ -2534,8 +2763,8 @@ function drawGameQuestions(){
 
 function initGame(){
   state.token++;
-  cancelMini(); cancelEvent(); cancelSummon();
-  state.eventPending = false; state.eventClears = 0; state.eventCount = 0; state.lastEvent = null; state.treasureBonus = false;
+  cancelMini(); cancelEvent(); cancelSummon(); cancelChest();
+  state.eventPending = false; state.eventClears = 0; state.eventCount = 0; state.lastEvent = null; state.treasureBonus = null; state.lastChestTeam = null; state.chestSameSide = 0;
   state.miniOrder = shuffle(["collect","river","hardness"]);
   state.miniCount = 0; state.miniCheckpoints = {}; state.miniQueued = false;
   state.gameOver = false; state.locked = true;
@@ -2598,6 +2827,7 @@ function countdown(){
     ["A","B"].forEach(function(t){
       toast(state.players[t], "獲得道具卡：" + ITEMS[state.itemRewards[0]].name);
     });
+    scheduleChest(16000 + Math.random()*12000); /* first mystery chest */
   }, seq.length*800);
 }
 
@@ -2612,12 +2842,15 @@ function tick(){
     if (!state.mini.active && !state.eventActive && !state.summonActive && p.summonCooldownMs > 0)
       p.summonCooldownMs = Math.max(0, p.summonCooldownMs - 200);
     renderSummon(p);
+    renderReversal(p);
     processBurn(p);
+    checkReversalReady(p);
     if (state.summonActive) return; /* freeze/lock clocks paused during the cinematic */
     var remain = p.frozenUntil - now;
     var ov = el(p,"freeze");
     if (remain > 0){ ov.classList.add("on"); el(p,"freezeSec").textContent = Math.ceil(remain/1000); p.wasFrozen = true; }
     else { ov.classList.remove("on"); if (p.wasFrozen){ p.wasFrozen = false; if (!state.gameOver) SFX.thaw(p); } }
+    updateChestTimer();
     var lockRemain = p.answerLockedUntil - now;
     var lov = el(p,"lock");
     if (lockRemain > 0){ lov.classList.add("on"); el(p,"lockSec").textContent = Math.ceil(lockRemain/1000); }
@@ -2747,7 +2980,8 @@ function renderStats(p){
   if (p.shield) buffs += '<span class="buff-tag shield">護盾</span>';
   if (p.double) buffs += '<span class="buff-tag double">雙倍攻擊</span>';
   if (p.burnTicks > 0) buffs += '<span class="buff-tag burn">灼傷 ×' + p.burnTicks + '</span>';
-  if (state.treasureBonus) buffs += '<span class="buff-tag treasure">寶藏搶答 +80</span>';
+  if (p.evo > 0) buffs += '<span class="buff-tag evo">進化' + (p.evo === 2 ? "二階" : "一階") + " 攻擊+" + (p.evo*3) + "</span>";
+  if (state.treasureBonus === p.team) buffs += '<span class="buff-tag treasure">寶藏礦脈 +80</span>';
   el(p,"buffs").innerHTML = buffs;
   el(p,"fighter").classList.toggle("shielded", p.shield);
   var ultBtn = $("panel"+p.team).querySelector(".ult-btn");
@@ -2757,6 +2991,11 @@ function renderStats(p){
   el(p,"ultsub").textContent = ready ? "點我施放！" + ultDamage(p) + " 傷害" : "能量 " + Math.min(100,p.energy) + "/100・" + ultDamage(p) + " 傷害";
   renderBet(p);
   renderSummon(p);
+  renderReversal(p);
+  var fighterEl = el(p,"fighter");
+  fighterEl.classList.toggle("evo1", p.evo === 1);
+  fighterEl.classList.toggle("evo2", p.evo === 2);
+  el(p,"evobadge").textContent = p.evo === 2 ? "進化二階" : (p.evo === 1 ? "進化一階" : "");
   el(p,"fighter").classList.toggle("on-fire", p.streak >= 3);
   var keyChips = el(p,"keys").querySelectorAll(".key-chip");
   keyChips.forEach(function(chip, i){
@@ -3006,22 +3245,24 @@ function drawItemCard(p){
 }
 function onCorrect(p, baseDmg, scoreGain, energyGain, label, allowCombo){
   p.streak++; p.maxStreak = Math.max(p.maxStreak, p.streak); p.correct++;
+  if (allowCombo) countEvolution(p); /* 連對 3 題一階、6 題二階 */
   var comboBonus = (allowCombo && p.streak >= 3) ? Math.min(6, (p.streak-2)*2) : 0;
+  var evoBonus = allowCombo ? p.evo*3 : (p.evo === 2 ? 1 : 0);
   addScore(p, scoreGain + (p.streak-1)*10);
   var enBefore = p.energy;
   gainEnergy(p, energyGain);
   gainSummon(p, (allowCombo ? 20 : 5) + ((allowCombo && p.streak >= 3) ? 5 : 0));
   if (p.streak >= 2) SFX.flame(p, p.streak);
   if (enBefore < 100 && p.energy >= 100) setTimeout(function(){ if (!state.gameOver) SFX.charge(p); }, 420);
-  if (state.treasureBonus){
-    state.treasureBonus = false;
+  if (state.treasureBonus === p.team){
+    state.treasureBonus = null;
     addScore(p, 80); gainEnergy(p, 15);
     floatText(p, "寶藏礦脈 +80", "heal");
-    toast(p, "搶到寶藏礦脈！+80 分，能量 +15");
+    toast(p, "寶藏礦脈兌現！+80 分，能量 +15");
     setTimeout(function(){ if (!state.gameOver) SFX.prize(p); }, 260);
     renderStats(opponent(p));
   }
-  dealDamage(p, opponent(p), baseDmg + comboBonus, label, false);
+  dealDamage(p, opponent(p), baseDmg + comboBonus + evoBonus, label, false);
   maybeSteal(p);
   p.drawProgress += (allowCombo ? 1 : 0.25) + ((allowCombo && p.streak >= 3) ? 0.5 : 0);
   while (p.drawProgress >= 2){ p.drawProgress -= 2; drawItemCard(p); }
@@ -3030,6 +3271,8 @@ function onCorrect(p, baseDmg, scoreGain, energyGain, label, allowCombo){
 }
 function onWrong(p){
   p.streak = 0; p.wrong++;
+  p.evoStreak = 0;
+  if (p.evo > 0) setEvolution(p, p.evo - 1); /* 答錯退化一階 */
   addScore(p, -20);
   SFX.wrong(p);
   selfDamage(p, WRONG_DMG, "wrong");
@@ -3073,7 +3316,7 @@ function levelClear(p){
 
 /* ================= ACTIONS ================= */
 function canAct(p){
-  return !state.locked && !state.gameOver && !state.eventActive && !state.summonActive && !p.locked && Date.now() >= p.frozenUntil;
+  return !state.locked && !state.gameOver && !state.eventActive && !state.summonActive && !state.reversalActive && !p.locked && Date.now() >= p.frozenUntil;
 }
 function isAnswerLocked(p){ return Date.now() < p.answerLockedUntil; }
 function canAnswer(p){ return canAct(p) && !isAnswerLocked(p); }
@@ -3207,6 +3450,7 @@ function matchTap(p, side, btn){
     onCorrect(p, 3, 25, 6, charById(p.charId).atk, false);
     if (d.doneCount >= 4){
       p.locked = true;
+      countEvolution(p); /* 配對完成算連對 1 題 */
       renderStage(p);
       toast(p, "配對全部完成！");
       var token = state.token;
@@ -3454,7 +3698,9 @@ function cancelSummon(){
   state.summonTimers.forEach(function(id){ clearTimeout(id); });
   state.summonTimers = [];
   state.summonActive = false;
+  state.reversalActive = false;
   var ov = $("summonOverlay"); if (ov) ov.classList.add("hidden");
+  var rov = $("reversalOverlay"); if (rov) rov.classList.add("hidden");
   closeAllSummonTrays();
 }
 /* pause/resume freeze + answer-lock clocks around the cinematic,
@@ -3507,6 +3753,7 @@ function castSummon(p, beastId){
   var beast = summonById(beastId);
   var def = opponent(p);
   closeAllSummonTrays();
+  removeChest();
   p.summon = 0;
   p.summonCooldownMs = SUMMON_CD_MS;
   p.summonCount++;
@@ -3544,6 +3791,7 @@ function castSummon(p, beastId){
       resumeClocksAfterSummon();
       renderStats(state.players.A); renderStats(state.players.B);
       tick();
+      scheduleChest(14000 + Math.random()*14000);
       maybeStartEvent(700); /* an event that came due during the cinematic */
     }
   }, dur);
@@ -3642,6 +3890,352 @@ function processBurn(p){
     p.hp = 0; renderStats(p);
     win(p.burnSource && p.burnSource !== p ? p.burnSource : opponent(p), "ko");
   }
+}
+
+
+/* ================= EVOLUTION / MYSTERY CHEST / REVERSAL =================
+   Evolution: 3 correct in a row -> stage 1 (+3 attack), 6 -> stage 2
+   (+6 attack, ult +4 per stage); a wrong answer drops one stage.
+   Mystery chest: drops on ONE side only (trailer favoured), that side
+   has 8 seconds to tap it open for a weighted random reward / trap.
+   Reversal: at HP <= 54 (30%) a once-per-game volcano comeback button
+   lights up: 34 damage + heal 26, full-screen cinematic. */
+function sideLabel(team){
+  var portrait = window.matchMedia("(max-aspect-ratio: 1/1), (max-width: 720px)").matches;
+  if (portrait) return team === "A" ? "上邊" : "下邊";
+  return team === "A" ? "左邊" : "右邊";
+}
+function panelPop(p, text, sub, cls){
+  var pop = document.createElement("div");
+  pop.className = cls || "evo-pop";
+  pop.innerHTML = esc(text) + (sub ? "<small>" + esc(sub) + "</small>" : "");
+  $("panel"+p.team).appendChild(pop);
+  setTimeout(function(){ if (pop.parentNode) pop.remove(); }, 1950);
+}
+function setEvolution(p, stage){
+  var before = p.evo;
+  p.evo = Math.max(0, Math.min(2, stage));
+  p.evoMax = Math.max(p.evoMax, p.evo);
+  if (p.evo === before) return;
+  var f = el(p,"fighter");
+  f.classList.remove("evolving","devolving"); void f.offsetWidth;
+  var b = f.getBoundingClientRect();
+  if (p.evo > before){
+    f.classList.add("evolving");
+    SFX.evolve(p, p.evo);
+    spawnParticles(b.left + b.width/2, b.top + b.height/2, "#ffd166", p.evo === 2 ? 44 : 30, p.evo === 2);
+    spawnParticles(b.left + b.width/2, b.top + b.height/2, charById(p.charId).color, 22, false);
+    shockwave(b.left + b.width/2, b.top + b.height/2, p.evo === 2);
+    if (p.evo === 2) screenFlash(true);
+    panelPop(p, "進化" + (p.evo === 2 ? "二階" : "一階") + "！",
+      charById(p.charId).name + " 變大了・攻擊 +" + (p.evo*3) + "・絕招 +" + (p.evo*4), "evo-pop");
+    floatText(p, "進化" + (p.evo === 2 ? "二階" : "一階") + "！", "info");
+    toast(opponent(p), "小心！" + p.name + " 的" + charById(p.charId).name + "進化" + (p.evo === 2 ? "二階" : "一階") + "了！");
+  } else {
+    f.classList.add("devolving");
+    setTimeout(function(){ if (!state.gameOver) SFX.devolve(p); }, 260);
+    panelPop(p, "退化了…", p.evo === 1 ? "回到進化一階，攻擊 +3" : "回到原本的樣子，連對 3 題再進化", "evo-pop down");
+    floatText(p, "退化…", "dmg");
+  }
+  setTimeout(function(){ f.classList.remove("evolving","devolving"); }, 1000);
+  renderStats(p);
+}
+function countEvolution(p){
+  p.evoStreak++;
+  if (p.evoStreak >= 6 && p.evo < 2) setEvolution(p, 2);
+  else if (p.evoStreak >= 3 && p.evo < 1) setEvolution(p, 1);
+}
+
+/* ---- mystery chest ---- */
+function chestSVG(){
+  return '<svg viewBox="0 0 120 96" aria-hidden="true">'
+    + '<path d="M14 44 Q14 14 60 12 Q106 14 106 44 L106 50 L14 50Z" fill="#8a5a2b"/>'
+    + '<path d="M14 44 Q14 14 60 12 Q106 14 106 44" fill="none" stroke="#5d3a14" stroke-width="4"/>'
+    + '<path d="M34 20 Q36 36 34 50 M86 20 Q84 36 86 50" stroke="#5d3a14" stroke-width="5" fill="none"/>'
+    + '<rect x="12" y="48" width="96" height="38" rx="7" fill="#a06a32" stroke="#5d3a14" stroke-width="4"/>'
+    + '<path d="M12 62 h96 M34 48 v38 M86 48 v38" stroke="#5d3a14" stroke-width="4"/>'
+    + '<rect x="50" y="42" width="20" height="26" rx="5" fill="#ffd166" stroke="#b96f12" stroke-width="3.5"/>'
+    + '<circle cx="60" cy="53" r="4.5" fill="#7a4a05"/><path d="M60 55 v6" stroke="#7a4a05" stroke-width="3.5" stroke-linecap="round"/>'
+    + '<g fill="#ffe9b8"><path d="M24 8 l2.5 6 6 2.5-6 2.5L24 25l-2.5-6-6-2.5 6-2.5Z"/><path d="M98 4 l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/></g>'
+    + '<circle cx="44" cy="74" r="5" fill="#ff8fab"/><circle cx="76" cy="74" r="5" fill="#7fd4ff"/></svg>';
+}
+function scheduleChest(delay){
+  if (state.chest || state.chestTimer || state.gameOver || state.locked) return;
+  if (!state.players.A || !state.players.B) return;
+  var token = state.token;
+  state.chestTimer = setTimeout(function(){
+    state.chestTimer = null;
+    if (token !== state.token) return;
+    spawnChest();
+  }, delay || (20000 + Math.random()*16000));
+}
+function cancelChest(){
+  if (state.chestTimer){ clearTimeout(state.chestTimer); state.chestTimer = null; }
+  removeChest();
+}
+function removeChest(){
+  if (!state.chest) return;
+  clearTimeout(state.chest.expireTimer);
+  if (state.chest.el && state.chest.el.parentNode) state.chest.el.remove();
+  state.chest = null;
+}
+function pickChestTeam(){
+  var info = leaderInfo();
+  var team;
+  if (info.tied || !info.trailer) team = Math.random() < 0.5 ? "A" : "B";
+  else team = Math.random() < (info.gap >= 55 ? 0.68 : 0.58) ? info.trailer.team : info.leader.team;
+  if (team === state.lastChestTeam && state.chestSameSide >= 2) team = team === "A" ? "B" : "A";
+  if (team === state.lastChestTeam) state.chestSameSide++;
+  else { state.lastChestTeam = team; state.chestSameSide = 1; }
+  return team;
+}
+function spawnChest(){
+  if (state.chest || state.gameOver) return;
+  if (state.locked || state.mini.active || state.miniQueued || state.eventActive || state.eventPending
+      || state.summonActive || state.reversalActive
+      || (state.players.A && state.players.A.locked) || (state.players.B && state.players.B.locked)){
+    scheduleChest(4500); /* wait for a calm moment */
+    return;
+  }
+  var team = pickChestTeam();
+  var p = state.players[team], opp = opponent(p);
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "chest-btn";
+  btn.setAttribute("data-action", "chest");
+  btn.setAttribute("aria-label", "神秘寶箱掉在" + sideLabel(team) + "，" + p.name + " 8 秒內點開抽獎");
+  btn.innerHTML = '<span class="chest-art">' + chestSVG() + '</span>'
+    + '<span class="chest-label">神秘寶箱！</span>'
+    + '<span class="chest-sub">點開抽獎・<span data-chest-sec>8</span> 秒</span>'
+    + '<span class="chest-timer"><i data-chest-bar></i></span>';
+  $("panel"+team).appendChild(btn);
+  var token = state.token;
+  state.chest = { team:team, el:btn, expiresAt:Date.now() + 8000, expireTimer:null };
+  state.chest.expireTimer = setTimeout(function(){
+    if (token !== state.token || !state.chest || state.chest.team !== team) return;
+    removeChest();
+    if (!state.gameOver){
+      floatText(p, "寶箱消失了…", "info");
+      toast(p, "神秘寶箱沒及時點開，消失了！");
+      SFX.devolve(p);
+      scheduleChest(20000 + Math.random()*16000);
+    }
+  }, 8000);
+  ensureAudio();
+  SFX.chestAppear(p);
+  floatText(p, "神秘寶箱！", "info");
+  toast(p, "神秘寶箱掉在你這邊（" + sideLabel(team) + "）！8 秒內點開抽獎！");
+  toast(opp, "神秘寶箱掉在" + sideLabel(team) + "（" + p.name + " 那邊）！");
+  var b = btn.getBoundingClientRect();
+  spawnParticles(b.left + b.width/2, b.top + b.height/2, "#ffd166", 26, false);
+}
+function updateChestTimer(){
+  if (!state.chest) return;
+  var remain = state.chest.expiresAt - Date.now();
+  var sec = state.chest.el.querySelector("[data-chest-sec]");
+  var bar = state.chest.el.querySelector("[data-chest-bar]");
+  if (sec) sec.textContent = Math.max(0, Math.ceil(remain/1000));
+  if (bar) bar.style.width = Math.max(0, Math.min(100, remain/80)) + "%";
+  state.chest.el.classList.toggle("expiring", remain <= 3000);
+}
+function openChest(p){
+  if (!state.chest || state.chest.team !== p.team || state.gameOver) return;
+  if (state.mini.active || state.eventActive || state.summonActive || state.reversalActive) return;
+  if (Date.now() < p.frozenUntil){ toast(p, "被凍住了，解凍後才能開寶箱！"); return; }
+  ensureAudio();
+  var opp = opponent(p);
+  removeChest();
+  p.chestOpened++;
+  /* weighted reward table, tilted by the situation so the swap is a
+     comeback tool and the trap rarely kicks a nearly-dead player */
+  var weights;
+  if (p.hp <= REVERSAL_HP)      weights = { steal:20, freeze:16, summon:18, heal:28, swap:11, trap:7 };
+  else if (p.hp < opp.hp - 20)  weights = { steal:20, freeze:16, summon:18, heal:26, swap:12, trap:8 };
+  else if (p.hp > opp.hp + 20)  weights = { steal:26, freeze:20, summon:22, heal:12, swap:2,  trap:18 };
+  else                          weights = { steal:22, freeze:18, summon:20, heal:20, swap:6,  trap:14 };
+  var total = 0, roll, kind = "heal";
+  Object.keys(weights).forEach(function(k){ total += weights[k]; });
+  roll = Math.random() * total;
+  for (var key in weights){ roll -= weights[key]; if (roll <= 0){ kind = key; break; } }
+  var title = "", sub = "", trap = false;
+  if (kind === "steal"){
+    var owned = ITEM_KEYS.filter(function(k){ return opp.items[k] > 0; });
+    if (owned.length){
+      var stolen = owned[Math.floor(Math.random()*owned.length)];
+      if (p.items[stolen] >= 3){
+        opp.items[stolen]--; addScore(p, 50);
+        title = "偷到「" + ITEMS[stolen].name + "」！"; sub = "你的道具滿了，改拿 +50 分";
+      } else {
+        opp.items[stolen]--; p.items[stolen]++;
+        title = "偷到「" + ITEMS[stolen].name + "」道具卡！"; sub = ITEMS[stolen].desc;
+      }
+      floatText(opp, ITEMS[stolen].name + "被偷走！", "dmg");
+      toast(opp, p.name + " 開寶箱偷走了你的「" + ITEMS[stolen].name + "」！");
+    } else {
+      gainSummon(p, 35);
+      title = "對手沒道具可偷"; sub = "改拿召喚值 +35";
+    }
+    SFX.chestOpen(p);
+  } else if (kind === "freeze"){
+    opp.frozenUntil = Math.max(opp.frozenUntil, Date.now()) + 3000;
+    title = "時間凍結！"; sub = "對手被凍住 3 秒不能答題";
+    floatText(opp, "凍結 3 秒！", "info");
+    toast(opp, p.name + " 開到時間凍結，你被凍住 3 秒！");
+    SFX.freeze(opp); SFX.chestOpen(p);
+    setTimeout(tick, 40);
+  } else if (kind === "summon"){
+    if (p.summon >= 100){
+      gainEnergy(p, 30);
+      title = "召喚值已滿！"; sub = "改拿能量 +30";
+    } else {
+      gainSummon(p, 35);
+      title = "召喚值 +35！"; sub = "離召喚獸更近了（" + Math.min(100, p.summon) + "/100）";
+    }
+    SFX.chestOpen(p);
+  } else if (kind === "heal"){
+    var healed = Math.min(24, MAX_HP - p.hp);
+    if (healed > 0){
+      p.hp += healed;
+      title = "回復 " + healed + " HP！"; sub = "寶箱裡的溫泉水，血量回來了";
+      floatText(p, "+" + healed + " HP", "heal");
+    } else {
+      addScore(p, 50);
+      title = "血量已滿！"; sub = "改拿 +50 分";
+    }
+    SFX.chestOpen(p);
+  } else if (kind === "swap"){
+    var myHp = p.hp, oppHp = opp.hp;
+    p.hp = oppHp; opp.hp = myHp;
+    title = "交換血量！"; sub = "你 " + myHp + " → " + p.hp + " HP，對手 " + oppHp + " → " + opp.hp + " HP";
+    floatText(p, "血量交換！", "info");
+    floatText(opp, "血量被交換！", "dmg");
+    toast(opp, "寶箱交換了雙方血量！你現在 " + opp.hp + " HP");
+    SFX.chestSwap(p);
+    screenFlash(true); screenShake(false);
+  } else { /* trap */
+    trap = true;
+    var dmg = Math.min(12, Math.max(0, p.hp - 1));
+    if (dmg > 0){
+      p.hp -= dmg;
+      title = "空箱陷阱！"; sub = "裡面只有落石，自己 -" + dmg + " HP";
+      floatText(p, "-" + dmg, "dmg-big");
+    } else {
+      addScore(p, -30);
+      title = "空箱陷阱！"; sub = "只剩 1 HP，改扣 30 分";
+    }
+    fighterAnim(p, "hit");
+    SFX.chestTrap(p);
+    screenShake(false);
+    toast(opp, p.name + " 開到空箱陷阱了！");
+  }
+  panelPop(p, title, sub, "chest-pop" + (trap ? " trap" : ""));
+  toast(p, "神秘寶箱：" + title + (sub ? "（" + sub + "）" : ""));
+  var fb = el(p,"fighter").getBoundingClientRect();
+  spawnParticles(fb.left + fb.width/2, fb.top + fb.height/2, trap ? "#ff8a7a" : "#ffd166", 34, trap);
+  renderStats(p); renderStats(opp);
+  renderItems(p); renderItems(opp);
+  scheduleChest(20000 + Math.random()*16000);
+}
+
+/* ---- reversal move ---- */
+function reversalReady(p){ return !p.reversalUsed && p.hp > 0 && p.hp <= REVERSAL_HP && !state.gameOver; }
+function renderReversal(p){
+  var btn = el(p,"revbtn"); if (!btn) return;
+  var ready = reversalReady(p);
+  btn.classList.toggle("ready", ready && canAct(p));
+  btn.classList.toggle("used", !!p.reversalUsed);
+  btn.disabled = !ready || !canAct(p);
+  el(p,"revlabel").textContent = p.reversalUsed ? "逆轉已用" : (ready ? "逆轉絕招！" : "逆轉絕招");
+  el(p,"revsub").textContent = p.reversalUsed ? "一場一次"
+    : (ready ? "火山爆發 " + REVERSAL_DMG + "傷+回" + REVERSAL_HEAL : "HP≤" + REVERSAL_HP + " 啟動");
+}
+function checkReversalReady(p){
+  if (!p || state.gameOver) return;
+  if (p.hp > REVERSAL_HP){ p.reversalAnnounced = false; return; }
+  if (!reversalReady(p) || p.reversalAnnounced) return;
+  if (state.mini.active || state.eventActive || state.summonActive || state.reversalActive || state.locked) return;
+  p.reversalAnnounced = true;
+  floatText(p, "逆轉絕招啟動！", "info");
+  panelPop(p, "逆轉絕招啟動！", "血量低於 30%，點下方紅色按鈕火山爆發逆轉（一場一次）", "evo-pop");
+  toast(p, "血量低於 30%！逆轉絕招亮起來了，一場只能用一次");
+  toast(opponent(p), "小心！" + p.name + " 血量低，逆轉絕招啟動了！");
+  SFX.reversalReady(p);
+  renderReversal(p);
+}
+function useReversal(p){
+  if (state.reversalActive || state.summonActive) return;
+  if (!reversalReady(p)){
+    toast(p, p.reversalUsed ? "逆轉絕招一場只能用一次，已經用過了"
+      : "血量掉到 " + REVERSAL_HP + " HP 以下，逆轉絕招才會亮起來");
+    return;
+  }
+  if (!canAct(p)){ toast(p, "現在不能放逆轉絕招"); return; }
+  ensureAudio();
+  var def = opponent(p);
+  p.reversalUsed = true;
+  closeAllSummonTrays();
+  removeChest();
+  state.reversalActive = true;
+  state.summonActive = true; /* reuse the cinematic clock-pause machinery */
+  pauseClocksForSummon();
+  fighterAnim(p, "ult-cast");
+  toast(p, "逆轉絕招「火山爆發逆轉」！");
+  toast(def, "小心！" + p.name + " 放逆轉絕招了！");
+  var ov = $("reversalOverlay");
+  ov.innerHTML = '<div class="reversal-stage">'
+    + '<div class="reversal-kicker">' + esc(p.name) + ' 逆轉絕招</div>'
+    + '<div class="reversal-art">' + eventSVG("volcano") + '</div>'
+    + '<div class="reversal-name">火山爆發逆轉！</div>'
+    + '<div class="reversal-effect">' + REVERSAL_DMG + ' 傷害＋回復 ' + REVERSAL_HEAL + ' HP</div>'
+    + '</div>';
+  ov.classList.remove("hidden");
+  SFX.reversal(p);
+  spawnParticles(window.innerWidth/2, window.innerHeight*0.55, "#ff8a3c", 46, true);
+  renderStats(p); renderStats(def);
+  var token = state.token;
+  var dur = reducedMotion ? 1000 : 1950;
+  summonTimeout(function(){
+    if (token !== state.token) return;
+    applyReversal(p);
+  }, reducedMotion ? 500 : 1050);
+  summonTimeout(function(){
+    if (token !== state.token) return;
+    state.summonTimers = [];
+    state.summonActive = false;
+    state.reversalActive = false;
+    $("reversalOverlay").classList.add("hidden");
+    if (!state.gameOver){
+      resumeClocksAfterSummon();
+      renderStats(state.players.A); renderStats(state.players.B);
+      tick();
+      scheduleChest(14000 + Math.random()*14000);
+      maybeStartEvent(700);
+    }
+  }, dur);
+}
+function applyReversal(att){
+  if (state.gameOver) return;
+  var def = opponent(att);
+  var healed = Math.min(REVERSAL_HEAL, MAX_HP - att.hp);
+  att.hp += healed;
+  floatText(att, "+" + healed + " HP", "heal");
+  if (def.shield){
+    def.shield = false;
+    impactFX(def, att, true, REVERSAL_DMG, true, "#ff8a3c");
+    floatText(def, "護盾擋下逆轉！", "info");
+    toast(def, "護盾擋下了火山爆發逆轉的傷害！");
+    toast(att, "可惜！逆轉傷害被護盾擋下，但回復了 " + healed + " HP");
+  } else {
+    def.hp -= REVERSAL_DMG;
+    fighterAnim(def, "hit");
+    impactFX(def, att, true, REVERSAL_DMG, false, "#ff8a3c");
+    floatText(def, "-" + REVERSAL_DMG, "dmg-big");
+    floatText(att, "火山爆發逆轉！", "info");
+    if (def.hp > 0 && def.hp <= 45) setTimeout(function(){ if (!state.gameOver) SFX.warn(def); }, 350);
+  }
+  screenShake(true);
+  renderStats(att); renderStats(def);
+  if (def.hp <= 0){ def.hp = 0; renderStats(def); win(att, "ko"); }
 }
 
 /* ================= OPERATION MINI-GAMES =================
@@ -3831,6 +4425,7 @@ function startMini(){
     B:{ grid:m.content.grid ? m.content.grid.slice() : null, ptr:0, idx:0, streak:0, selected:false, busy:false }
   };
   closeAllSummonTrays();
+  removeChest();
   m.active = true; m.phase = "intro"; m.lastTickSec = -1;
   m.pauseStart = Date.now();
   state.locked = true; /* pause answering/items/ult/bets during the challenge */
@@ -3959,6 +4554,7 @@ function finishMini(winner){
   }
   renderStats(state.players.A); renderStats(state.players.B);
   tick();
+  scheduleChest(14000 + Math.random()*14000);
   maybeStartEvent(1750); /* a random event due during the mini-game fires now */
 }
 /* ---- mini inputs ---- */
@@ -4255,21 +4851,34 @@ function applyTerrain(p){
   }
 }
 
-/* ================= RANDOM EVENTS (隨機事件) =================
-   Every 2 level-clears combined, an event card flips in full-screen.
-   Trailing teams are weighted toward comeback events (fossil / crystal),
-   leaders get trimmed (volcano / flood / landslide). Event damage
-   never drops a team below 1 HP, so an event alone cannot end the game. */
+/* ================= PERSONAL RANDOM EVENTS (個人突發事件) =================
+   Every 2 level-clears combined, an event card flips in full-screen and
+   hits ONE side only — sometimes the left player, sometimes the right.
+   Bad events favour the leader, good events favour the trailer (more
+   so the bigger the gap), so the trailing side more often gets help.
+   The card names the targeted side and that panel flashes. Event
+   damage never drops a team below 1 HP. */
 var EVENTS = [
-  { id:"earthquake", title:"大地震！", desc:"地面劇烈搖晃，兩隊都被落石砸中，各扣 8 HP！" },
-  { id:"flood",      title:"洪水來襲！", desc:"河水暴漲沖進營地，領先者的道具會被沖走一張！" },
-  { id:"volcano",    title:"火山爆發！", desc:"岩漿噴向領先的一方，領先者扣 13 HP！" },
-  { id:"treasure",   title:"寶藏礦脈！", desc:"挖到閃亮的礦脈！下一題先答對的隊伍多拿 80 分和能量。" },
-  { id:"river",      title:"河流改道！", desc:"河水改道，兩邊的選項位置全部交換，看清楚再點！" },
-  { id:"fossil",     title:"化石發現！", desc:"挖到遠古化石，落後的一方回復 18 HP！" },
-  { id:"landslide",  title:"山崩！", desc:"土石崩落，領先者能量被打散，兩隊連擊中斷！" },
-  { id:"crystal",    title:"彩虹水晶！", desc:"水晶的光芒照向落後的一方，送一張道具卡和能量！" }
+  { id:"earthquake", title:"大地震！", desc:"地面劇烈搖晃，落石只砸中一邊！中招者扣 10 HP！" },
+  { id:"flood",      title:"洪水來襲！", desc:"河水暴漲沖進一邊的營地，中招者的道具會被沖走一張！" },
+  { id:"volcano",    title:"火山爆發！", desc:"岩漿只噴向一邊，中招者扣 13 HP！" },
+  { id:"treasure",   title:"寶藏礦脈！", desc:"一邊挖到閃亮的礦脈！中招者下一題答對多拿 80 分和能量。" },
+  { id:"river",      title:"河流改道！", desc:"河水改道，只沖亂一邊的選項位置，中招者看清楚再點！" },
+  { id:"fossil",     title:"化石發現！", desc:"一邊挖到遠古化石，中招者回復 18 HP！" },
+  { id:"landslide",  title:"山崩！", desc:"土石只崩落在一邊，中招者能量被打散、連擊中斷！" },
+  { id:"crystal",    title:"彩虹水晶！", desc:"水晶的光芒只照向一邊，中招者得到道具卡和能量！" }
 ];
+function eventTargetInfo(evId){
+  var good = (evId === "fossil" || evId === "crystal" || evId === "treasure");
+  var info = leaderInfo();
+  var A = state.players.A, B = state.players.B;
+  if (info.tied || !info.leader)
+    return { target:(Math.random() < 0.5 ? A : B), good:good };
+  var favoured = good ? info.trailer : info.leader;
+  var other = opponent(favoured);
+  var prob = info.gap >= 55 ? 0.72 : 0.58;
+  return { target:(Math.random() < prob ? favoured : other), good:good };
+}
 function powerOf(p){ return p.level * 45 + p.hp + p.score * 0.05; }
 function leaderInfo(){
   var a = state.players.A, b = state.players.B;
@@ -4375,6 +4984,11 @@ function cancelEvent(){
   state.eventTimers = [];
   state.eventActive = false;
   state.eventScheduled = false;
+  state.eventTargetTeam = null;
+  ["A","B"].forEach(function(team){
+    var panel = $("panel"+team);
+    if (panel) panel.classList.remove("event-target","event-dim");
+  });
   var ov = $("eventOverlay");
   if (ov) ov.classList.add("hidden");
   renderEventMeter();
@@ -4429,82 +5043,61 @@ function shuffleStageOptions(p){
   }
   renderStage(p);
 }
-function applyEvent(id){
-  var info = leaderInfo();
-  var A = state.players.A, B = state.players.B;
+function applyEvent(id, target){
+  var t = target || state.players.A;
+  var who = sideLabel(t.team) + "・" + esc(t.name);
   if (id === "earthquake"){
-    var da = eventDamage(A, 8), db = eventDamage(B, 8);
-    return { text:esc(A.name) + " -" + da + " HP、" + esc(B.name) + " -" + db + " HP，站穩繼續！", good:false };
+    var da = eventDamage(t, 10);
+    return { text:who + " 被落石砸中 -" + da + " HP，另一邊沒事！", good:false };
   }
   if (id === "flood"){
-    var victim = info.tied ? (Math.random() < 0.5 ? A : B) : info.leader;
-    var owned = ITEM_KEYS.filter(function(k){ return victim.items[k] > 0; });
+    var owned = ITEM_KEYS.filter(function(k){ return t.items[k] > 0; });
     if (!owned.length){
-      var other = opponent(victim);
-      if (ITEM_KEYS.some(function(k){ return other.items[k] > 0; })) victim = other;
-      owned = ITEM_KEYS.filter(function(k){ return victim.items[k] > 0; });
-    }
-    if (!owned.length){
-      addScore(A, 20); addScore(B, 20);
-      floatText(A, "+20", "heal"); floatText(B, "+20", "heal");
-      return { text:"沒沖走道具，兩隊各撿到漂流木 +20 分！", good:true };
+      var drained = Math.min(15, t.energy);
+      t.energy -= drained;
+      floatText(t, "能量 -" + drained, "dmg");
+      return { text:who + " 沒有道具可沖，洪水沖散了 " + drained + " 點能量！", good:false };
     }
     var lost = owned[Math.floor(Math.random() * owned.length)];
-    victim.items[lost]--;
-    floatText(victim, ITEMS[lost].name + "被沖走！", "dmg");
-    toast(victim, "洪水沖走了「" + ITEMS[lost].name + "」道具卡！");
-    return { text:esc(victim.name) + " 的「" + ITEMS[lost].name + "」道具卡被洪水沖走了！", good:false };
+    t.items[lost]--;
+    floatText(t, ITEMS[lost].name + "被沖走！", "dmg");
+    toast(t, "洪水沖走了「" + ITEMS[lost].name + "」道具卡！");
+    return { text:who + " 的「" + ITEMS[lost].name + "」道具卡被洪水沖走了！", good:false };
   }
   if (id === "volcano"){
-    if (info.tied){
-      var va = eventDamage(A, 7), vb = eventDamage(B, 7);
-      return { text:"勢均力敵，岩漿兩邊都噴！" + esc(A.name) + " -" + va + "、" + esc(B.name) + " -" + vb + " HP", good:false };
-    }
-    var vd = eventDamage(info.leader, 13);
-    return { text:"領先的 " + esc(info.leader.name) + " 被岩漿燙到 -" + vd + " HP，差距縮小了！", good:false };
+    var vd = eventDamage(t, 13);
+    return { text:who + " 被岩漿燙到 -" + vd + " HP，另一邊躲過了！", good:false };
   }
   if (id === "treasure"){
-    if (state.treasureBonus){
-      addScore(A, 30); addScore(B, 30);
-      floatText(A, "+30", "heal"); floatText(B, "+30", "heal");
-      return { text:"礦脈更大了！兩隊各 +30 分，寶藏搶答繼續有效！", good:true };
+    if (state.treasureBonus === t.team){
+      addScore(t, 40);
+      floatText(t, "+40", "heal");
+      return { text:who + " 的礦脈更大了！先 +40 分，下一題 +80 繼續有效！", good:true };
     }
-    state.treasureBonus = true;
-    floatText(A, "寶藏搶答！", "info"); floatText(B, "寶藏搶答！", "info");
-    return { text:"下一題先答對的隊伍多拿 80 分＋能量，搶啊！", good:true };
+    state.treasureBonus = t.team;
+    floatText(t, "寶藏礦脈 +80！", "info");
+    toast(t, "寶藏礦脈在你這邊！下一題答對多拿 80 分＋能量");
+    toast(opponent(t), "寶藏礦脈在" + sideLabel(t.team) + "（" + t.name + " 那邊）！");
+    return { text:who + " 挖到寶藏礦脈！下一題答對多拿 80 分＋能量！", good:true };
   }
   if (id === "river"){
-    shuffleStageOptions(A); shuffleStageOptions(B);
-    floatText(A, "選項交換！", "info"); floatText(B, "選項交換！", "info");
-    return { text:"兩邊選項位置全交換了，看清楚再點！", good:false };
+    shuffleStageOptions(t);
+    floatText(t, "選項洗牌！", "info");
+    toast(t, "河流改道只沖亂你這邊，選項位置全交換了！");
+    return { text:who + " 的選項位置全交換了，另一邊不變，看清楚再點！", good:false };
   }
   if (id === "fossil"){
-    if (info.tied){
-      var ha = eventHeal(A, 9), hb = eventHeal(B, 9);
-      return { text:"化石的力量兩邊共享：" + esc(A.name) + " +" + ha + "、" + esc(B.name) + " +" + hb + " HP", good:true };
-    }
-    var hd = eventHeal(info.trailer, 18);
-    return { text:"落後的 " + esc(info.trailer.name) + " 回復 " + hd + " HP，還有機會逆轉！", good:true };
+    var hd = eventHeal(t, 18);
+    return { text:who + " 挖到化石，回復 " + hd + " HP，還有機會逆轉！", good:true };
   }
   if (id === "landslide"){
-    A.streak = 0; B.streak = 0;
-    if (info.tied){
-      var ea = Math.min(12, A.energy), eb = Math.min(12, B.energy);
-      A.energy -= ea; B.energy -= eb;
-      return { text:"兩隊連擊中斷，能量各被打散 " + Math.max(ea, eb) + " 點！", good:false };
-    }
-    var lostEn = Math.min(25, info.leader.energy);
-    info.leader.energy -= lostEn;
-    floatText(info.leader, "能量 -" + lostEn, "dmg");
-    return { text:esc(info.leader.name) + " 能量被打散 " + lostEn + " 點，兩隊連擊中斷！", good:false };
+    t.streak = 0;
+    var lostEn = Math.min(25, t.energy);
+    t.energy -= lostEn;
+    floatText(t, "能量 -" + lostEn, "dmg");
+    return { text:who + " 連擊中斷，能量被打散 " + lostEn + " 點！", good:false };
   }
   /* crystal */
-  if (info.tied){
-    gainEnergy(A, 15); gainEnergy(B, 15);
-    floatText(A, "能量 +15", "heal"); floatText(B, "能量 +15", "heal");
-    return { text:"水晶光芒兩邊共享，兩隊能量各 +15！", good:true };
-  }
-  var t = info.trailer;
   gainEnergy(t, 20);
   var pool = ITEM_KEYS.filter(function(k){ return t.items[k] < 3; });
   if (pool.length){
@@ -4512,19 +5105,23 @@ function applyEvent(id){
     t.items[gift]++;
     floatText(t, "抽到" + ITEMS[gift].name + "！", "heal");
     toast(t, "彩虹水晶送你「" + ITEMS[gift].name + "」道具卡，能量 +20");
-    return { text:esc(t.name) + " 得到「" + ITEMS[gift].name + "」道具卡，能量 +20，逆轉開始！", good:true };
+    return { text:who + " 得到「" + ITEMS[gift].name + "」道具卡，能量 +20，逆轉開始！", good:true };
   }
   addScore(t, 50);
-  return { text:esc(t.name) + " 道具已滿，改拿 +50 分，能量 +20！", good:true };
+  return { text:who + " 道具已滿，改拿 +50 分，能量 +20！", good:true };
 }
 function startEvent(){
   if (state.eventActive || state.gameOver || state.mini.active || state.summonActive) return;
   closeAllSummonTrays();
+  removeChest();
   state.eventPending = false;
   state.eventActive = true;
   state.eventCount++;
   var ev = pickEvent();
   state.lastEvent = ev.id;
+  var targetInfo = eventTargetInfo(ev.id);
+  var target = targetInfo.target;
+  state.eventTargetTeam = target.team;
   state.eventPauseStart = Date.now();
   /* pause freeze / answer-lock clocks, same as the mini-game */
   ["A","B"].forEach(function(team){
@@ -4538,6 +5135,14 @@ function startEvent(){
   $("eventArt").innerHTML = eventSVG(ev.id);
   $("eventTitle").textContent = ev.title;
   $("eventDesc").textContent = ev.desc;
+  $("eventKicker").textContent = "大地突發事件・只針對" + sideLabel(target.team) + "！";
+  var targetTag = $("eventTarget");
+  targetTag.className = "event-target target-" + target.team;
+  targetTag.textContent = (targetInfo.good ? "好運降臨：" : "中招的是：") + sideLabel(target.team) + "・" + target.name;
+  ["A","B"].forEach(function(team){
+    $("panel"+team).classList.toggle("event-target", team === target.team);
+    $("panel"+team).classList.toggle("event-dim", team !== target.team);
+  });
   var result = $("eventResult");
   result.textContent = "";
   result.className = "event-result";
@@ -4556,17 +5161,19 @@ function startEvent(){
   var token = state.token;
   eventTimeout(function(){
     if (token !== state.token || !state.eventActive || state.gameOver) return;
-    var outcome = applyEvent(ev.id);
+    var outcome = applyEvent(ev.id, target);
     result.innerHTML = outcome.text;
     result.className = "event-result show" + (outcome.good ? " good" : "");
     SFX.event(ev.id);
+    SFX.targetAlert(target);
     if (ev.id === "earthquake" || ev.id === "volcano" || ev.id === "landslide") screenShake(true);
     else if (ev.id === "flood" || ev.id === "river") screenShake(false);
     if (ev.id === "volcano" || ev.id === "treasure" || ev.id === "crystal" || ev.id === "fossil") screenFlash(ev.id === "volcano");
     var colors = { earthquake:"#c9a95e", flood:"#7fd4ff", volcano:"#ff8a3c", treasure:"#ffd166",
                    river:"#7fd4ff", fossil:"#e8d9ae", landslide:"#a8b2ba", crystal:"#b48ae0" };
-    spawnParticles(window.innerWidth/2, window.innerHeight*0.4, colors[ev.id] || "#ffd166", 44, true);
-    shockwave(window.innerWidth/2, window.innerHeight*0.4, true);
+    var fxX = window.innerWidth * (target.team === "A" ? 0.28 : 0.72);
+    spawnParticles(fxX, window.innerHeight*0.4, colors[ev.id] || "#ffd166", 44, true);
+    shockwave(fxX, window.innerHeight*0.4, true);
     ["A","B"].forEach(function(team){
       renderStats(state.players[team]);
       renderItems(state.players[team]);
@@ -4585,6 +5192,14 @@ function closeEvent(){
   state.eventTimers = [];
   state.eventActive = false;
   $("eventOverlay").classList.add("hidden");
+  /* keep the targeted panel flashing a moment so everyone sees who was hit */
+  ["A","B"].forEach(function(team){ $("panel"+team).classList.remove("event-dim"); });
+  var flashTeam = state.eventTargetTeam, flashToken = state.token;
+  setTimeout(function(){
+    if (flashToken !== state.token) return;
+    ["A","B"].forEach(function(team){ $("panel"+team).classList.remove("event-target"); });
+  }, 1500);
+  state.eventTargetTeam = null;
   /* resume freeze / answer-lock clocks where they left off */
   var shift = Date.now() - state.eventPauseStart;
   ["A","B"].forEach(function(team){
@@ -4618,6 +5233,7 @@ function closeEvent(){
   });
   renderEventMeter();
   tick();
+  scheduleChest(14000 + Math.random()*14000);
   maybeStartEvent(1000); /* another event may have come due meanwhile */
 }
 
@@ -4625,7 +5241,7 @@ function closeEvent(){
 function win(winner, reason){
   if (state.gameOver) return;
   state.gameOver = true;
-  cancelMini(); cancelEvent();
+  cancelMini(); cancelEvent(); cancelChest();
   closeAllSummonTrays();
   clearInterval(state.timerId);
   var loser = opponent(winner);
@@ -4663,6 +5279,7 @@ function win(winner, reason){
   });
   charProg(winner.charId).wins++;
   state.progression.totalWins++;
+  saveProgression(); /* XP / unlocks persist in this browser */
   CHARACTERS.forEach(function(c){
     if (!beforeUnlocked[c.id] && charUnlocked(c))
       progLines.push("解鎖新角色：" + c.name + "！重新選角就可以用");
@@ -4686,7 +5303,7 @@ function win(winner, reason){
 function renderScoreTable(){
   var info = state.winInfo; if (!info) return;
   function row(p, isWinner){
-    return '<tr'+(isWinner?' class="winner-row"':'')+'><td>'+(isWinner?"★ ":"")+esc(p.name)+'<br><small>'+charById(p.charId).name+'</small></td>'
+    return '<tr'+(isWinner?' class="winner-row"':'')+'><td>'+(isWinner?"★ ":"")+esc(p.name)+'<br><small>'+charById(p.charId).name+'・最高進化'+["未進化","一階","二階"][p.evoMax||0]+'・寶箱×'+(p.chestOpened||0)+(p.reversalUsed?'・逆轉已用':'')+'</small></td>'
       + '<td class="big">'+p.score+'</td><td>'+p.correct+'</td><td>×'+p.maxStreak+'</td>'
       + '<td>'+p.miniWins+'</td><td>'+Math.max(0,p.hp)+'</td><td>'+fmtTime(info.elapsed)+'</td></tr>';
   }
@@ -4844,6 +5461,8 @@ function launchConfetti(){
     else if (action === "summon") openSummonTray(p);
     else if (action === "summonPick") castSummon(p, btn.getAttribute("data-beast"));
     else if (action === "summonClose"){ SFX.click(p); closeSummonTray(p); }
+    else if (action === "chest") openChest(p);
+    else if (action === "reversal") useReversal(p);
   });
 });
 $("startBtn").addEventListener("click", function(){ ensureAudio(); SFX.start(); initGame(); });
@@ -4852,8 +5471,8 @@ $("spinBtn").addEventListener("click", spinSlot);
 $("eventBtn").addEventListener("click", function(){ ensureAudio(); SFX.click(); closeEvent(); });
 function backToSelect(){
   state.token++;
-  cancelMini(); cancelEvent(); cancelSummon();
-  state.eventPending = false; state.treasureBonus = false;
+  cancelMini(); cancelEvent(); cancelSummon(); cancelChest();
+  state.eventPending = false; state.treasureBonus = null;
   state.gameOver = true;
   clearInterval(state.timerId);
   renderCharGrid("A"); renderCharGrid("B");
@@ -4887,6 +5506,7 @@ document.addEventListener("pointerdown", function(ev){
   SFX.click(host ? host.getAttribute("data-team") : null);
 });
 
+loadProgression(); /* restore saved XP / unlocks */
 renderCharGrid("A");
 renderCharGrid("B");
 renderMuteBtns();
