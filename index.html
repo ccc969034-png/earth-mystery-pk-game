@@ -1270,6 +1270,127 @@
     .lose-art.sway, .weather-bar.warn { animation:none !important; }
     .dance-note { display:none; }
   }
+  /* ===== GUARD / SCIENCE CARDS / BADGES / OUTFITS ===== */
+  .char-card .art { width:clamp(48px,9.8vh,96px); height:clamp(48px,9.8vh,96px); }
+  .dresser { flex:none; display:flex; gap:7px; }
+  .dress-btn {
+    flex:1; min-width:0; border-radius:12px; border:2.5px solid rgba(255,255,255,.35); color:#fff;
+    background:linear-gradient(180deg, rgba(255,255,255,.17), rgba(0,0,0,.3));
+    font-weight:900; font-size:13.5px; padding:6px 2px; min-height:40px; white-space:nowrap;
+    box-shadow:0 4px 0 rgba(0,0,0,.35);
+  }
+  .dress-btn b { color:#ffd166; }
+  .dress-btn:hover { border-color:#ffd166; }
+  .dress-btn:active { transform:translateY(2px); box-shadow:0 2px 0 rgba(0,0,0,.35); }
+  .dressed { position:relative; display:block; width:100%; height:100%; }
+  .dressed .cape {
+    position:absolute; left:6%; right:6%; top:26%; bottom:-4%; z-index:0;
+    clip-path:polygon(18% 0, 82% 0, 100% 100%, 72% 88%, 50% 100%, 28% 88%, 0 100%);
+    opacity:.92; filter:drop-shadow(0 6px 6px rgba(0,0,0,.4));
+  }
+  .dressed .d-body { position:absolute; inset:0; z-index:1; display:block; }
+  .dressed .d-body svg { width:100%; height:100%; display:block; }
+  .dressed .d-hat { position:absolute; z-index:2; left:17%; top:-13%; width:66%; pointer-events:none; filter:drop-shadow(0 3px 3px rgba(0,0,0,.35)); }
+  .dressed .d-hat svg, .dressed .d-acc svg { width:100%; height:auto; display:block; }
+  .dressed .d-acc { position:absolute; z-index:3; pointer-events:none; filter:drop-shadow(0 3px 3px rgba(0,0,0,.35)); }
+  .dressed .acc-glasses { left:20%; top:36%; width:60%; }
+  .dressed .acc-bow { right:-2%; top:2%; width:42%; }
+  .dressed .acc-scarf { left:16%; top:66%; width:68%; }
+  .guard-btn {
+    position:absolute; z-index:16; left:10px; top:118px; width:104px; height:104px; border-radius:50%;
+    border:4px solid #fff3d6; color:#083a5c; display:none; flex-direction:column; align-items:center; justify-content:center; gap:0;
+    background:radial-gradient(circle at 35% 28%, #eaf9ff, #7fd4ff 58%, #1e7fc4);
+    font-weight:900; font-size:25px; line-height:1.15; padding:6px;
+    box-shadow:0 10px 26px rgba(0,0,0,.55), 0 0 0 6px rgba(127,212,255,.35), 0 0 34px rgba(127,212,255,.8);
+    animation:guardPulse .32s ease-in-out infinite alternate; touch-action:manipulation;
+  }
+  .guard-btn.on { display:flex; }
+  .guard-btn small { font-size:11px; font-weight:900; color:#0d4a70; line-height:1.25; }
+  .guard-btn .guard-bar { position:absolute; left:12%; right:12%; bottom:13px; height:7px; border-radius:99px; background:rgba(8,58,92,.35); overflow:hidden; }
+  .guard-btn .guard-bar i { display:block; height:100%; width:100%; background:#fff; border-radius:99px; }
+  @keyframes guardPulse { from{transform:scale(1) rotate(-2deg)} to{transform:scale(1.09) rotate(2deg)} }
+  .fighter.guarding .art { animation:guardStance .5s ease; }
+  @keyframes guardStance { 0%{transform:translateX(0)} 35%{transform:translateX(-12px) scale(.94) rotate(-4deg)} 100%{transform:translateX(0) scale(1)} }
+  .card-pill {
+    margin-left:auto; flex:none; font-size:12px; font-weight:900; color:#4a2c05; white-space:nowrap;
+    background:linear-gradient(180deg,#ffe9b8,#ffc95e); border:2px solid #fff3d6; border-radius:999px; padding:3px 10px;
+    box-shadow:0 3px 8px rgba(0,0,0,.35);
+  }
+  .sci-pop {
+    position:absolute; left:50%; top:63%; transform:translate(-50%,-50%); z-index:13; pointer-events:none;
+    display:flex; align-items:center; gap:10px; max-width:94%;
+    background:linear-gradient(180deg,#fffaf0,#ffe9b8); color:#4a2c05; border:3.5px solid #ffb340;
+    border-radius:18px; padding:8px 16px 8px 10px; box-shadow:0 16px 38px rgba(0,0,0,.55);
+    animation:drawPop 1.7s ease forwards; text-align:left;
+  }
+  .sci-pop .sp-art { width:52px; height:52px; flex:none; }
+  .sci-pop .sp-art svg { width:100%; height:100%; display:block; }
+  .sci-pop .sp-name { font-weight:900; font-size:clamp(16px,2.6vh,21px); line-height:1.25; white-space:nowrap; }
+  .sci-pop .sp-fact { font-size:12.5px; font-weight:800; color:#8a5a10; line-height:1.35; }
+  .badge-pop {
+    position:fixed; left:50%; bottom:calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    transform:translateX(-50%); z-index:80; pointer-events:none; max-width:94vw; text-align:center;
+    background:linear-gradient(180deg,#7a2d6b,#4a1745); color:#ffe9b8; border:3.5px solid #ffd166;
+    border-radius:18px; padding:10px 22px; font-weight:900; font-size:clamp(16px,2.8vh,22px); line-height:1.35;
+    box-shadow:0 18px 44px rgba(0,0,0,.6); animation:badgePop 2.6s ease forwards; white-space:nowrap;
+  }
+  .badge-pop small { display:block; font-size:13px; color:#fff; font-weight:800; }
+  @keyframes badgePop { 0%{opacity:0; transform:translate(-50%,26px) scale(.7)} 14%{opacity:1; transform:translate(-50%,0) scale(1.06)} 26%{transform:translate(-50%,0) scale(1)} 84%{opacity:1} 100%{opacity:0; transform:translate(-50%,-14px) scale(.97)} }
+  .collection-card { width:min(760px,100%); }
+  .coll-sec-title { text-align:left; font-weight:900; font-size:17px; margin:14px 0 8px; color:#7a4a05; }
+  .coll-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:9px; }
+  .coll-item {
+    border-radius:16px; border:3px solid #e8c97e; background:linear-gradient(180deg,#fffdf4,#fff0c4);
+    padding:8px 6px; text-align:center; min-width:0;
+  }
+  .coll-item .ci-art { width:58px; height:58px; margin:0 auto; }
+  .coll-item .ci-art svg { width:100%; height:100%; display:block; }
+  .coll-item .ci-name { font-weight:900; font-size:15.5px; line-height:1.3; white-space:nowrap; }
+  .coll-item .ci-set { font-size:11.5px; font-weight:900; color:#b96f12; }
+  .coll-item .ci-fact { font-size:11.5px; font-weight:700; color:#7a6a4f; line-height:1.4; margin-top:2px; }
+  .coll-item.locked { filter:grayscale(1); opacity:.45; border-style:dashed; }
+  .badge-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+  .badge-item {
+    border-radius:16px; border:3px solid #e8c97e; background:linear-gradient(180deg,#fff8e6,#ffe9b8);
+    padding:9px 8px; text-align:center; min-width:0;
+  }
+  .badge-item .bi-medal { width:46px; height:46px; margin:0 auto 2px; }
+  .badge-item .bi-medal svg { width:100%; height:100%; display:block; }
+  .badge-item .bi-name { font-weight:900; font-size:15.5px; line-height:1.3; white-space:nowrap; }
+  .badge-item .bi-desc { font-size:11.5px; font-weight:700; color:#7a6a4f; line-height:1.4; }
+  .badge-item.locked { filter:grayscale(1); opacity:.45; border-style:dashed; }
+  .coll-summary { font-weight:900; color:#8a6a35; line-height:1.5; }
+  @media (max-aspect-ratio: 1/1), (max-width: 720px) {
+    .sel-head { flex-wrap:nowrap; gap:6px; padding-bottom:2px; }
+    .sel-head h1 { font-size:17px; white-space:nowrap; }
+    .sel-head .sub { display:none; }
+    .head-btns { margin-left:auto; gap:5px; }
+    .ghost-btn { padding:5px 8px; font-size:12px; }
+    .mute-btn span { display:none; }
+    .char-card .cmeta { display:none; }
+    .sel-head { padding-top:6px; }
+    .sel-panel { padding:8px; gap:6px; }
+    .team-row input { min-height:34px; }
+    .char-grid { gap:7px; }
+    .sel-foot { padding-top:4px; padding-bottom:calc(8px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+    #startBtn { padding:9px 44px; font-size:19px; }
+    .dresser { gap:5px; }
+    .dress-btn { font-size:11.5px; min-height:32px; padding:3px 1px; border-radius:10px; }
+    .char-card .art { width:clamp(32px,4.8vh,48px); height:clamp(32px,4.8vh,48px); }
+    .guard-btn { width:88px; height:88px; font-size:21px; top:104px; left:6px; }
+    .coll-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .badge-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .card-pill { font-size:11px; padding:2px 8px; }
+  }
+  @media (max-height: 560px) {
+    .dress-btn { min-height:30px; font-size:11.5px; padding:2px 1px; }
+    .char-card .art { width:clamp(24px,6.8vh,38px); height:clamp(24px,6.8vh,38px); }
+    .guard-btn { width:78px; height:78px; font-size:19px; top:92px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .guard-btn, .fighter.guarding .art, .sci-pop, .badge-pop { animation:none !important; }
+  }
+
 </style>
 </head>
 <body>
@@ -1279,9 +1400,10 @@
   <div class="sel-head">
     <div>
       <h1>大地的奧秘 <span class="pk">雙人 PK</span> 闖關</h1>
-      <div class="sub">岩石・礦物・河流 — 答題、操作挑戰、神秘寶箱、逆轉絕招、角色進化、天氣變化與召喚獸，角色還會溫和互嗆，解開 10 道關卡打開大地之門！</div>
+      <div class="sub">岩石・礦物・河流 — 答題、格擋大攻擊、收集大地科學卡與徽章、幫角色換造型，解開 10 道關卡打開大地之門！</div>
     </div>
     <div class="head-btns">
+      <button class="ghost-btn" id="collectionBtn" type="button">卡片徽章</button>
       <button class="ghost-btn" id="rulesBtn" type="button">玩法</button>
       <button class="ghost-btn mute-btn" type="button" aria-label="音效開關"></button>
     </div>
@@ -1294,6 +1416,7 @@
         <input id="nameA" maxlength="6" value="藍隊" autocomplete="off">
       </div>
       <div class="char-grid" id="charGridA"></div>
+      <div class="dresser" id="dresserA" aria-label="藍隊角色造型"></div>
     </div>
     <div class="sel-panel" data-team="B">
       <div class="team-row">
@@ -1302,6 +1425,7 @@
         <input id="nameB" maxlength="6" value="紅隊" autocomplete="off">
       </div>
       <div class="char-grid" id="charGridB"></div>
+      <div class="dresser" id="dresserB" aria-label="紅隊角色造型"></div>
     </div>
   </div>
   <div class="sel-foot">
@@ -1368,6 +1492,20 @@
   <div class="mini-result hidden" id="miniResult"></div>
 </div>
 
+
+<!-- ===== SCIENCE CARDS & BADGES ===== -->
+<div class="overlay hidden" id="collectionOverlay">
+  <div class="card collection-card">
+    <h2>大地科學卡・成就徽章牆</h2>
+    <div class="coll-summary" id="collSummary"></div>
+    <div class="coll-sec-title">科學卡圖鑑（答對題目掉落，集滿一套有獎勵）</div>
+    <div class="coll-grid" id="collGrid"></div>
+    <div class="coll-sec-title">成就徽章</div>
+    <div class="badge-grid" id="badgeGrid"></div>
+    <div class="card-btns" style="margin-top:16px"><button class="primary-btn" id="collectionClose" type="button">關閉</button></div>
+  </div>
+</div>
+
 <!-- ===== RULES ===== -->
 <div class="overlay hidden" id="rulesOverlay">
   <div class="card">
@@ -1393,6 +1531,10 @@
       <li><b>角色養成：</b>贏的一方角色得 60 經驗值、輸的也有 20。角色升級絕招傷害變高，<b>Lv3 解鎖強化絕招</b>。六位角色一開始<b>全部開放</b>，不用解鎖。養成進度會<b>保存在這台裝置的瀏覽器裡</b>，連續再玩、重新選角、重新整理頁面都不會消失（換裝置或清除瀏覽資料才會重置），和電與磁 PK 版一樣。</li>
       <li><b>溫和互嗆＋勝利舞：</b>角色會用大地科學梗互相打氣嗆聲，像「我比花崗岩還硬！」「河流要把你沖到下游了！」答錯時對方會說「地震了嗎？站穩再答！」進化、召喚、逆轉、絕招也都有台詞，台詞泡泡只出現在該邊的專屬位置、<b>不會擋住題目</b>。贏的角色會<b>跳勝利舞、放煙火</b>，輸的角色會說「下次我會贏回來！」</li>
       <li><b>天氣系統：</b>兩邊<b>同一種天氣、一起受影響</b>，每過 <b>3 關（兩隊合計）</b>換一次天氣，頂欄會顯示目前天氣和效果，背景和音效也會跟著變。<b>晴天</b>雙方每 5 秒回復 2 HP；<b>下雨</b>河流攻擊變強（河流精靈普攻與絕招 +4 傷害、河流巨鱷召喚 +6）；<b>打雷</b>每 8 秒雷擊雙方各 -3 HP（至少保留 1 HP，不會被雷打到輸）；<b>沙塵暴</b>答題時間縮短——平常答題不限時，沙塵暴時<b>每題限時 12 秒</b>（頂欄顯示各自的倒數，答對或換新題就重新計時），時間到還沒答完，沙塵會吹亂該邊選項位置重新洗牌並重新計時，不扣血；選項一樣看得清楚、點得到；<b>大雪</b>冰凍時間 +2 秒（冰凍道具 6 秒、河流與冰河絕招和寶箱凍結 5 秒），被凍住時解凍更慢。操作小遊戲進行時天氣效果暫停。</li>
+      <li><b>閃避格擋：</b>絕招、召喚獸、逆轉絕招等<b>大攻擊</b>飛過來時，被攻擊那一邊會跳出藍色<b>「格擋！」</b>按鈕，趕快點下去減傷：越接近打中才點，格擋越強；<b>最後一瞬間點中是「完美格擋」</b>，完全不受傷，還把一半傷害<b>反彈</b>回去！有護盾時護盾會自動擋下，不用格擋；被冰凍時不能格擋。</li>
+      <li><b>大地科學卡：</b>答對選擇題／圖片題會掉落一張<b>大地科學卡</b>（花崗岩、化石、河流、火山……共 12 張，分岩石、河流、大地三套），卡片上有小知識。同一場<b>集滿一套</b>獎勵 +60 分並回復 12 HP；重複卡換 +15 分。收集進度會<b>保存在這台裝置</b>，選角畫面點「卡片徽章」看圖鑑。</li>
+      <li><b>成就徽章：</b>格擋、完美反彈、集卡、連擊、召喚、逆轉、獲勝、換造型都能解鎖徽章，徽章牆同樣保存在這台裝置，跨場累積。</li>
+      <li><b>自訂造型：</b>選角時點角色下方<b>帽子／披風／顏色／配件</b>按鈕幫兩隊角色換裝（探險帽、水晶冠、樹葉帽、礦工帽、彩色披風、墨鏡、蝴蝶結、圍巾……），戰鬥中和勝利畫面都會穿著，造型會保存在這台裝置。</li>
       <li>10 關全過後，把解鎖的 10 個字<b>依正確順序</b>點出來開門；先開門或先把對手打到 0 HP 的隊伍獲勝！</li>
     </ul>
     <div class="card-btns"><button class="primary-btn" id="rulesClose" type="button">知道了</button></div>
@@ -2893,6 +3035,7 @@ var MAX_HP = 180;
 var WRONG_DMG = 10, LOCK_MS = 3000, MAX_WRONG = 2; /* wrong: -10 HP + 3s answer lock, max 2 tries per question */
 var state = {
   selection:{ A:null, B:null },
+  outfits:{ A:{hat:"none",cape:"none",color:"none",acc:"none"}, B:{hat:"none",cape:"none",color:"none",acc:"none"} },
   players:{}, questions:[], picQuestions:[], picLevels:{}, matchSets:[], itemRewards:[],
   startedAt:0, elapsedMs:0, timerId:null, gameOver:false, locked:true, token:0,
   winInfo:null, slotSpun:false, recentKeys:{}, usedKeys:{},
@@ -2954,6 +3097,382 @@ function levelType(idx){
 }
 var MCQ_LEVELS = [0,1,3,4,6,7,9];
 
+
+/* ================= GUARD / SCIENCE CARDS / BADGES / OUTFITS =================
+   Guard: big attacks (ult / summon / reversal / 20+ damage) telegraph
+   a 格擋 button on the defender's half only; pressing late-but-in-time
+   is a perfect guard that reflects half the damage.
+   Science cards: correct MCQ/picture answers drop one of 12 earth
+   science cards (3 sets of 4); the collection, badges and outfits
+   persist in this browser (localStorage), like character XP. */
+var OUTFIT_CATS = [
+  { key:"hat", label:"帽子", options:[
+    { id:"none", name:"無帽" }, { id:"cap", name:"探險帽" }, { id:"crown", name:"水晶冠" },
+    { id:"leaf", name:"樹葉帽" }, { id:"helmet", name:"礦工帽" } ] },
+  { key:"cape", label:"披風", options:[
+    { id:"none", name:"無披風" }, { id:"red", name:"緋紅", color:"#d63a2e" },
+    { id:"blue", name:"海藍", color:"#1e7fc4" }, { id:"purple", name:"紫晶", color:"#7a4ab0" },
+    { id:"green", name:"翡翠", color:"#2e9e5b" } ] },
+  { key:"color", label:"顏色", options:[
+    { id:"none", name:"原色", filter:"" },
+    { id:"sunset", name:"夕陽橘", filter:"hue-rotate(-22deg) saturate(1.55)" },
+    { id:"ocean", name:"海洋藍", filter:"hue-rotate(38deg) saturate(1.3)" },
+    { id:"grape", name:"葡萄紫", filter:"hue-rotate(72deg) saturate(1.25)" },
+    { id:"mint", name:"薄荷綠", filter:"hue-rotate(98deg) saturate(1.2)" },
+    { id:"sakura", name:"櫻花粉", filter:"hue-rotate(-58deg) saturate(1.45)" } ] },
+  { key:"acc", label:"配件", options:[
+    { id:"none", name:"無配件" }, { id:"glasses", name:"墨鏡" },
+    { id:"bow", name:"蝴蝶結" }, { id:"scarf", name:"圍巾" } ] }
+];
+function outfitOption(catKey, id){
+  for (var i=0;i<OUTFIT_CATS.length;i++) if (OUTFIT_CATS[i].key === catKey){
+    var opts = OUTFIT_CATS[i].options;
+    for (var j=0;j<opts.length;j++) if (opts[j].id === id) return opts[j];
+    return opts[0];
+  }
+  return { id:"none", name:"無" };
+}
+function hatSVG(id){
+  if (id === "cap") return '<svg viewBox="0 0 100 56" aria-hidden="true"><path d="M22 40 a28 24 0 0 1 56 0Z" fill="#c98f3a" stroke="#8a5a10" stroke-width="3"/><ellipse cx="50" cy="42" rx="48" ry="9" fill="#a8742a" stroke="#8a5a10" stroke-width="3"/><path d="M22 36 h56" stroke="#7a4a05" stroke-width="6"/></svg>';
+  if (id === "crown") return '<svg viewBox="0 0 100 56" aria-hidden="true"><path d="M14 48 L10 14 L32 32 L50 6 L68 32 L90 14 L86 48Z" fill="#ffd166" stroke="#b96f12" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="38" r="6" fill="#ff5d7a"/><circle cx="28" cy="40" r="4.5" fill="#4fc3e8"/><circle cx="72" cy="40" r="4.5" fill="#8bf0a4"/></svg>';
+  if (id === "leaf") return '<svg viewBox="0 0 100 56" aria-hidden="true"><path d="M50 50 C20 46 8 26 12 6 C34 10 48 26 50 50Z" fill="#57a84f" stroke="#2e6b28" stroke-width="3"/><path d="M50 50 C80 46 92 26 88 6 C66 10 52 26 50 50Z" fill="#7fc46a" stroke="#2e6b28" stroke-width="3"/><path d="M50 50 C44 30 46 14 50 2 C56 14 57 32 50 50Z" fill="#a8d88a" stroke="#2e6b28" stroke-width="3"/></svg>';
+  if (id === "helmet") return '<svg viewBox="0 0 100 56" aria-hidden="true"><path d="M18 44 a32 28 0 0 1 64 0Z" fill="#ffb340" stroke="#b96f12" stroke-width="3"/><rect x="8" y="42" width="84" height="9" rx="4.5" fill="#f28c28" stroke="#b96f12" stroke-width="3"/><circle cx="50" cy="26" r="10" fill="#fff3d0" stroke="#8a5a10" stroke-width="3"/><circle cx="50" cy="26" r="4.5" fill="#ffd166"/></svg>';
+  return "";
+}
+function accSVG(id){
+  if (id === "glasses") return '<svg viewBox="0 0 100 34" aria-hidden="true"><path d="M2 8 L20 12 M98 8 L80 12" stroke="#26303a" stroke-width="5" stroke-linecap="round"/><rect x="16" y="8" width="28" height="20" rx="7" fill="#26303a"/><rect x="56" y="8" width="28" height="20" rx="7" fill="#26303a"/><path d="M44 14 q6-4 12 0" stroke="#26303a" stroke-width="5" fill="none"/><path d="M22 12 l8 10 M62 12 l8 10" stroke="#aee6ff" stroke-width="3.4" stroke-linecap="round"/></svg>';
+  if (id === "bow") return '<svg viewBox="0 0 100 62" aria-hidden="true"><path d="M50 31 L12 8 q-8 23 0 46Z" fill="#ff7aa8" stroke="#c23a6b" stroke-width="3" stroke-linejoin="round"/><path d="M50 31 L88 8 q8 23 0 46Z" fill="#ff9abe" stroke="#c23a6b" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="31" r="10" fill="#ff5d8a" stroke="#c23a6b" stroke-width="3"/></svg>';
+  if (id === "scarf") return '<svg viewBox="0 0 100 44" aria-hidden="true"><path d="M8 14 q42 18 84 0 l-4 15 q-38 14-76 0Z" fill="#e05252" stroke="#a02a2a" stroke-width="3" stroke-linejoin="round"/><path d="M70 24 l6 18 h-16 l-2-15Z" fill="#c23a3a" stroke="#a02a2a" stroke-width="3" stroke-linejoin="round"/><path d="M16 17 q34 13 68 0" stroke="#ffd166" stroke-width="4" fill="none"/></svg>';
+  return "";
+}
+function dressedCharSVG(charId, outfit){
+  var o = outfit || { hat:"none", cape:"none", color:"none", acc:"none" };
+  var cape = outfitOption("cape", o.cape);
+  var tint = outfitOption("color", o.color).filter || "";
+  var html = '<span class="dressed">';
+  if (cape.color) html += '<span class="cape" style="background:linear-gradient(180deg,' + cape.color + ',' + cape.color + 'cc)"></span>';
+  html += '<span class="d-body"' + (tint ? ' style="filter:' + tint + '"' : '') + '>' + charSVG(charId) + '</span>';
+  if (o.hat && o.hat !== "none") html += '<span class="d-hat">' + hatSVG(o.hat) + '</span>';
+  if (o.acc && o.acc !== "none") html += '<span class="d-acc acc-' + o.acc + '">' + accSVG(o.acc) + '</span>';
+  return html + '</span>';
+}
+function renderDresser(team){
+  var box = $("dresser" + team);
+  if (!box) return;
+  var o = state.outfits[team];
+  box.innerHTML = OUTFIT_CATS.map(function(cat){
+    var opt = outfitOption(cat.key, o[cat.key]);
+    return '<button type="button" class="dress-btn" data-dress="' + cat.key + '" data-team="' + team
+      + '" aria-label="' + (team === "A" ? "藍隊" : "紅隊") + cat.label + '：' + opt.name + '，點一下換下一個">'
+      + cat.label + ' <b>' + opt.name + '</b></button>';
+  }).join("");
+}
+function cycleOutfit(team, catKey){
+  ensureAudio();
+  var cat = null;
+  OUTFIT_CATS.forEach(function(c){ if (c.key === catKey) cat = c; });
+  if (!cat) return;
+  var o = state.outfits[team];
+  var idx = 0;
+  cat.options.forEach(function(opt, i){ if (opt.id === o[catKey]) idx = i; });
+  o[catKey] = cat.options[(idx + 1) % cat.options.length].id;
+  meta.outfitChanges++;
+  saveMeta();
+  SFX.pick(team);
+  renderDresser(team);
+  renderCharGrid(team); /* dressed preview, selection kept */
+  if (o.hat !== "none" && o.cape !== "none" && o.acc !== "none") awardBadge("dresser", null);
+}
+
+var SCI_SETS = [
+  { id:"rock", name:"岩石套" }, { id:"river", name:"河流套" }, { id:"earth", name:"大地套" }
+];
+var SCI_CARDS = [
+  { id:"granite", set:"rock", name:"花崗岩", color:"#c9a8ae", fact:"岩漿在地下慢慢冷卻，礦物顆粒看得見。" },
+  { id:"basalt", set:"rock", name:"玄武岩", color:"#5d6b7a", fact:"熔岩快速冷卻，常形成六角形柱狀節理。" },
+  { id:"marble", set:"rock", name:"大理岩", color:"#e8e2d4", fact:"石灰岩受高溫高壓變質而成。" },
+  { id:"sandstone", set:"rock", name:"砂岩", color:"#e0b878", fact:"沙子一層層堆積壓緊的沉積岩。" },
+  { id:"rivercard", set:"river", name:"河流", color:"#4fc3e8", fact:"上游侵蝕、中游搬運、下游堆積。" },
+  { id:"waterfall", set:"river", name:"瀑布", color:"#8fe0ff", fact:"流水侵蝕軟硬不同的岩層形成落差。" },
+  { id:"delta", set:"river", name:"三角洲", color:"#7fc46a", fact:"河口流速變慢，泥沙堆積成扇形土地。" },
+  { id:"gorge", set:"river", name:"峽谷", color:"#c98f3a", fact:"流水長期向下侵蝕，切出深深的 V 形谷。" },
+  { id:"volcanocard", set:"earth", name:"火山", color:"#f07f3c", fact:"岩漿噴出地表叫熔岩，冷卻成火成岩。" },
+  { id:"fossilcard", set:"earth", name:"化石", color:"#e8d9ae", fact:"古生物遺骸被沉積物掩埋，慢慢變成石頭。" },
+  { id:"quartz", set:"earth", name:"石英", color:"#c9a8ec", fact:"硬度 7 的礦物，能刻劃玻璃。" },
+  { id:"hotspring", set:"earth", name:"溫泉", color:"#7fd4c8", fact:"地下水被地熱加熱，湧出地表形成溫泉。" }
+];
+function sciCardById(id){
+  for (var i=0;i<SCI_CARDS.length;i++) if (SCI_CARDS[i].id === id) return SCI_CARDS[i];
+  return SCI_CARDS[0];
+}
+function sciSetName(setId){
+  for (var i=0;i<SCI_SETS.length;i++) if (SCI_SETS[i].id === setId) return SCI_SETS[i].name;
+  return "";
+}
+function cardSVG(card){
+  var c = card.color;
+  var inner = "";
+  if (card.id === "granite") inner = '<path d="M18 82 L26 34 L52 18 L84 30 L90 82Z" fill="' + c + '" stroke="#7d5f66" stroke-width="4" stroke-linejoin="round"/><circle cx="40" cy="44" r="4" fill="#3a3236"/><circle cx="62" cy="38" r="3.4" fill="#fff"/><circle cx="72" cy="60" r="4" fill="#e8a8b4"/><circle cx="44" cy="68" r="3.4" fill="#fff"/><circle cx="58" cy="56" r="3" fill="#3a3236"/>';
+  else if (card.id === "basalt") inner = '<path d="M28 88 L28 30 L42 20 L54 30 L54 88Z M54 88 L54 30 L68 20 L80 30 L80 88Z" fill="' + c + '" stroke="#26303c" stroke-width="4" stroke-linejoin="round"/><path d="M36 46 l6 8 M66 52 l-6 8" stroke="#ffb340" stroke-width="3.4" stroke-linecap="round"/>';
+  else if (card.id === "marble") inner = '<rect x="20" y="24" width="68" height="58" rx="10" fill="' + c + '" stroke="#b8ac94" stroke-width="4"/><path d="M26 40 q22-12 34 2 q14 14 28 4 M26 66 q20 10 34-2 q14-12 28-4" stroke="#9ab0c4" stroke-width="4" fill="none" stroke-linecap="round"/>';
+  else if (card.id === "sandstone") inner = '<path d="M16 84 L24 30 L84 30 L92 84Z" fill="' + c + '" stroke="#a8742a" stroke-width="4" stroke-linejoin="round"/><path d="M20 48 h68 M18 66 h72" stroke="#b96f12" stroke-width="5"/>';
+  else if (card.id === "rivercard") inner = '<path d="M14 84 C34 60 26 46 46 34 C64 24 62 14 88 12 L94 30 C72 34 72 44 56 56 C40 68 44 78 30 92Z" fill="' + c + '" stroke="#14608f" stroke-width="4" stroke-linejoin="round"/><path d="M30 78 q12-16 26-26" stroke="#d8f4ff" stroke-width="5" fill="none" stroke-linecap="round"/>';
+  else if (card.id === "waterfall") inner = '<path d="M14 26 h34 v58 H14Z M62 26 h32 v58 H62Z" fill="#8a7a68" stroke="#5c4a34" stroke-width="4"/><path d="M48 22 h14 v52 q-7 8-14 0Z" fill="' + c + '"/><path d="M52 28 v40 M58 28 v40" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="55" cy="86" rx="30" ry="8" fill="#4fc3e8"/>';
+  else if (card.id === "delta") inner = '<path d="M54 14 L94 86 L14 86Z" fill="' + c + '" stroke="#2e6b28" stroke-width="4" stroke-linejoin="round"/><path d="M54 14 L54 86 M54 40 L30 86 M54 40 L78 86" stroke="#4fc3e8" stroke-width="5" fill="none"/>';
+  else if (card.id === "gorge") inner = '<path d="M12 16 L44 16 L54 88 L64 16 L96 16 L96 92 L12 92Z" fill="' + c + '" stroke="#8a5a10" stroke-width="4" stroke-linejoin="round"/><path d="M44 16 L54 88 L64 16" fill="none" stroke="#4fc3e8" stroke-width="5"/>';
+  else if (card.id === "volcanocard") inner = '<path d="M36 30 L72 30 L94 88 L14 88Z" fill="#7a4a2e" stroke="#452a17" stroke-width="4" stroke-linejoin="round"/><ellipse cx="54" cy="30" rx="18" ry="6" fill="#ff7a2e"/><path d="M46 34 q2 18-3 28 M64 34 q4 20 0 34" stroke="#ff8a3c" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="54" cy="14" r="8" fill="#cfd6dc"/>';
+  else if (card.id === "fossilcard") inner = '<circle cx="54" cy="54" r="38" fill="' + c + '" stroke="#b08d45" stroke-width="4"/><path d="M54 34 a20 20 0 1 1-20 20 a13 13 0 1 0 13-13 a7 7 0 1 1-7 7" fill="none" stroke="#a67c3a" stroke-width="5" stroke-linecap="round"/>';
+  else if (card.id === "quartz") inner = '<path d="M38 88 L34 40 L54 12 L74 40 L70 88Z" fill="' + c + '" stroke="#7a4ab0" stroke-width="4" stroke-linejoin="round"/><path d="M54 12 L54 88 M34 40 L74 40" stroke="#efe4ff" stroke-width="4"/><path d="M22 26 l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" fill="#ffd166"/>';
+  else inner = '<ellipse cx="54" cy="78" rx="38" ry="14" fill="' + c + '" stroke="#2e7d74" stroke-width="4"/><path d="M36 62 q-8-12 0-22 q8-10 0-20 M56 62 q-8-12 0-22 q8-10 0-20 M76 62 q-8-12 0-22" stroke="#a8e0d8" stroke-width="5" fill="none" stroke-linecap="round"/>';
+  return '<svg viewBox="0 0 108 108" aria-hidden="true">' + inner + '</svg>';
+}
+
+var BADGES = [
+  { id:"first-card", name:"初次收藏", desc:"收集到第一張大地科學卡" },
+  { id:"set-rock", name:"岩石收藏家", desc:"集滿岩石套科學卡" },
+  { id:"set-river", name:"河流探險家", desc:"集滿河流套科學卡" },
+  { id:"set-earth", name:"大地守護者", desc:"集滿大地套科學卡" },
+  { id:"all-cards", name:"大地圖鑑大師", desc:"集滿全部 12 張科學卡" },
+  { id:"guard-first", name:"格擋新星", desc:"成功格擋一次大攻擊" },
+  { id:"guard-perfect", name:"完美反彈", desc:"完美格擋並反彈傷害" },
+  { id:"guard-10", name:"格擋高手", desc:"累計成功格擋 10 次" },
+  { id:"streak5", name:"連擊之星", desc:"一場連續答對 5 題" },
+  { id:"summoner", name:"召喚師", desc:"召喚一次大地召喚獸" },
+  { id:"reversal", name:"逆轉英雄", desc:"放出一次逆轉絕招" },
+  { id:"dresser", name:"造型設計師", desc:"幫角色配齊帽子、披風與配件" },
+  { id:"winner", name:"大地冠軍", desc:"贏得一場 PK" },
+  { id:"wins5", name:"五勝王者", desc:"累計贏得 5 場 PK" }
+];
+function medalSVG(earned){
+  var fill = earned ? "#ffd166" : "#c9c2b4", edge = earned ? "#b96f12" : "#8a8474";
+  return '<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M28 6 L40 30 L52 6 L64 12 L48 40 L32 40 L16 12Z" fill="#e05252"/><circle cx="40" cy="54" r="21" fill="' + fill + '" stroke="' + edge + '" stroke-width="4"/><path d="M40 40 l4.4 9 9.6 1.2-7 6.6 1.8 9.4L40 61.4l-8.8 4.8L33 56.8l-7-6.6 9.6-1.2Z" fill="#fff3d0" stroke="' + edge + '" stroke-width="2" stroke-linejoin="round"/></svg>';
+}
+
+var META_KEY = "da-di-pk-collection-v1";
+var meta = { cards:{}, badges:{}, guards:0, perfectGuards:0, summons:0, reversals:0, outfitChanges:0 };
+function saveMeta(){
+  try {
+    localStorage.setItem(META_KEY, JSON.stringify({
+      cards:meta.cards, badges:meta.badges, guards:meta.guards,
+      perfectGuards:meta.perfectGuards, summons:meta.summons,
+      reversals:meta.reversals, outfitChanges:meta.outfitChanges,
+      outfits:state.outfits
+    }));
+  } catch(e){}
+}
+function loadMeta(){
+  try {
+    var raw = localStorage.getItem(META_KEY);
+    if (!raw) return;
+    var data = JSON.parse(raw);
+    if (!data || typeof data !== "object") return;
+    SCI_CARDS.forEach(function(c){ if (data.cards && data.cards[c.id]) meta.cards[c.id] = true; });
+    BADGES.forEach(function(b){ if (data.badges && data.badges[b.id]) meta.badges[b.id] = true; });
+    ["guards","perfectGuards","summons","reversals","outfitChanges"].forEach(function(k){
+      var v = Math.floor(Number(data[k]));
+      if (isFinite(v) && v > 0) meta[k] = Math.min(v, 99999);
+    });
+    ["A","B"].forEach(function(team){
+      var saved = data.outfits && data.outfits[team];
+      if (!saved) return;
+      OUTFIT_CATS.forEach(function(cat){
+        state.outfits[team][cat.key] = outfitOption(cat.key, saved[cat.key]).id;
+      });
+    });
+  } catch(e){}
+}
+function metaCardCount(){
+  return SCI_CARDS.filter(function(c){ return meta.cards[c.id]; }).length;
+}
+function awardBadge(id, p){
+  if (meta.badges[id]) return;
+  var badge = null;
+  BADGES.forEach(function(b){ if (b.id === id) badge = b; });
+  if (!badge) return;
+  meta.badges[id] = true;
+  saveMeta();
+  SFX.prize(p || null);
+  var old = document.querySelector(".badge-pop");
+  if (old) old.remove();
+  var pop = document.createElement("div");
+  pop.className = "badge-pop";
+  pop.innerHTML = "解鎖成就徽章：" + badge.name + "<small>" + badge.desc + "</small>";
+  document.body.appendChild(pop);
+  setTimeout(function(){ if (pop.parentNode) pop.remove(); }, 2650);
+}
+function renderCardPill(p){
+  var pill = el(p, "cardpill");
+  if (pill) pill.textContent = "科學卡 " + metaCardCount() + "/12・本場 " + (p.cardCount || 0);
+}
+function dropScienceCard(p){
+  if (state.gameOver) return;
+  var unowned = SCI_CARDS.filter(function(c){ return !meta.cards[c.id]; });
+  var card = (unowned.length && Math.random() < 0.78)
+    ? unowned[Math.floor(Math.random() * unowned.length)]
+    : SCI_CARDS[Math.floor(Math.random() * SCI_CARDS.length)];
+  var isNew = !meta.cards[card.id];
+  if (isNew) meta.cards[card.id] = true;
+  p.cardsGot[card.id] = true;
+  p.cardCount++;
+  var setReward = null;
+  SCI_SETS.forEach(function(set){
+    var inSet = SCI_CARDS.filter(function(c){ return c.set === set.id; });
+    var gotThisGame = inSet.every(function(c){ return p.cardsGot[c.id]; });
+    if (gotThisGame && !p.setsDone[set.id]){
+      p.setsDone[set.id] = true;
+      setReward = set;
+    }
+    if (inSet.every(function(c){ return meta.cards[c.id]; })) awardBadge("set-" + set.id, p);
+  });
+  if (isNew) awardBadge("first-card", p);
+  if (metaCardCount() >= SCI_CARDS.length) awardBadge("all-cards", p);
+  var note;
+  if (setReward){
+    addScore(p, 60);
+    p.hp = Math.min(MAX_HP, p.hp + 12);
+    note = "集滿" + setReward.name + "！+60 分・回復 12 HP";
+    setTimeout(function(){ if (!state.gameOver) SFX.prize(p); }, 300);
+  } else if (isNew){
+    note = "新卡片！圖鑑 " + metaCardCount() + "/12";
+  } else {
+    addScore(p, 15);
+    note = "重複卡，換 +15 分";
+  }
+  saveMeta();
+  SFX.drawCard(p);
+  var pop = document.createElement("div");
+  pop.className = "sci-pop";
+  pop.innerHTML = '<span class="sp-art">' + cardSVG(card) + '</span><span>'
+    + '<span class="sp-name">科學卡・' + card.name + '</span>'
+    + '<div class="sp-fact">' + card.fact + '</div>'
+    + '<div class="sp-fact">' + note + '</div></span>';
+  $("panel" + p.team).appendChild(pop);
+  setTimeout(function(){ if (pop.parentNode) pop.remove(); }, 1750);
+  renderCardPill(p);
+  renderStats(p);
+}
+function renderCollection(){
+  var gotCards = metaCardCount();
+  var gotBadges = BADGES.filter(function(b){ return meta.badges[b.id]; }).length;
+  $("collSummary").textContent = "科學卡 " + gotCards + "/12・徽章 " + gotBadges + "/" + BADGES.length
+    + "・累計格擋 " + meta.guards + " 次（完美 " + meta.perfectGuards + " 次）";
+  $("collGrid").innerHTML = SCI_CARDS.map(function(card){
+    var got = !!meta.cards[card.id];
+    return '<div class="coll-item' + (got ? "" : " locked") + '">'
+      + '<div class="ci-art">' + cardSVG(card) + '</div>'
+      + '<div class="ci-name">' + (got ? card.name : "？？？") + '</div>'
+      + '<div class="ci-set">' + sciSetName(card.set) + '</div>'
+      + '<div class="ci-fact">' + (got ? card.fact : "答對題目有機會掉落") + '</div></div>';
+  }).join("");
+  $("badgeGrid").innerHTML = BADGES.map(function(badge){
+    var got = !!meta.badges[badge.id];
+    return '<div class="badge-item' + (got ? "" : " locked") + '">'
+      + '<div class="bi-medal">' + medalSVG(got) + '</div>'
+      + '<div class="bi-name">' + badge.name + '</div>'
+      + '<div class="bi-desc">' + badge.desc + (got ? "・已解鎖" : "") + '</div></div>';
+  }).join("");
+}
+
+/* ---- guard / block ---- */
+function openGuard(att, def, dmg, label, delayMs){
+  if (state.gameOver || state.mini.active || def.shield || def.hp <= 0) return null;
+  if (Date.now() < def.frozenUntil) return null; /* frozen: cannot guard */
+  if (typeof isCovered === "function" && isCovered(def)) return null;
+  if (def.guard) return def.guard;
+  var guard = {
+    att:att, dmg:dmg, label:label, openedAt:Date.now(),
+    impactAt:Date.now() + delayMs, quality:null, pressed:false
+  };
+  def.guard = guard;
+  var btn = el(def, "guardbtn");
+  if (btn){
+    el(def, "guardsub").textContent = label + " " + dmg + " 傷害來了！";
+    btn.classList.add("on");
+    var bar = btn.querySelector(".guard-bar i");
+    if (bar){
+      bar.style.transition = "none";
+      bar.style.width = "100%";
+      void bar.offsetWidth;
+      bar.style.transition = "width " + delayMs + "ms linear";
+      bar.style.width = "0%";
+    }
+  }
+  toast(def, "大攻擊來了！點「格擋」減傷，最後一瞬間點是完美反彈！");
+  setTimeout(function(){
+    if (def.guard === guard && !guard.pressed) clearGuard(def);
+  }, delayMs + 120);
+  return guard;
+}
+function clearGuard(p){
+  if (!p) return;
+  p.guard = null;
+  var btn = null;
+  try { btn = el(p, "guardbtn"); } catch(e){}
+  if (btn) btn.classList.remove("on");
+}
+function pressGuard(p){
+  var guard = p.guard;
+  if (!guard || guard.pressed || state.gameOver) return;
+  guard.pressed = true;
+  var remain = guard.impactAt - Date.now();
+  guard.quality = remain <= 230 ? "perfect" : (remain <= 560 ? "good" : "early");
+  var btn = el(p, "guardbtn");
+  if (btn) btn.classList.remove("on");
+  var fighter = el(p, "fighter");
+  fighter.classList.remove("guarding"); void fighter.offsetWidth;
+  fighter.classList.add("guarding");
+  setTimeout(function(){ fighter.classList.remove("guarding"); }, 550);
+  SFX.block(p);
+  p.guardsHit++;
+  meta.guards++;
+  if (guard.quality === "perfect"){
+    p.perfectGuards++;
+    meta.perfectGuards++;
+    addScore(p, 30);
+    gainEnergy(p, 10);
+    floatText(p, "完美格擋！", "heal");
+    awardBadge("guard-perfect", p);
+  } else if (guard.quality === "good"){
+    floatText(p, "格擋成功！", "info");
+  } else {
+    floatText(p, "提早格擋", "info");
+  }
+  awardBadge("guard-first", p);
+  if (meta.guards >= 10) awardBadge("guard-10", p);
+  saveMeta();
+  renderStats(p);
+}
+/* Resolve a guard at impact: returns final damage + reflect amount. */
+function consumeGuard(def, dmg){
+  var guard = def.guard;
+  clearGuard(def);
+  if (!guard || !guard.pressed) return { dmg:dmg, perfect:false, reflect:0, quality:null };
+  if (guard.quality === "perfect")
+    return { dmg:0, perfect:true, reflect:Math.ceil(dmg / 2), quality:"perfect" };
+  if (guard.quality === "good")
+    return { dmg:Math.ceil(dmg * 0.4), perfect:false, reflect:0, quality:"good" };
+  return { dmg:Math.ceil(dmg * 0.7), perfect:false, reflect:0, quality:"early" };
+}
+function applyReflect(att, def, amount){
+  if (!amount || amount <= 0 || state.gameOver) return false;
+  if (att.shield){
+    att.shield = false;
+    floatText(att, "護盾擋下反彈！", "info");
+    toast(att, "護盾擋下了完美格擋的反彈傷害");
+    renderStats(att);
+    return false;
+  }
+  att.hp -= amount;
+  fighterAnim(att, "hit");
+  impactFX(att, def, false, amount, false);
+  floatText(att, "反彈 -" + amount, "dmg-big");
+  toast(att, def.name + " 完美格擋，反彈 " + amount + " 傷害！");
+  toast(def, "完美格擋！反彈 " + amount + " 傷害給對手");
+  renderStats(att); renderStats(def);
+  if (att.hp <= 0){ att.hp = 0; renderStats(att); win(def, "ko"); return true; }
+  return false;
+}
+
 /* ================= SELECT SCREEN ================= */
 function renderCharGrid(team){
   var grid = $("charGrid"+team);
@@ -2966,7 +3485,7 @@ function renderCharGrid(team){
     var ultNow = c.ultDmg + (lv-1)*3;
     var ultText = c.ultName + " " + ultNow + " 傷害" + (lv>=3 ? "・強化" : "");
     return '<button type="button" class="char-card'+(picked?" picked":"")+'" data-team="'+team+'" data-char="'+c.id+'" aria-pressed="'+(picked?"true":"false")+'">'
-      + '<span class="art">'+charSVG(c.id)+'</span>'
+      + '<span class="art">'+dressedCharSVG(c.id, state.outfits[team])+'</span>'
       + '<span class="cinfo"><span class="cname">'+c.name+'</span>'
       + '<span class="cmeta"><span class="clv">Lv'+lv+'</span>・<span class="catk-label">攻擊：</span>'+c.atk+'</span>'
       + '<div class="cult">'+ultText+'</div>'
@@ -3012,7 +3531,8 @@ function newPlayer(team, name, charId){
     evo:0, evoStreak:0, evoMax:0, reversalUsed:false, reversalAnnounced:false, chestOpened:0,
     items:{ freeze:0, shield:0, double:0, peek:0 },
     stageData:null, locked:false, pwIndex:0, finished:false,
-    wrongAttempts:0, answerLockedUntil:0, lockTimer:null, pendingReplace:false, stealPending:false, stageGen:0
+    wrongAttempts:0, answerLockedUntil:0, lockTimer:null, pendingReplace:false, stealPending:false, stageGen:0,
+    cardsGot:{}, cardCount:0, setsDone:{}, guard:null, guardsHit:0, perfectGuards:0, outfit:null
   };
 }
 function opponent(p){ return state.players[p.team==="A" ? "B" : "A"]; }
@@ -3050,17 +3570,19 @@ function panelHTML(p){
   + '<div class="play-area">'
   +   '<div class="arena">'
   +     '<div class="fighter bob" data-el="fighter"><span class="evo-aura"></span><span class="flame-ring"></span><span class="shield-ring"></span><span class="evo-badge" data-el="evobadge"></span><span class="streak-badge" data-el="streak"></span>'
-  +       '<div class="art">'+charSVG(p.charId)+'</div>'
+  +       '<div class="art">'+dressedCharSVG(p.charId, p.outfit)+'</div>'
   +       '<div class="buff-row" data-el="buffs"></div>'
   +     '</div>'
   +     '<div class="bubble" data-el="bubble"></div>'
   +   '</div>'
   +   '<div class="banter-row"><div class="banter-bubble from-'+p.team+'" data-el="banter" aria-live="polite">'
   +     '<span class="banter-who" data-el="banterWho">'+c.name+'</span>'
-  +     '<span class="banter-text" data-el="banterText">'+greetingLine(p.charId)+'</span></div></div>'
+  +     '<span class="banter-text" data-el="banterText">'+greetingLine(p.charId)+'</span></div>'
+  +   '<span class="card-pill" data-el="cardpill" title="大地科學卡收集進度">科學卡 0/12</span></div>'
   +   '<div class="stage" data-el="stage"></div>'
   +   '<div class="toast" data-el="toast"></div>'
   +   '<div class="freeze-overlay" data-el="freeze">'+icon("snow")+'<div class="fz-t">被凍住了！</div><div class="fz-s" data-el="freezeSec">4</div></div>'
+  +   '<button type="button" class="guard-btn" data-action="guard" data-el="guardbtn" aria-label="格擋大攻擊：越接近打中才點，減傷越多，完美格擋反彈一半傷害"><span>格擋！</span><small data-el="guardsub">大攻擊來了</small><span class="guard-bar"><i></i></span></button>'
   +   '<div class="lock-overlay" data-el="lock" role="status" aria-live="polite">'+icon("lock")+'<div class="lk-t" data-el="lockTitle">答錯鎖定！</div><div class="lk-s" data-el="lockSec">3</div><div class="lk-sub" data-el="lockSub">對方先答對就搶走攻擊</div></div>'
   + '</div>'
   + '<div class="bottom-bar">'
@@ -3145,10 +3667,14 @@ function initGame(){
   state.itemRewards = [0,1,2,3].map(function(){ return ITEM_KEYS[Math.floor(Math.random()*4)]; });
   var nameA = ($("nameA").value || "藍隊").trim().slice(0,6) || "藍隊";
   var nameB = ($("nameB").value || "紅隊").trim().slice(0,6) || "紅隊";
+  if (state.players.A) clearGuard(state.players.A);
+  if (state.players.B) clearGuard(state.players.B);
   state.players = {
     A: newPlayer("A", nameA, state.selection.A),
     B: newPlayer("B", nameB, state.selection.B)
   };
+  state.players.A.outfit = { hat:state.outfits.A.hat, cape:state.outfits.A.cape, color:state.outfits.A.color, acc:state.outfits.A.acc };
+  state.players.B.outfit = { hat:state.outfits.B.hat, cape:state.outfits.B.cape, color:state.outfits.B.color, acc:state.outfits.B.acc };
   ["A","B"].forEach(function(t){
     var p = state.players[t];
     var panel = $("panel"+t);
@@ -3157,7 +3683,7 @@ function initGame(){
     p.terrainId = null;
     p.items[state.itemRewards[0]]++;
     setupStage(p);
-    renderStats(p); renderItems(p); renderWeather(p, true);
+    renderStats(p); renderItems(p); renderWeather(p, true); renderCardPill(p);
   });
   $("selectScreen").classList.add("hidden");
   $("victoryOverlay").classList.add("hidden");
@@ -3542,7 +4068,7 @@ function projectile(att, def, ult){
 }
 
 /* ================= COMBAT ================= */
-function dealDamage(att, def, base, label, ult){
+function dealDamage(att, def, base, label, ult, onLand){
   if (state.gameOver) return;
   var dmg = base;
   if (state.weather.id === "rain" && att.charId === "river"){
@@ -3551,28 +4077,45 @@ function dealDamage(att, def, base, label, ult){
   }
   var doubled = false;
   if (att.double){ dmg *= 2; att.double = false; doubled = true; }
+  /* big attacks fly slower and can be guarded on the defender's half */
+  var guardable = ult || dmg >= 20;
   fighterAnim(att, ult ? "ult-cast" : "attack");
-  projectile(att, def, ult);
+  projectile(att, def, guardable);
+  if (guardable) openGuard(att, def, dmg, label, 820);
   var token = state.token;
   setTimeout(function(){
     if (token !== state.token || state.gameOver) return;
+    var reflectAmt = 0;
     if (def.shield){
+      clearGuard(def);
       def.shield = false;
       impactFX(def, att, false, dmg, true);
       floatText(def, "護盾擋下！", "info");
       toast(def, "護盾擋下了「" + label + "」");
     } else {
+      var g = guardable ? consumeGuard(def, dmg) : { dmg:dmg, perfect:false, reflect:0, quality:null };
+      var finalDmg = g.dmg;
+      reflectAmt = g.reflect;
       var hpBefore = def.hp;
-      def.hp -= dmg;
-      fighterAnim(def, "hit");
-      impactFX(def, att, ult || dmg >= 20, dmg, false);
+      def.hp -= finalDmg;
+      if (g.perfect){
+        impactFX(def, att, true, dmg, true);
+        floatText(def, "完美格擋！不受傷", "heal");
+        toast(def, "完美格擋「" + label + "」，反彈 " + reflectAmt + " 傷害！");
+      } else {
+        fighterAnim(def, "hit");
+        impactFX(def, att, ult || finalDmg >= 20, finalDmg, false);
+        if (g.quality) toast(def, "格擋減傷：「" + label + "」" + dmg + " → " + finalDmg + " 傷害");
+        floatText(def, "-" + finalDmg + (doubled ? " ×2!" : ""), (ult || finalDmg >= 12) ? "dmg-big" : "dmg");
+        if (onLand && def.hp > 0) onLand();
+      }
       if (hpBefore > 45 && def.hp <= 45 && def.hp > 0) setTimeout(function(){ if (!state.gameOver) SFX.warn(def); }, 350);
-      floatText(def, "-" + dmg + (doubled ? " ×2!" : ""), (ult || dmg >= 12) ? "dmg-big" : "dmg");
       if (ult) floatText(att, label + "！", "info");
     }
     renderStats(att); renderStats(def);
+    if (reflectAmt && applyReflect(att, def, reflectAmt)) return;
     if (def.hp <= 0){ def.hp = 0; renderStats(def); win(att, "ko"); }
-  }, ult ? 820 : 460);
+  }, guardable ? 820 : 460);
 }
 function selfDamage(p, amt, why){
   p.hp -= amt;
@@ -3666,6 +4209,8 @@ function onCorrect(p, baseDmg, scoreGain, energyGain, label, allowCombo){
     renderStats(opponent(p));
   }
   dealDamage(p, opponent(p), baseDmg + comboBonus + evoBonus, label, false);
+  if (allowCombo) dropScienceCard(p); /* 答對掉大地科學卡 */
+  if (p.streak >= 5) awardBadge("streak5", p);
   if (allowCombo) sayBanter(p, p, "correct"); /* evolution line already shown wins via cooldown */
   maybeSteal(p);
   p.drawProgress += (allowCombo ? 1 : 0.25) + ((allowCombo && p.streak >= 3) ? 0.5 : 0);
@@ -4003,9 +4548,10 @@ function useUlt(p){
   screenFlash(true, p);
   setTimeout(function(){ panel.classList.remove("ult-mode"); banner.classList.remove("show"); }, 1250);
   if (p.charId === "river" || p.charId === "glacier"){
-    def.frozenUntil = Math.max(def.frozenUntil, Date.now()) + freezeMs(3000);
-    dealDamage(p, def, dmg, ultLabel, true);
-    setTimeout(tick, 50);
+    dealDamage(p, def, dmg, ultLabel, true, function(){
+      def.frozenUntil = Math.max(def.frozenUntil, Date.now()) + freezeMs(3000);
+      setTimeout(tick, 50);
+    });
   } else if (p.charId === "volcano"){
     p.shield = true;
     dealDamage(p, def, dmg, ultLabel, true);
@@ -4137,6 +4683,7 @@ function castSummon(p, beastId){
   p.summon = 0;
   p.summonCooldownMs = SUMMON_CD_MS;
   p.summonCount++;
+  meta.summons++; saveMeta(); awardBadge("summoner", p);
   state.summonActive = true;
   state.cinematicTeam = p.team;
   fighterAnim(p, "ult-cast");
@@ -4154,6 +4701,7 @@ function castSummon(p, beastId){
     + '</div>';
   var dur = reducedMotion ? 950 : 1750;
   var impactAt = reducedMotion ? 480 : 1050;
+  openGuard(p, def, beast.dmg + ((state.weather.id === "rain" && beast.id === "croc") ? 6 : 0), beast.name, impactAt);
   SFX.summon(p, beast.id, impactAt/1000);
   spawnParticles(ov.clientWidth/2, ov.clientHeight*0.42, beast.color, 36, true, ov);
   renderSummon(p); renderSummon(def);
@@ -4182,7 +4730,9 @@ function applySummonEffect(att, beast){
   var blocked = false;
   var beastDmg = beast.dmg + ((state.weather.id === "rain" && beast.id === "croc") ? 6 : 0); /* 下雨：河流巨鱷 +6 */
   if (beastDmg > beast.dmg) floatText(att, "下雨加成 +6", "info");
+  var reflectAmt = 0;
   if (def.shield){
+    clearGuard(def);
     def.shield = false;
     blocked = true;
     impactFX(def, att, true, beastDmg, true, beast.color);
@@ -4190,10 +4740,22 @@ function applySummonEffect(att, beast){
     toast(def, "護盾擋下了「" + beast.name + "」的" + beast.skill + "！");
     toast(att, "可惜！「" + beast.name + "」被護盾擋下了");
   } else {
-    def.hp -= beastDmg;
-    fighterAnim(def, "hit");
-    impactFX(def, att, true, beastDmg, false, beast.color);
-    floatText(def, "-" + beastDmg, "dmg-big");
+    var g = consumeGuard(def, beastDmg);
+    reflectAmt = g.reflect;
+    if (g.perfect){
+      blocked = true; /* perfect guard: no damage, no side effect, reflect */
+      impactFX(def, att, true, beastDmg, true, beast.color);
+      floatText(def, "完美格擋召喚獸！", "heal");
+      toast(def, "完美格擋「" + beast.name + "」，反彈 " + reflectAmt + " 傷害！");
+      beastDmg = 0;
+    } else {
+      if (g.quality) toast(def, "格擋減傷：召喚獸 " + beastDmg + " → " + g.dmg + " 傷害");
+      beastDmg = g.dmg;
+      def.hp -= beastDmg;
+      fighterAnim(def, "hit");
+      impactFX(def, att, true, beastDmg, false, beast.color);
+      floatText(def, "-" + beastDmg, "dmg-big");
+    }
     floatText(att, beast.skill + "！", "info");
     if (def.hp > 0 && def.hp <= 45) setTimeout(function(){ if (!state.gameOver) SFX.warn(def); }, 350);
   }
@@ -4249,6 +4811,7 @@ function applySummonEffect(att, beast){
     }
   }
   renderStats(att); renderStats(def);
+  if (reflectAmt && applyReflect(att, def, reflectAmt)) return;
   if (def.hp <= 0){ def.hp = 0; renderStats(def); win(att, "ko"); }
 }
 /* lava burn: 4 HP once a second; pauses only in the mini-game or
@@ -4562,6 +5125,7 @@ function useReversal(p){
   ensureAudio();
   var def = opponent(p);
   p.reversalUsed = true;
+  meta.reversals++; saveMeta(); awardBadge("reversal", p);
   closeSummonTray(p);
   if (state.chest && state.chest.team === p.team) removeChest();
   state.reversalActive = true;
@@ -4585,6 +5149,7 @@ function useReversal(p){
   renderStats(p); renderStats(def);
   var token = state.token;
   var dur = reducedMotion ? 1000 : 1950;
+  openGuard(p, def, REVERSAL_DMG, "火山爆發逆轉", reducedMotion ? 500 : 1050);
   summonTimeout(function(){
     if (token !== state.token) return;
     applyReversal(p);
@@ -4610,22 +5175,34 @@ function applyReversal(att){
   var healed = Math.min(REVERSAL_HEAL, MAX_HP - att.hp);
   att.hp += healed;
   floatText(att, "+" + healed + " HP", "heal");
+  var reflectAmt = 0;
   if (def.shield){
+    clearGuard(def);
     def.shield = false;
     impactFX(def, att, true, REVERSAL_DMG, true, "#ff8a3c");
     floatText(def, "護盾擋下逆轉！", "info");
     toast(def, "護盾擋下了火山爆發逆轉的傷害！");
     toast(att, "可惜！逆轉傷害被護盾擋下，但回復了 " + healed + " HP");
   } else {
-    def.hp -= REVERSAL_DMG;
-    fighterAnim(def, "hit");
-    impactFX(def, att, true, REVERSAL_DMG, false, "#ff8a3c");
-    floatText(def, "-" + REVERSAL_DMG, "dmg-big");
+    var g = consumeGuard(def, REVERSAL_DMG);
+    reflectAmt = g.reflect;
+    if (g.perfect){
+      impactFX(def, att, true, REVERSAL_DMG, true, "#ff8a3c");
+      floatText(def, "完美格擋逆轉！", "heal");
+      toast(def, "完美格擋火山爆發逆轉，反彈 " + reflectAmt + " 傷害！");
+    } else {
+      if (g.quality) toast(def, "格擋減傷：逆轉 " + REVERSAL_DMG + " → " + g.dmg + " 傷害");
+      def.hp -= g.dmg;
+      fighterAnim(def, "hit");
+      impactFX(def, att, true, g.dmg, false, "#ff8a3c");
+      floatText(def, "-" + g.dmg, "dmg-big");
+    }
     floatText(att, "火山爆發逆轉！", "info");
     if (def.hp > 0 && def.hp <= 45) setTimeout(function(){ if (!state.gameOver) SFX.warn(def); }, 350);
   }
   screenShake(true, def);
   renderStats(att); renderStats(def);
+  if (reflectAmt && applyReflect(att, def, reflectAmt)) return;
   if (def.hp <= 0){ def.hp = 0; renderStats(def); win(att, "ko"); }
 }
 
@@ -4746,7 +5323,7 @@ function renderMiniSide(team){
   var side = miniSideEl(team);
   side.classList.remove("winner");
   side.innerHTML =
-    '<div class="mini-side-head"><span class="m-art">'+charSVG(p.charId)+'</span>'
+    '<div class="mini-side-head"><span class="m-art">'+dressedCharSVG(p.charId, p.outfit)+'</span>'
     + '<span><div class="m-name">'+esc(p.name)+'</div><div class="m-task">'+miniTaskText()+'</div></span>'
     + '<span class="mini-score"><div class="n">0</div><div class="l">SCORE</div></span></div>'
     + '<div class="mini-feedback">準備…</div>'
@@ -5958,6 +6535,7 @@ function launchFireworks(){
 function win(winner, reason){
   if (state.gameOver) return;
   state.gameOver = true;
+  clearGuard(state.players.A); clearGuard(state.players.B);
   cancelMini(); cancelEvent(); cancelChest();
   stopAmbient(); hideWeatherBanner();
   closeAllSummonTrays();
@@ -5997,12 +6575,14 @@ function win(winner, reason){
   });
   charProg(winner.charId).wins++;
   state.progression.totalWins++;
+  awardBadge("winner", winner);
+  if (state.progression.totalWins >= 5) awardBadge("wins5", winner);
   saveProgression(); /* XP persists in this browser */
   state.winInfo = { winner:winner, loser:loser, reason:reason, elapsed:elapsed, slotBonus:0, progLines:progLines };
   var token = state.token;
   setTimeout(function(){
     if (token !== state.token) return;
-    $("winArt").innerHTML = charSVG(winner.charId);
+    $("winArt").innerHTML = dressedCharSVG(winner.charId, winner.outfit);
     $("winArt").classList.add("dancing");
     var wrap = $("winArtWrap");
     wrap.querySelectorAll(".dance-note").forEach(function(n){ n.remove(); });
@@ -6015,7 +6595,7 @@ function win(winner, reason){
       wrap.appendChild(note);
     });
     $("winSpeech").textContent = charById(winner.charId).name + "：「" + pickBanterLine("win") + "」";
-    $("loseArt").innerHTML = charSVG(loser.charId);
+    $("loseArt").innerHTML = dressedCharSVG(loser.charId, loser.outfit);
     $("loseArt").classList.add("sway");
     $("loseSpeech").textContent = charById(loser.charId).name + "：「" + pickBanterLine("lose") + "」";
     SFX.dance(winner);
@@ -6036,7 +6616,7 @@ function win(winner, reason){
 function renderScoreTable(){
   var info = state.winInfo; if (!info) return;
   function row(p, isWinner){
-    return '<tr'+(isWinner?' class="winner-row"':'')+'><td>'+(isWinner?"★ ":"")+esc(p.name)+'<br><small>'+charById(p.charId).name+'・最高進化'+["未進化","一階","二階"][p.evoMax||0]+'・寶箱×'+(p.chestOpened||0)+(p.reversalUsed?'・逆轉已用':'')+'</small></td>'
+    return '<tr'+(isWinner?' class="winner-row"':'')+'><td>'+(isWinner?"★ ":"")+esc(p.name)+'<br><small>'+charById(p.charId).name+'・最高進化'+["未進化","一階","二階"][p.evoMax||0]+'・寶箱×'+(p.chestOpened||0)+(p.reversalUsed?'・逆轉已用':'')+'・格擋×'+(p.guardsHit||0)+(p.perfectGuards?'（完美×'+p.perfectGuards+'）':'')+'・科學卡×'+(p.cardCount||0)+'</small></td>'
       + '<td class="big">'+p.score+'</td><td>'+p.correct+'</td><td>×'+p.maxStreak+'</td>'
       + '<td>'+p.miniWins+'</td><td>'+Math.max(0,p.hp)+'</td><td>'+fmtTime(info.elapsed)+'</td></tr>';
   }
@@ -6196,7 +6776,31 @@ function launchConfetti(){
     else if (action === "summonClose"){ SFX.click(p); closeSummonTray(p); }
     else if (action === "chest") openChest(p);
     else if (action === "reversal") useReversal(p);
+    else if (action === "guard") pressGuard(p);
   });
+});
+["A","B"].forEach(function(team){
+  /* guard reacts on pointerdown, not click-release, for fair timing */
+  $("panel"+team).addEventListener("pointerdown", function(e){
+    var btn = e.target.closest('[data-action="guard"]');
+    if (!btn) return;
+    e.preventDefault();
+    var p = state.players[team];
+    if (p) pressGuard(p);
+  });
+  $("dresser"+team).addEventListener("click", function(e){
+    var btn = e.target.closest("[data-dress]");
+    if (btn) cycleOutfit(team, btn.getAttribute("data-dress"));
+  });
+});
+$("collectionBtn").addEventListener("click", function(){
+  ensureAudio(); SFX.click();
+  renderCollection();
+  $("collectionOverlay").classList.remove("hidden");
+});
+$("collectionClose").addEventListener("click", function(){
+  SFX.click();
+  $("collectionOverlay").classList.add("hidden");
 });
 $("startBtn").addEventListener("click", function(){ ensureAudio(); SFX.start(); initGame(); });
 $("againBtn").addEventListener("click", function(){ ensureAudio(); SFX.start(); initGame(); });
@@ -6204,12 +6808,15 @@ $("spinBtn").addEventListener("click", spinSlot);
 $("eventBtn").addEventListener("click", function(){ ensureAudio(); SFX.click(); closeEvent(); });
 function backToSelect(){
   state.token++;
+  if (state.players.A) clearGuard(state.players.A);
+  if (state.players.B) clearGuard(state.players.B);
   cancelMini(); cancelEvent(); cancelSummon(); cancelChest();
   stopAmbient(); hideWeatherBanner(); stopFireworks();
   state.eventPending = false; state.treasureBonus = null;
   state.gameOver = true;
   clearInterval(state.timerId);
   renderCharGrid("A"); renderCharGrid("B");
+  renderDresser("A"); renderDresser("B");
   $("victoryOverlay").classList.add("hidden");
   $("countdown").classList.add("hidden");
   $("gameScreen").classList.add("hidden");
@@ -6242,8 +6849,11 @@ document.addEventListener("pointerdown", function(ev){
 });
 
 loadProgression(); /* restore saved XP / unlocks */
+loadMeta(); /* restore science cards / badges / outfits */
 renderCharGrid("A");
 renderCharGrid("B");
+renderDresser("A");
+renderDresser("B");
 renderMuteBtns();
 updateStartBtn();
 </script>
