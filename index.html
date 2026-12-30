@@ -1123,6 +1123,153 @@
     .sel-split { grid-template-columns: minmax(0,1fr) minmax(0,1fr); grid-template-rows: minmax(0,1fr); }
     .char-grid { grid-template-columns: minmax(0,1fr) minmax(0,1fr); grid-template-rows: repeat(3, minmax(0,1fr)); }
   }
+
+  /* ===== BANTER (溫和互嗆) / WEATHER (天氣系統) / VICTORY DANCE ===== */
+  .panel > .weather-bar { position:relative; z-index:2; }
+  .weather-bar {
+    flex:none; display:flex; align-items:center; gap:7px; min-height:30px;
+    border-radius:11px; padding:3px 10px; border:2px solid rgba(255,255,255,.35);
+    background:linear-gradient(180deg, rgba(255,214,110,.92), rgba(240,160,50,.92)); color:#4a2c05;
+    font-weight:900; font-size:13px; line-height:1.2; box-shadow:0 3px 0 rgba(0,0,0,.35);
+    transition:background .6s ease, color .6s ease;
+  }
+  .weather-bar .w-icon { width:20px; height:20px; flex:none; display:grid; place-items:center; }
+  .weather-bar .w-icon svg { width:20px; height:20px; display:block; }
+  .weather-bar .w-name { font-size:14.5px; white-space:nowrap; letter-spacing:.04em; }
+  .weather-bar .w-effect { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; opacity:.92; }
+  .weather-bar .w-next { margin-left:auto; white-space:nowrap; font-size:11.5px; font-weight:900;
+    background:rgba(0,0,0,.28); color:#fff8e6; border-radius:999px; padding:2px 8px; }
+  .panel[data-weather="rain"] .weather-bar { background:linear-gradient(180deg, rgba(70,150,205,.95), rgba(30,95,155,.95)); color:#eaf7ff; }
+  .panel[data-weather="thunder"] .weather-bar { background:linear-gradient(180deg, rgba(70,66,110,.97), rgba(38,34,72,.97)); color:#ffeeb0; }
+  .panel[data-weather="sandstorm"] .weather-bar { background:linear-gradient(180deg, rgba(222,170,92,.96), rgba(176,116,44,.96)); color:#4a2c05; }
+  .panel[data-weather="snow"] .weather-bar { background:linear-gradient(180deg, rgba(225,244,255,.97), rgba(165,212,242,.97)); color:#14486e; }
+  .weather-bar.warn { animation:weatherWarn .45s ease-in-out infinite alternate; }
+  @keyframes weatherWarn { from{filter:brightness(1)} to{filter:brightness(1.45)} }
+  .weather-layer { position:absolute; inset:0; z-index:1; pointer-events:none; overflow:hidden; transition:background .8s ease; }
+  .panel[data-weather="sunny"] .weather-layer { background:radial-gradient(420px 240px at 78% -6%, rgba(255,224,130,.38), transparent 62%), linear-gradient(180deg, rgba(255,214,110,.10), transparent 46%); }
+  .panel[data-weather="rain"] .weather-layer { background:linear-gradient(180deg, rgba(30,80,130,.34), rgba(20,60,105,.16) 60%, rgba(40,120,180,.22)); }
+  .panel[data-weather="thunder"] .weather-layer { background:linear-gradient(180deg, rgba(24,22,54,.5), rgba(30,28,66,.26) 58%, rgba(20,18,44,.4)); }
+  .panel[data-weather="sandstorm"] .weather-layer { background:linear-gradient(180deg, rgba(214,160,80,.30), rgba(190,130,55,.18) 58%, rgba(160,105,40,.28)); }
+  .panel[data-weather="snow"] .weather-layer { background:linear-gradient(180deg, rgba(205,235,255,.30), rgba(180,220,250,.14) 58%, rgba(230,246,255,.24)); }
+  .w-drop { position:absolute; top:-42px; width:2.5px; height:17px; border-radius:3px;
+    background:linear-gradient(180deg, transparent, rgba(175,228,255,.95)); animation:wRain .72s linear infinite; }
+  @keyframes wRain { from{transform:translate(0,-30px)} to{transform:translate(-46px,760px)} }
+  .w-flake { position:absolute; top:-24px; border-radius:50%; background:#ffffff; opacity:.92;
+    box-shadow:0 0 7px rgba(255,255,255,.9); animation:wSnow 4.6s linear infinite; }
+  @keyframes wSnow { 0%{transform:translate(0,-20px)} 30%{transform:translate(20px,190px)} 55%{transform:translate(-14px,360px)} 80%{transform:translate(16px,540px)} 100%{transform:translate(-6px,730px)} }
+  .w-sand { position:absolute; left:-70px; height:3.5px; border-radius:99px;
+    background:linear-gradient(90deg, transparent, rgba(255,226,160,.85), transparent); animation:wSand 1.15s linear infinite; }
+  @keyframes wSand { from{transform:translateX(0)} to{transform:translateX(820px)} }
+  .w-spark { position:absolute; width:7px; height:7px; border-radius:50%; background:#ffe9a8;
+    box-shadow:0 0 12px 3px rgba(255,214,110,.85); animation:wSpark 2.2s ease-in-out infinite alternate; }
+  @keyframes wSpark { from{opacity:.25; transform:scale(.65)} to{opacity:1; transform:scale(1.25)} }
+  .w-cloud { position:absolute; top:-16px; height:44px; border-radius:99px; background:rgba(38,36,72,.72);
+    filter:blur(1px); animation:wCloud 7s ease-in-out infinite alternate; }
+  @keyframes wCloud { from{transform:translateX(-16px)} to{transform:translateX(22px)} }
+  .w-bolt { position:absolute; top:6%; width:54px; height:96px; opacity:0; filter:drop-shadow(0 0 16px rgba(255,230,120,1)); }
+  .w-bolt svg { width:100%; height:100%; display:block; }
+  .weather-layer.strike .w-bolt { animation:wBolt .42s steps(2) 2; }
+  @keyframes wBolt { 0%,100%{opacity:0} 25%,70%{opacity:1} }
+  #weatherBanner {
+    position:fixed; top:12px; left:50%; transform:translate(-50%,-16px); z-index:54; pointer-events:none;
+    display:flex; align-items:center; gap:9px; max-width:94vw;
+    background:linear-gradient(180deg,#fffaf0,#f7ead2); color:#4a3421; border:3.5px solid #ffd166;
+    border-radius:999px; padding:8px 20px; font-weight:900; font-size:clamp(15px,2.6vh,21px); line-height:1.25;
+    box-shadow:0 16px 40px rgba(0,0,0,.55); opacity:0; transition:opacity .25s ease, transform .25s ease; text-align:center;
+  }
+  #weatherBanner.show { opacity:1; transform:translate(-50%,0); }
+  #weatherBanner .wb-icon { width:28px; height:28px; flex:none; }
+  #weatherBanner .wb-icon svg { width:100%; height:100%; display:block; }
+  #weatherBanner .wb-effect { color:#b96f12; }
+  /* banter strip: its own row between arena and options, never covers the question */
+  .fighter { width:clamp(72px,13.5vh,124px); }
+  .banter-row { flex:none; display:flex; align-items:center; min-height:34px; }
+  .banter-bubble {
+    position:relative; display:inline-flex; align-items:center; gap:7px; max-width:96%;
+    background:#fffaf0; color:#3a3128; border:2.5px solid rgba(255,255,255,.85); border-radius:15px;
+    padding:4px 12px 4px 6px; font-weight:900; font-size:clamp(13px,2.15vh,16px); line-height:1.3;
+    box-shadow:0 5px 14px rgba(0,0,0,.35); opacity:.88;
+  }
+  .banter-bubble::before { content:""; position:absolute; left:34px; top:-9px;
+    border:8px solid transparent; border-bottom-color:#fffaf0; border-top:none; }
+  [data-team="A"] .banter-bubble { border-color:#7fd4ff; }
+  [data-team="B"] .banter-bubble { border-color:#ffb37f; }
+  .banter-who { flex:none; font-size:11.5px; font-weight:900; color:#fff; border-radius:999px; padding:2px 8px; background:#8a7a68; white-space:nowrap; }
+  .banter-bubble.from-A .banter-who { background:#1e7fb8; }
+  .banter-bubble.from-B .banter-who { background:#d96a24; }
+  .banter-text { overflow-wrap:anywhere; }
+  .banter-bubble.pop { opacity:1; animation:banterPop .45s cubic-bezier(.2,.9,.3,1.45); }
+  @keyframes banterPop { 0%{transform:scale(.82) translateY(7px) rotate(-1.6deg)} 55%{transform:scale(1.07) rotate(1deg)} 100%{transform:scale(1)} }
+  /* victory dance + fireworks */
+  .fighter.dancing .art { animation:victoryDance .68s ease-in-out infinite; }
+  .win-art-wrap { position:relative; width:fit-content; margin:0 auto; }
+  .win-art { width:clamp(98px,17vh,142px); height:clamp(98px,17vh,142px); margin:0 auto; }
+  .win-art.dancing { animation:victoryDance .68s ease-in-out infinite; transform-origin:50% 92%; }
+  @keyframes victoryDance {
+    0%,100%{transform:translateY(0) rotate(-7deg) scale(1,.96)}
+    25%{transform:translateY(-17px) rotate(6deg) scale(1.04,1.05)}
+    50%{transform:translateY(0) rotate(8deg) scale(1.02,.94)}
+    75%{transform:translateY(-14px) rotate(-6deg) scale(1.05,1.04)}
+  }
+  .dance-note { position:absolute; font-weight:900; color:#e09a2b; pointer-events:none; opacity:0;
+    animation:danceNote 1.7s ease-out infinite; text-shadow:0 2px 0 #fff3d6; }
+  @keyframes danceNote { 0%{opacity:0; transform:translateY(8px) rotate(-10deg) scale(.7)} 30%{opacity:1} 100%{opacity:0; transform:translateY(-52px) rotate(14deg) scale(1.25)} }
+  .win-speech, .lose-speech {
+    display:inline-block; position:relative; background:#fff; color:#3a3128; font-weight:900;
+    border:3px solid #ffd166; border-radius:16px; padding:6px 16px; margin:2px auto 10px;
+    font-size:clamp(14.5px,2.5vh,18px); line-height:1.4; box-shadow:0 6px 16px rgba(0,0,0,.18);
+  }
+  .win-speech::before { content:""; position:absolute; left:50%; top:-11px; transform:translateX(-50%);
+    border:9px solid transparent; border-bottom-color:#ffd166; border-top:none; }
+  .lose-row { display:flex; align-items:center; justify-content:center; gap:11px; margin:0 auto 12px; }
+  .lose-art { width:56px; height:56px; flex:none; }
+  .lose-art svg { width:100%; height:100%; display:block; }
+  .lose-art.sway { animation:loseSway 1.7s ease-in-out infinite alternate; transform-origin:50% 92%; }
+  @keyframes loseSway { from{transform:rotate(-4deg) translateY(2px)} to{transform:rotate(4deg) translateY(0)} }
+  .lose-speech { margin:0; border-color:#c9b48a; font-size:clamp(13.5px,2.3vh,16.5px); text-align:left; }
+  .lose-speech::before { content:""; position:absolute; left:-11px; top:50%; transform:translateY(-50%);
+    border:9px solid transparent; border-right-color:#c9b48a; border-left:none; }
+  #fireworks { position:fixed; inset:0; pointer-events:none; z-index:65; }
+  @media (max-aspect-ratio: 1/1), (max-width: 720px) {
+    .weather-bar { min-height:24px; font-size:11.5px; padding:2px 8px; gap:5px; }
+    .weather-bar .w-name { font-size:12.5px; }
+    .weather-bar .w-icon, .weather-bar .w-icon svg { width:16px; height:16px; }
+    .weather-bar .w-next { font-size:10px; padding:1px 6px; }
+    .banter-row { min-height:26px; }
+    .banter-bubble { font-size:12px; padding:2px 9px 2px 4px; }
+    .banter-who { font-size:10px; padding:1px 6px; }
+    .fighter { width:46px; }
+    #weatherBanner { top:8px; padding:6px 14px; }
+    .panel { gap:4px; padding-top:5px; }
+    .stats { gap:3px; }
+    .bar { height:12px; }
+    .play-area { gap:4px; }
+    .bubble { padding:6px 10px; gap:2px; }
+    .q-tag { font-size:10px; }
+    .q-text { font-size:14px; line-height:1.32; }
+    .q-sub { display:none; }
+    .q-pic svg { height:54px; }
+    .options { gap:6px; }
+    .opt-btn { min-height:34px; font-size:12.5px; padding:4px 8px; gap:6px; }
+    .opt-letter { width:24px; height:24px; font-size:13px; }
+    .match-btn { min-height:32px; font-size:12.5px; }
+    .pw-btn { min-height:40px; }
+    .item-btn, .ult-btn, .bet-btn, .summon-btn, .reversal-btn { min-height:40px; }
+  }
+  @media (max-height: 560px) {
+    .weather-bar { min-height:25px; font-size:11.5px; }
+    .weather-bar .w-name { font-size:12.5px; }
+    .banter-row { min-height:27px; }
+    .banter-bubble { font-size:12px; }
+    .fighter { width:54px; }
+    .win-art { width:84px; height:84px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .w-drop, .w-flake, .w-sand, .w-spark, .w-cloud, .weather-layer.strike .w-bolt,
+    .banter-bubble.pop, .fighter.dancing .art, .win-art.dancing, .dance-note,
+    .lose-art.sway, .weather-bar.warn { animation:none !important; }
+    .dance-note { display:none; }
+  }
 </style>
 </head>
 <body>
@@ -1132,7 +1279,7 @@
   <div class="sel-head">
     <div>
       <h1>大地的奧秘 <span class="pk">雙人 PK</span> 闖關</h1>
-      <div class="sub">岩石・礦物・河流 — 答題、操作挑戰、神秘寶箱、逆轉絕招、角色進化、個人突發事件與召喚獸，解開 10 道關卡打開大地之門！</div>
+      <div class="sub">岩石・礦物・河流 — 答題、操作挑戰、神秘寶箱、逆轉絕招、角色進化、天氣變化與召喚獸，角色還會溫和互嗆，解開 10 道關卡打開大地之門！</div>
     </div>
     <div class="head-btns">
       <button class="ghost-btn" id="rulesBtn" type="button">玩法</button>
@@ -1182,6 +1329,8 @@
 <div id="reversalOverlay" class="hidden" role="dialog" aria-label="逆轉絕招" aria-live="polite"></div>
 <div id="countdown" class="hidden"><div class="cd-num" id="cdNum">3</div></div>
 <canvas id="confetti" class="hidden"></canvas>
+<canvas id="fireworks" class="hidden"></canvas>
+<div id="weatherBanner" role="status" aria-live="polite"></div>
 
 
 <!-- ===== RANDOM EVENT ===== -->
@@ -1242,6 +1391,8 @@
       <li><b>六隻大地召喚獸：</b><b>花崗岩怪獸</b>「岩石重擊」30 傷害（岩漿在地下慢慢冷卻，看得見礦物顆粒）；<b>玄武岩柱巨人</b>「柱盾重擊」16 傷害＋自己獲得護盾（熔岩快速冷卻形成六角柱）；<b>三葉蟲化石龍</b>「化石治癒」10 傷害＋自己回復 22 HP（古生代海洋生物的化石）；<b>河流巨鱷</b>「洪水沖擊」14 傷害＋沖走對手 1 張道具卡，沒有道具就沖散 15 能量（河流侵蝕搬運的力量）；<b>火山熔岩獸</b>「熔岩灼傷」12 傷害＋灼傷對手每秒 4 HP 共 3 秒（熔岩冷卻形成火成岩）；<b>石英水晶獸</b>「水晶閃光」12 傷害＋閃光洗牌對手選項位置（石英硬度 7，能刻劃玻璃）。</li>
       <li><b>道具卡抽卡：</b>每答對 2 題抽一張道具卡（配對完成算 1 題），連對抽得更快。<b>冰凍</b>凍住對手、<b>護盾</b>擋下一次攻擊、<b>雙倍</b>下一次攻擊傷害加倍、<b>偷看</b>提示正確答案。</li>
       <li><b>角色養成：</b>贏的一方角色得 60 經驗值、輸的也有 20。角色升級絕招傷害變高，<b>Lv3 解鎖強化絕招</b>。六位角色一開始<b>全部開放</b>，不用解鎖。養成進度會<b>保存在這台裝置的瀏覽器裡</b>，連續再玩、重新選角、重新整理頁面都不會消失（換裝置或清除瀏覽資料才會重置），和電與磁 PK 版一樣。</li>
+      <li><b>溫和互嗆＋勝利舞：</b>角色會用大地科學梗互相打氣嗆聲，像「我比花崗岩還硬！」「河流要把你沖到下游了！」答錯時對方會說「地震了嗎？站穩再答！」進化、召喚、逆轉、絕招也都有台詞，台詞泡泡只出現在該邊的專屬位置、<b>不會擋住題目</b>。贏的角色會<b>跳勝利舞、放煙火</b>，輸的角色會說「下次我會贏回來！」</li>
+      <li><b>天氣系統：</b>兩邊<b>同一種天氣、一起受影響</b>，每過 <b>3 關（兩隊合計）</b>換一次天氣，頂欄會顯示目前天氣和效果，背景和音效也會跟著變。<b>晴天</b>雙方每 5 秒回復 2 HP；<b>下雨</b>河流攻擊變強（河流精靈普攻與絕招 +4 傷害、河流巨鱷召喚 +6）；<b>打雷</b>每 8 秒雷擊雙方各 -3 HP（至少保留 1 HP，不會被雷打到輸）；<b>沙塵暴</b>答題時間縮短——平常答題不限時，沙塵暴時<b>每題限時 12 秒</b>（頂欄顯示各自的倒數，答對或換新題就重新計時），時間到還沒答完，沙塵會吹亂該邊選項位置重新洗牌並重新計時，不扣血；選項一樣看得清楚、點得到；<b>大雪</b>冰凍時間 +2 秒（冰凍道具 6 秒、河流與冰河絕招和寶箱凍結 5 秒），被凍住時解凍更慢。操作小遊戲進行時天氣效果暫停。</li>
       <li>10 關全過後，把解鎖的 10 個字<b>依正確順序</b>點出來開門；先開門或先把對手打到 0 HP 的隊伍獲勝！</li>
     </ul>
     <div class="card-btns"><button class="primary-btn" id="rulesClose" type="button">知道了</button></div>
@@ -1251,9 +1402,11 @@
 <!-- ===== VICTORY ===== -->
 <div class="overlay hidden" id="victoryOverlay">
   <div class="card">
-    <div class="win-art" id="winArt"></div>
+    <div class="win-art-wrap" id="winArtWrap"><div class="win-art" id="winArt"></div></div>
     <div class="win-title" id="winTitle"></div>
     <div class="win-reason" id="winReason"></div>
+    <div><span class="win-speech" id="winSpeech"></span></div>
+    <div class="lose-row"><div class="lose-art" id="loseArt"></div><span class="lose-speech" id="loseSpeech"></span></div>
     <div class="prog-msg" id="progMsg"></div>
     <div class="slot-wrap" id="slotWrap">
       <div class="slot-lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -2630,8 +2783,110 @@ var SFX = {
     var pan = panOf(side), m = pitchOf(side);
     [659, 880, 1047, 1319].forEach(function(f, i){ tone(f * m, 0.24, "triangle", i * 0.11, 0.17, pan); });
     noiseHit(0.4, 0.05, 0.07, 0, 1600, 0.6, "bandpass", 2600);
+  },
+  banter:function(side, kind){ /* cartoon voice blips, gentle and short */
+    var pan = panOf(side), m = pitchOf(side);
+    var patterns = {
+      correct:[660, 880, 784], wrong:[880, 740, 622], evolve:[523, 659, 784, 1047],
+      devolve:[659, 554, 466], summon:[330, 415, 494], reversal:[440, 587, 880, 1175],
+      ult:[587, 880, 1175], win:[784, 988, 1175, 1568], lose:[587, 523, 466]
+    };
+    var seq = patterns[kind] || patterns.correct;
+    var deep = (kind === "summon");
+    seq.forEach(function(f, i){
+      tone(f * m, deep ? 0.17 : 0.11, deep ? "square" : "triangle", 0.12 + i * 0.105, deep ? 0.055 : 0.075, pan, f * m * 1.12);
+    });
+    noiseHit(0.09, 0.12, 0.03, pan, 3200, 1.6, "bandpass", 5200);
+  },
+  weather:function(id){ /* weather change sting */
+    if (id === "sunny"){
+      [1319, 1568, 2093].forEach(function(f, i){ tone(f, 0.22, "sine", i * 0.12, 0.11, i % 2 ? 0.3 : -0.3, f * 1.18); });
+      tone(2637, 0.3, "sine", 0.38, 0.09, 0.2, 3136);
+    } else if (id === "rain"){
+      noiseHit(1.1, 0, 0.13, 0, 900, 0.6, "bandpass", 2100);
+      [0.1, 0.3, 0.5, 0.72].forEach(function(t){ tone(1500 + t * 700, 0.09, "sine", t, 0.055, t < 0.45 ? -0.4 : 0.4, 950); });
+    } else if (id === "thunder"){
+      noiseHit(0.32, 0, 0.2, 0, 4200, 1.1, "highpass", 1400);
+      rumble(0.08, 1.15, 0.26, 0);
+      thump(0.1, 0.34, 0, 105, 36);
+    } else if (id === "sandstorm"){
+      noiseHit(1.25, 0, 0.16, -0.4, 480, 0.8, "bandpass", 1500);
+      noiseHit(1.1, 0.25, 0.13, 0.4, 1300, 0.8, "bandpass", 520);
+    } else { /* snow */
+      [1568, 2093, 2637].forEach(function(f, i){ tone(f, 0.34, "sine", i * 0.16, 0.09, i % 2 ? 0.35 : -0.35); });
+      noiseHit(0.8, 0, 0.045, 0, 5200, 1.4, "highpass", 3400);
+    }
+  },
+  thunderStrike:function(){ /* lightning hits both sides */
+    noiseHit(0.26, 0, 0.22, 0, 4600, 1.1, "highpass", 1500);
+    noiseHit(0.5, 0.04, 0.17, -0.45, 900, 0.7, "lowpass", 180);
+    noiseHit(0.5, 0.04, 0.17, 0.45, 900, 0.7, "lowpass", 180);
+    rumble(0.06, 0.95, 0.24, 0);
+    thump(0.05, 0.3, 0, 110, 38);
+  },
+  sandShuffle:function(){
+    noiseHit(0.75, 0, 0.15, -0.4, 520, 0.8, "bandpass", 1700);
+    noiseHit(0.7, 0.12, 0.13, 0.4, 1500, 0.8, "bandpass", 560);
+    [0.15, 0.32, 0.5].forEach(function(t){ noiseHit(0.16, t, 0.08, 0, 2600, 1.2, "bandpass", 4200); });
+  },
+  sunnyHeal:function(){
+    tone(1568, 0.2, "sine", 0, 0.06, -0.35, 1870);
+    tone(2093, 0.24, "sine", 0.1, 0.055, 0.35, 2489);
+  },
+  bird:function(){
+    var pan = Math.random() < 0.5 ? -0.45 : 0.45;
+    [2093, 2637, 2349].forEach(function(f, i){ tone(f, 0.1, "sine", i * 0.09, 0.045, pan, f * 1.14); });
+  },
+  firework:function(pan){
+    thump(0, 0.2, pan || 0, 150, 52);
+    noiseHit(0.42, 0.03, 0.13, pan || 0, 2400, 0.8, "bandpass", 700);
+    [0.12, 0.24, 0.38, 0.55].forEach(function(t){
+      noiseHit(0.07, t, 0.07, (pan || 0) + (Math.random() - 0.5) * 0.4, 5200, 2, "bandpass");
+    });
+    tone(1568, 0.3, "sine", 0.05, 0.05, pan || 0, 2349);
+  },
+  dance:function(side){ /* victory dance beat */
+    var pan = panOf(side) * 0.6, m = pitchOf(side);
+    [0, 0.34, 0.68, 1.02].forEach(function(t, i){
+      thump(t, 0.17, pan, 140, 58);
+      tone([659, 784, 880, 1047][i] * m, 0.2, "triangle", t + 0.05, 0.13, pan);
+      noiseHit(0.07, t + 0.17, 0.06, pan, 5200, 2.2, "bandpass");
+    });
   }
 };
+/* looping weather ambience (rain / thunder rumble / sand wind / snow hush) */
+var ambientNodes = null;
+function stopAmbient(){
+  if (!ambientNodes) return;
+  var nodes = ambientNodes; ambientNodes = null;
+  try {
+    var t = audioCtx.currentTime;
+    nodes.gain.gain.cancelScheduledValues(t);
+    nodes.gain.gain.setValueAtTime(nodes.gain.gain.value, t);
+    nodes.gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
+    nodes.src.stop(t + 0.55);
+  } catch(e){}
+}
+function updateAmbient(){
+  stopAmbient();
+  if (muted || !audioCtx || !noiseBuf || state.gameOver || state.locked) return;
+  if (!state.players.A || $("gameScreen").classList.contains("hidden")) return;
+  var conf = {
+    rain:{ type:"bandpass", freq:1350, q:0.55, gain:0.026 },
+    thunder:{ type:"lowpass", freq:210, q:0.6, gain:0.02 },
+    sandstorm:{ type:"bandpass", freq:540, q:0.75, gain:0.024 },
+    snow:{ type:"highpass", freq:4200, q:0.7, gain:0.006 }
+  }[state.weather.id];
+  if (!conf) return; /* sunny: birds instead of a loop */
+  var src = audioCtx.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
+  var f = audioCtx.createBiquadFilter(); f.type = conf.type; f.frequency.value = conf.freq; f.Q.value = conf.q;
+  var g = audioCtx.createGain();
+  g.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(conf.gain, audioCtx.currentTime + 0.9);
+  src.connect(f); f.connect(g); g.connect(masterGain);
+  src.start();
+  ambientNodes = { src:src, gain:g };
+}
 
 /* ================= STATE ================= */
 var MAX_HP = 180;
@@ -2648,7 +2903,8 @@ var state = {
   miniOrder:[], miniCount:0, miniCheckpoints:{}, miniQueued:false,
   eventActive:false, eventPending:false, eventClears:0, eventCount:0, lastEvent:null, treasureBonus:null, eventTimers:[], eventTargetTeam:null,
   summonActive:false, summonTimers:[], cinematicTeam:null,
-  chest:null, chestTimer:null, lastChestTeam:null, chestSameSide:0, reversalActive:false
+  chest:null, chestTimer:null, lastChestTeam:null, chestSameSide:0, reversalActive:false,
+  weather:{ id:"sunny", clears:0, accMs:0, thunderMs:8000, birdMs:5000, warned:false }
 };
 CHARACTERS.forEach(function(c){ state.progression.chars[c.id] = { xp:0, wins:0 }; });
 var XP_LEVELS = [0, 60, 140, 240, 360]; /* cumulative XP for Lv1..Lv5 */
@@ -2772,6 +3028,10 @@ function panelHTML(p){
   }).join("");
   return ''
   + '<div class="terrain-layer" data-el="terrainLayer" aria-hidden="true">'+terrainSVG(terrainForLevel(0).id)+'</div>'
+  + '<div class="weather-layer" data-el="weatherLayer" aria-hidden="true"></div>'
+  + '<div class="weather-bar" data-el="weatherbar" role="status" aria-label="目前天氣">'
+  +   '<span class="w-icon" data-el="wicon"></span><span class="w-name" data-el="wname"></span>'
+  +   '<span class="w-effect" data-el="weffect"></span><span class="w-next" data-el="wnext"></span></div>'
   + '<div class="stats">'
   +   '<div class="stats-top">'
     +     '<span class="p-name">'+esc(p.name)+'</span><span class="p-charname">'+c.name+' Lv'+charLevel(p.charId)+'</span>'
@@ -2795,6 +3055,9 @@ function panelHTML(p){
   +     '</div>'
   +     '<div class="bubble" data-el="bubble"></div>'
   +   '</div>'
+  +   '<div class="banter-row"><div class="banter-bubble from-'+p.team+'" data-el="banter" aria-live="polite">'
+  +     '<span class="banter-who" data-el="banterWho">'+c.name+'</span>'
+  +     '<span class="banter-text" data-el="banterText">'+greetingLine(p.charId)+'</span></div></div>'
   +   '<div class="stage" data-el="stage"></div>'
   +   '<div class="toast" data-el="toast"></div>'
   +   '<div class="freeze-overlay" data-el="freeze">'+icon("snow")+'<div class="fz-t">被凍住了！</div><div class="fz-s" data-el="freezeSec">4</div></div>'
@@ -2877,6 +3140,8 @@ function initGame(){
   state.usedKeys = {};
   Object.keys(drawn.keys).forEach(function(k){ state.usedKeys[k] = true; });
   state.winInfo = null; state.slotSpun = false;
+  state.weather = { id:"sunny", clears:0, accMs:0, thunderMs:8000, birdMs:5000, warned:false };
+  stopAmbient(); hideWeatherBanner(); stopFireworks();
   state.itemRewards = [0,1,2,3].map(function(){ return ITEM_KEYS[Math.floor(Math.random()*4)]; });
   var nameA = ($("nameA").value || "藍隊").trim().slice(0,6) || "藍隊";
   var nameB = ($("nameB").value || "紅隊").trim().slice(0,6) || "紅隊";
@@ -2892,7 +3157,7 @@ function initGame(){
     p.terrainId = null;
     p.items[state.itemRewards[0]]++;
     setupStage(p);
-    renderStats(p); renderItems(p);
+    renderStats(p); renderItems(p); renderWeather(p, true);
   });
   $("selectScreen").classList.add("hidden");
   $("victoryOverlay").classList.add("hidden");
@@ -2923,8 +3188,9 @@ function countdown(){
     state.timerId = setInterval(tick, 200);
     tick();
     ["A","B"].forEach(function(t){
-      toast(state.players[t], "獲得道具卡：" + ITEMS[state.itemRewards[0]].name);
+      toast(state.players[t], "獲得道具卡：" + ITEMS[state.itemRewards[0]].name + "・天氣：" + weatherDef().name);
     });
+    updateAmbient();
     scheduleChest(16000 + Math.random()*12000); /* first mystery chest */
   }, seq.length*800);
 }
@@ -2933,6 +3199,7 @@ function tick(){
   if (state.gameOver) return;
   if (!state.mini.active) state.elapsedMs += 200; /* side-local events/cinematics never pause the match clock */
   else if (state.mini.phase === "play") miniTickUpdate(200);
+  if (!state.locked && !state.mini.active) weatherTick(200);
   var now = Date.now();
   ["A","B"].forEach(function(t){
     var p = state.players[t];
@@ -2976,6 +3243,7 @@ function drawReplacement(p, type){
   return item;
 }
 function setupStage(p, replacement){
+  p.sandMsLeft = 12000; /* sandstorm per-question time limit */
   p.stageGen = (p.stageGen || 0) + 1;
   p.wrongAttempts = 0; p.pendingReplace = false; p.stealPending = false; p.answerLockedUntil = 0;
   p.bet = 0; p.betResolved = false; p.stageAttempted = false;
@@ -3277,6 +3545,10 @@ function projectile(att, def, ult){
 function dealDamage(att, def, base, label, ult){
   if (state.gameOver) return;
   var dmg = base;
+  if (state.weather.id === "rain" && att.charId === "river"){
+    dmg += 4; /* 下雨：河流攻擊傷害 +4 */
+    floatText(att, "下雨加成 +4", "info");
+  }
   var doubled = false;
   if (att.double){ dmg *= 2; att.double = false; doubled = true; }
   fighterAnim(att, ult ? "ult-cast" : "attack");
@@ -3374,6 +3646,7 @@ function drawItemCard(p){
   }, 700);
 }
 function onCorrect(p, baseDmg, scoreGain, energyGain, label, allowCombo){
+  p.sandMsLeft = 12000; /* answering in time resets the sandstorm clock */
   p.streak++; p.maxStreak = Math.max(p.maxStreak, p.streak); p.correct++;
   if (allowCombo) countEvolution(p); /* 連對 3 題一階、6 題二階 */
   var comboBonus = (allowCombo && p.streak >= 3) ? Math.min(6, (p.streak-2)*2) : 0;
@@ -3393,6 +3666,7 @@ function onCorrect(p, baseDmg, scoreGain, energyGain, label, allowCombo){
     renderStats(opponent(p));
   }
   dealDamage(p, opponent(p), baseDmg + comboBonus + evoBonus, label, false);
+  if (allowCombo) sayBanter(p, p, "correct"); /* evolution line already shown wins via cooldown */
   maybeSteal(p);
   p.drawProgress += (allowCombo ? 1 : 0.25) + ((allowCombo && p.streak >= 3) ? 0.5 : 0);
   while (p.drawProgress >= 2){ p.drawProgress -= 2; drawItemCard(p); }
@@ -3402,7 +3676,9 @@ function onCorrect(p, baseDmg, scoreGain, energyGain, label, allowCombo){
 function onWrong(p){
   p.streak = 0; p.wrong++;
   p.evoStreak = 0;
-  if (p.evo > 0) setEvolution(p, p.evo - 1); /* 答錯退化一階 */
+  var devolved = p.evo > 0;
+  if (devolved) setEvolution(p, p.evo - 1); /* 答錯退化一階 */
+  sayBanter(p, opponent(p), "wrong", { delay: devolved ? 2150 : 0, force: devolved });
   addScore(p, -20);
   SFX.wrong(p);
   selfDamage(p, WRONG_DMG, "wrong");
@@ -3428,6 +3704,16 @@ function levelClear(p){
         state.miniQueued = false;
         if (token === state.token && !state.gameOver && !state.mini.active) startMini();
       }, 1150);
+    }
+  }
+  /* weather: every 3 level-clears combined, the weather changes for BOTH sides */
+  if (!state.gameOver){
+    state.weather.clears++;
+    if (state.weather.clears >= 3){
+      state.weather.clears = 0;
+      changeWeather();
+    } else {
+      renderWeather(state.players.A); renderWeather(state.players.B);
     }
   }
   /* random event: every 2 level-clears combined across both teams.
@@ -3581,6 +3867,7 @@ function matchTap(p, side, btn){
     if (d.doneCount >= 4){
       p.locked = true;
       countEvolution(p); /* 配對完成算連對 1 題 */
+      sayBanter(p, p, "correct");
       renderStage(p);
       toast(p, "配對全部完成！");
       var token = state.token;
@@ -3625,7 +3912,7 @@ function passwordTap(p, btn){
   if (d.used[i]) return;
   var ch = d.cards[i];
   if (ch === PASSWORD[p.pwIndex]){
-    d.used[i] = true; p.pwIndex++; p.wrongAttempts = 0;
+    d.used[i] = true; p.pwIndex++; p.wrongAttempts = 0; p.sandMsLeft = 12000;
     addScore(p, 20);
     var enB = p.energy; gainEnergy(p, 4); gainSummon(p, 2);
     if (enB < 100 && p.energy >= 100) setTimeout(function(){ if (!state.gameOver) SFX.charge(p); }, 300);
@@ -3656,9 +3943,10 @@ function useItem(p, key){
   var def = opponent(p);
   p.items[key]--;
   if (key === "freeze"){
-    def.frozenUntil = Math.max(def.frozenUntil, Date.now()) + 4000;
+    var freezeSec = freezeMs(4000) / 1000;
+    def.frozenUntil = Math.max(def.frozenUntil, Date.now()) + freezeMs(4000);
     SFX.freeze(def);
-    toast(p, "冰凍！對手 4 秒不能答題");
+    toast(p, "冰凍！對手 " + freezeSec + " 秒不能答題" + (freezeSec > 4 ? "（大雪加成）" : ""));
     floatText(def, "凍結！", "info");
     tick();
   } else if (key === "shield"){
@@ -3704,6 +3992,7 @@ function useUlt(p){
   var dmg = ultDamage(p);
   var ultLabel = (lv >= 3 ? "強化・" : "") + c.ultName;
   toast(p, "絕招「" + ultLabel + "」" + dmg + " 傷害！");
+  sayBanter(p, p, "ult", { force:true });
   var banner = $("ultBanner");
   banner.textContent = ultLabel + "！";
   banner.className = "from" + p.team; void banner.offsetWidth;
@@ -3714,7 +4003,7 @@ function useUlt(p){
   screenFlash(true, p);
   setTimeout(function(){ panel.classList.remove("ult-mode"); banner.classList.remove("show"); }, 1250);
   if (p.charId === "river" || p.charId === "glacier"){
-    def.frozenUntil = Math.max(def.frozenUntil, Date.now()) + 3000;
+    def.frozenUntil = Math.max(def.frozenUntil, Date.now()) + freezeMs(3000);
     dealDamage(p, def, dmg, ultLabel, true);
     setTimeout(tick, 50);
   } else if (p.charId === "volcano"){
@@ -3852,6 +4141,7 @@ function castSummon(p, beastId){
   state.cinematicTeam = p.team;
   fighterAnim(p, "ult-cast");
   toast(p, "召喚「" + beast.name + "」・" + beast.skill + "！");
+  sayBanter(p, p, "summon", { force:true, delay: reducedMotion ? 1000 : 1800 });
   var ov = $("summonOverlay");
   ov.setAttribute("aria-label", p.name + " 在" + sideLabel(p.team) + "召喚" + beast.name);
   ov.className = (p.team === "A" ? "fromA" : "fromB") + " side-" + p.team;
@@ -3890,18 +4180,20 @@ function applySummonEffect(att, beast){
   if (state.gameOver) return;
   var def = opponent(att);
   var blocked = false;
+  var beastDmg = beast.dmg + ((state.weather.id === "rain" && beast.id === "croc") ? 6 : 0); /* 下雨：河流巨鱷 +6 */
+  if (beastDmg > beast.dmg) floatText(att, "下雨加成 +6", "info");
   if (def.shield){
     def.shield = false;
     blocked = true;
-    impactFX(def, att, true, beast.dmg, true, beast.color);
+    impactFX(def, att, true, beastDmg, true, beast.color);
     floatText(def, "護盾擋下召喚獸！", "info");
     toast(def, "護盾擋下了「" + beast.name + "」的" + beast.skill + "！");
     toast(att, "可惜！「" + beast.name + "」被護盾擋下了");
   } else {
-    def.hp -= beast.dmg;
+    def.hp -= beastDmg;
     fighterAnim(def, "hit");
-    impactFX(def, att, true, beast.dmg, false, beast.color);
-    floatText(def, "-" + beast.dmg, "dmg-big");
+    impactFX(def, att, true, beastDmg, false, beast.color);
+    floatText(def, "-" + beastDmg, "dmg-big");
     floatText(att, beast.skill + "！", "info");
     if (def.hp > 0 && def.hp <= 45) setTimeout(function(){ if (!state.gameOver) SFX.warn(def); }, 350);
   }
@@ -4019,12 +4311,14 @@ function setEvolution(p, stage){
     spawnParticles(ept.x, ept.y, charById(p.charId).color, 22, false, ept.layer);
     shockwave(ept.x, ept.y, p.evo === 2, ept.layer);
     if (p.evo === 2) screenFlash(true, p);
+    sayBanter(p, p, "evolve", { force:true });
     panelPop(p, "進化" + (p.evo === 2 ? "二階" : "一階") + "！",
       charById(p.charId).name + " 變大了・攻擊 +" + (p.evo*3) + "・絕招 +" + (p.evo*4), "evo-pop");
     floatText(p, "進化" + (p.evo === 2 ? "二階" : "一階") + "！", "info");
   } else {
     f.classList.add("devolving");
     setTimeout(function(){ if (!state.gameOver) SFX.devolve(p); }, 260);
+    sayBanter(p, p, "devolve", { force:true });
     panelPop(p, "退化了…", p.evo === 1 ? "回到進化一階，攻擊 +3" : "回到原本的樣子，連對 3 題再進化", "evo-pop down");
     floatText(p, "退化…", "dmg");
   }
@@ -4171,10 +4465,11 @@ function openChest(p){
     }
     SFX.chestOpen(p);
   } else if (kind === "freeze"){
-    opp.frozenUntil = Math.max(opp.frozenUntil, Date.now()) + 3000;
-    title = "時間凍結！"; sub = "對手被凍住 3 秒不能答題";
-    floatText(opp, "凍結 3 秒！", "info");
-    toast(opp, p.name + " 開到時間凍結，你被凍住 3 秒！");
+    var chestFreezeSec = freezeMs(3000) / 1000;
+    opp.frozenUntil = Math.max(opp.frozenUntil, Date.now()) + freezeMs(3000);
+    title = "時間凍結！"; sub = "對手被凍住 " + chestFreezeSec + " 秒不能答題" + (chestFreezeSec > 3 ? "（大雪加成）" : "");
+    floatText(opp, "凍結 " + chestFreezeSec + " 秒！", "info");
+    toast(opp, p.name + " 開到時間凍結，你被凍住 " + chestFreezeSec + " 秒！");
     SFX.freeze(opp); SFX.chestOpen(p);
     setTimeout(tick, 40);
   } else if (kind === "summon"){
@@ -4274,6 +4569,7 @@ function useReversal(p){
   state.cinematicTeam = p.team;
   fighterAnim(p, "ult-cast");
   toast(p, "逆轉絕招「火山爆發逆轉」！");
+  sayBanter(p, p, "reversal", { force:true, delay: reducedMotion ? 1050 : 2000 });
   var ov = $("reversalOverlay");
   ov.className = "side-" + p.team;
   ov.setAttribute("aria-label", p.name + " 在" + sideLabel(p.team) + "放逆轉絕招");
@@ -5297,11 +5593,373 @@ function closeEvent(){
   maybeStartEvent(1000); /* another event may have come due meanwhile */
 }
 
+
+/* ================= BANTER (溫和互嗆) + WEATHER (天氣系統) =================
+   Banter: gentle earth-science lines in a speech bubble that lives in
+   its own strip on that player's side — it never covers the question
+   or the options. Weather: ONE weather for both sides at a time,
+   changing every 3 combined level-clears; top bar on each panel shows
+   the current weather and its effect, background + ambience follow. */
+var BANTER = {
+  correct:[
+    "我比花崗岩還硬！",
+    "河流要把你沖到下游了！",
+    "這一擊像瀑布一樣強！",
+    "我的答案比石英還閃亮！",
+    "小心，落石滾下來啦！"
+  ],
+  wrong:[
+    "地震了嗎？站穩再答！",
+    "別被泥沙埋住，想一想！",
+    "河流轉彎了，換個方向想！",
+    "石頭磨一磨就會變圓，再試一次！",
+    "站穩腳步，下一題追回來！"
+  ],
+  evolve:[
+    "我進化了，硬度升級！",
+    "像岩漿冷卻，我變得更強！",
+    "地層抬升，我長高啦！",
+    "水晶閃閃發亮，力量來了！"
+  ],
+  devolve:[
+    "哎呀，風化了一點點…",
+    "被河流磨圓了，再努力！",
+    "站穩，我還沒倒下！"
+  ],
+  summon:[
+    "召喚獸登場，大地在震動！",
+    "出來吧，岩石的夥伴！",
+    "河流與山岳都來幫忙了！",
+    "化石的古老力量，甦醒吧！"
+  ],
+  reversal:[
+    "火山爆發，我要逆轉了！",
+    "地層翻起來，換我反攻！",
+    "落後不怕，熔岩還在燒！",
+    "大地給我力量，站起來！"
+  ],
+  ult:[
+    "絕招來了，接好這一擊！",
+    "山岳與河流一起上！",
+    "這一招像地震一樣強！"
+  ],
+  win:[
+    "勝利舞跳起來，大地之門開啦！",
+    "我們像河流一樣衝到終點！",
+    "花崗岩的勝利，閃閃發亮！"
+  ],
+  lose:[
+    "下次我會贏回來！",
+    "我會像河流一樣再回來！",
+    "這次先堆積力量，下次再戰！",
+    "輸了也學到好多，下次見！"
+  ]
+};
+var GREETINGS = {
+  rock:"我是岩石巨人，準備好了！",
+  river:"河流精靈來了，水流衝衝衝！",
+  volcano:"火山怪登場，熱呼呼的！",
+  fossil:"化石龍甦醒，古老力量！",
+  glacier:"冰河巨獸來了，涼涼的！",
+  dune:"沙丘蠍王登場，沙暴來啦！"
+};
+function greetingLine(charId){ return GREETINGS[charId] || "準備好了，開始闖關！"; }
+var banterLastIdx = {};
+function pickBanterLine(kind){
+  var lines = BANTER[kind] || BANTER.correct;
+  var idx = Math.floor(Math.random() * lines.length);
+  if (lines.length > 1 && idx === banterLastIdx[kind]) idx = (idx + 1) % lines.length;
+  banterLastIdx[kind] = idx;
+  return lines[idx];
+}
+/* Show a line in panelP's banter strip, spoken by speaker's character.
+   Non-forced lines yield to a fresher line (e.g. evolution beats the
+   correct-answer taunt from the same answer). */
+function sayBanter(panelP, speaker, kind, opts){
+  opts = opts || {};
+  if (!panelP || !speaker || state.gameOver) return;
+  var token = state.token;
+  var show = function(){
+    if (token !== state.token || state.gameOver) return;
+    var now = Date.now();
+    if (!opts.force && panelP._banterAt && now - panelP._banterAt < 1800) return;
+    panelP._banterAt = now;
+    var bubble = el(panelP, "banter");
+    if (!bubble) return;
+    bubble.className = "banter-bubble from-" + speaker.team;
+    el(panelP, "banterWho").textContent = charById(speaker.charId).name;
+    el(panelP, "banterText").textContent = pickBanterLine(kind);
+    void bubble.offsetWidth;
+    bubble.classList.add("pop");
+    SFX.banter(speaker, kind);
+  };
+  if (opts.delay) setTimeout(show, opts.delay);
+  else show();
+}
+
+var WEATHERS = [
+  { id:"sunny",     name:"晴天",   effect:"雙方緩慢回血",        short:"每5秒雙方+2 HP" },
+  { id:"rain",      name:"下雨",   effect:"河流攻擊傷害 +4",     short:"河流傷害+4" },
+  { id:"thunder",   name:"打雷",   effect:"雙方偶爾被雷打 -3 HP", short:"雷擊雙方-3 HP" },
+  { id:"sandstorm", name:"沙塵暴", effect:"每題限時12秒，逾時洗牌", short:"限時12秒・逾時洗牌" },
+  { id:"snow",      name:"大雪",   effect:"冰凍時間 +2 秒",       short:"冰凍+2秒" }
+];
+function weatherDef(){
+  for (var i = 0; i < WEATHERS.length; i++)
+    if (WEATHERS[i].id === state.weather.id) return WEATHERS[i];
+  return WEATHERS[0];
+}
+function freezeMs(base){ return base + (state.weather.id === "snow" ? 2000 : 0); }
+function weatherIcon(id){
+  if (id === "sunny") return '<svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="#e08a00" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></g><circle cx="12" cy="12" r="4.6" fill="#ffd166" stroke="#e08a00" stroke-width="1.6"/></svg>';
+  if (id === "rain") return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15a4.5 4.5 0 1 1 .8-8.9A5.5 5.5 0 0 1 18.5 8 3.8 3.8 0 0 1 17.5 15Z" fill="#dbeeff"/><g stroke="#7fd4ff" stroke-width="2.2" stroke-linecap="round"><path d="M8 17.5l-1.2 3M12.5 17.5l-1.2 3M17 17.5l-1.2 3"/></g></svg>';
+  if (id === "thunder") return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14a4.5 4.5 0 1 1 .8-8.9A5.5 5.5 0 0 1 18.5 7 3.8 3.8 0 0 1 17.5 14Z" fill="#8f96c8"/><path d="M13 12 L9.5 19 h3 L10.8 23 L16 16.5 h-3.2 L14.5 12Z" fill="#ffd166" stroke="#e08a00" stroke-width="1"/></svg>';
+  if (id === "sandstorm") return '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#a86a1e" stroke-width="2.3" stroke-linecap="round"><path d="M3 8h11a3 3 0 1 0-3-3.2M2 13h15a3.2 3.2 0 1 1-3.2 3.4M4 18h8"/></g><circle cx="19" cy="6" r="1.4" fill="#c98a3a"/><circle cx="21" cy="11" r="1.2" fill="#c98a3a"/></svg>';
+  return '<svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="#2e7fb8" stroke-width="2.1" stroke-linecap="round"><path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10M12 2l-2.5 3M12 2l2.5 3M12 22l-2.5-3M12 22l2.5-3"/></g></svg>';
+}
+function buildWeatherLayer(id){
+  var html = "", i, left, delay, dur;
+  if (id === "sunny"){
+    for (i = 0; i < 10; i++){
+      left = (i * 37 + 9) % 96;
+      html += '<span class="w-spark" style="left:' + left + '%;top:' + ((i * 29 + 6) % 52) + '%;animation-delay:' + (i * 0.23) + 's"></span>';
+    }
+  } else if (id === "rain" || id === "thunder"){
+    for (i = 0; i < 26; i++){
+      left = (i * 41 + 5) % 102;
+      delay = -((i * 0.17) % 0.72);
+      dur = 0.58 + (i % 5) * 0.07;
+      html += '<span class="w-drop" style="left:' + left + '%;animation-delay:' + delay + 's;animation-duration:' + dur + 's"></span>';
+    }
+    if (id === "thunder"){
+      html += '<span class="w-cloud" style="left:2%;width:56%"></span><span class="w-cloud" style="left:44%;width:58%;animation-delay:-3s"></span>';
+      html += '<span class="w-bolt" style="left:16%"><svg viewBox="0 0 54 96" aria-hidden="true"><path d="M34 2 L12 52 h13 L18 94 L46 40 H31 L42 2Z" fill="#ffe97a" stroke="#f2b705" stroke-width="2.5" stroke-linejoin="round"/></svg></span>';
+      html += '<span class="w-bolt" style="left:68%"><svg viewBox="0 0 54 96" aria-hidden="true"><path d="M34 2 L12 52 h13 L18 94 L46 40 H31 L42 2Z" fill="#ffe97a" stroke="#f2b705" stroke-width="2.5" stroke-linejoin="round"/></svg></span>';
+    }
+  } else if (id === "sandstorm"){
+    for (i = 0; i < 20; i++){
+      var top = (i * 47 + 4) % 96;
+      delay = -((i * 0.31) % 1.15);
+      dur = 0.85 + (i % 4) * 0.18;
+      html += '<span class="w-sand" style="top:' + top + '%;width:' + (44 + (i % 4) * 22) + 'px;animation-delay:' + delay + 's;animation-duration:' + dur + 's"></span>';
+    }
+  } else { /* snow */
+    for (i = 0; i < 24; i++){
+      left = (i * 43 + 4) % 100;
+      delay = -((i * 0.53) % 4.6);
+      dur = 3.8 + (i % 5) * 0.45;
+      var size = 4 + (i % 4) * 1.8;
+      html += '<span class="w-flake" style="left:' + left + '%;width:' + size + 'px;height:' + size + 'px;animation-delay:' + delay + 's;animation-duration:' + dur + 's"></span>';
+    }
+  }
+  return html;
+}
+function weatherNextText(p){
+  var w = state.weather, tail = "・換天氣 " + w.clears + "/3關";
+  if (w.id === "sunny") return "回血 " + Math.max(1, Math.ceil((5000 - w.accMs) / 1000)) + "秒" + tail;
+  if (w.id === "thunder") return "雷擊 " + Math.max(1, Math.ceil(w.thunderMs / 1000)) + "秒" + tail;
+  if (w.id === "sandstorm"){
+    var left = (p && p.sandMsLeft != null) ? p.sandMsLeft : 12000;
+    return "限時 " + Math.max(0, Math.ceil(left / 1000)) + "秒" + tail;
+  }
+  return "換天氣 " + w.clears + "/3關";
+}
+function renderWeather(p, force){
+  if (!p) return;
+  var panel = $("panel" + p.team);
+  if (!panel || !el(p, "weatherbar")) return;
+  var def = weatherDef();
+  panel.setAttribute("data-weather", def.id);
+  var bar = el(p, "weatherbar");
+  bar.setAttribute("aria-label", "目前天氣：" + def.name + "，" + def.effect + "，雙方都受影響");
+  el(p, "wicon").innerHTML = weatherIcon(def.id);
+  el(p, "wname").textContent = def.name;
+  el(p, "weffect").textContent = def.short;
+  el(p, "wnext").textContent = weatherNextText(p);
+  var warn = (def.id === "thunder" && state.weather.thunderMs <= 1600)
+          || (def.id === "sandstorm" && p.sandMsLeft != null && p.sandMsLeft <= 3200);
+  bar.classList.toggle("warn", !!warn && !state.gameOver && !state.locked);
+  var layer = el(p, "weatherLayer");
+  if (layer && (force || layer.getAttribute("data-weather") !== def.id)){
+    layer.setAttribute("data-weather", def.id);
+    layer.innerHTML = buildWeatherLayer(def.id);
+  }
+}
+var weatherBannerTimer = null;
+function hideWeatherBanner(){
+  clearTimeout(weatherBannerTimer);
+  var b = $("weatherBanner");
+  if (b) b.classList.remove("show");
+}
+function showWeatherBanner(def){
+  var b = $("weatherBanner");
+  b.innerHTML = '<span class="wb-icon">' + weatherIcon(def.id) + '</span>'
+    + '<span>天氣變成「' + def.name + '」</span><span class="wb-effect">' + def.effect + '（雙方）</span>';
+  b.classList.remove("show"); void b.offsetWidth;
+  b.classList.add("show");
+  clearTimeout(weatherBannerTimer);
+  weatherBannerTimer = setTimeout(hideWeatherBanner, 2500);
+}
+function changeWeather(){
+  var pool = WEATHERS.filter(function(w){ return w.id !== state.weather.id; });
+  var next = pool[Math.floor(Math.random() * pool.length)];
+  state.weather.id = next.id;
+  state.weather.accMs = 0;
+  state.weather.thunderMs = 8000;
+  ["A","B"].forEach(function(t){ if (state.players[t]) state.players[t].sandMsLeft = 12000; });
+  state.weather.birdMs = 4500;
+  state.weather.warned = false;
+  ["A","B"].forEach(function(t){
+    var p = state.players[t];
+    renderWeather(p, true);
+    toast(p, "天氣變成「" + next.name + "」：" + next.effect + "（雙方都受影響）");
+    floatText(p, next.name + "！", "info");
+  });
+  showWeatherBanner(next);
+  ensureAudio();
+  SFX.weather(next.id);
+  updateAmbient();
+}
+function thunderStrikeBoth(){
+  SFX.thunderStrike();
+  screenFlash(false);
+  screenShake(false);
+  ["A","B"].forEach(function(t){
+    var p = state.players[t];
+    var layer = el(p, "weatherLayer");
+    if (layer){
+      layer.classList.remove("strike"); void layer.offsetWidth;
+      layer.classList.add("strike");
+      setTimeout(function(){ layer.classList.remove("strike"); }, 950);
+    }
+    var actual = Math.min(3, Math.max(0, p.hp - 1)); /* lightning never KOs */
+    p.hp -= actual;
+    fighterAnim(p, "hit");
+    floatText(p, actual > 0 ? "雷擊 -" + actual : "雷擊！保留 1 HP", "dmg");
+    toast(p, "打雷！雙方都被雷打到 -" + actual + " HP");
+    renderStats(p);
+    checkReversalReady(p);
+  });
+}
+function sandTimeUp(p){
+  /* sandstorm answer deadline expired for this player: options are
+     blown into a new order and the 12s clock restarts, no HP loss */
+  p.sandMsLeft = 12000;
+  shuffleStageOptions(p);
+  floatText(p, "時間到！沙塵洗牌", "info");
+  toast(p, "沙塵暴限時 12 秒到！選項被吹亂重新洗牌，重新計時");
+  SFX.sandShuffle();
+  renderWeather(p);
+}
+function weatherTick(ms){
+  if (state.gameOver || state.locked || !state.players.A || !state.players.B) return;
+  var w = state.weather;
+  if (w.id === "sunny"){
+    w.accMs += ms;
+    w.birdMs -= ms;
+    if (w.birdMs <= 0){ w.birdMs = 5500 + Math.random() * 4500; SFX.bird(); }
+    if (w.accMs >= 5000){
+      w.accMs = 0;
+      var healedAny = false;
+      ["A","B"].forEach(function(t){
+        var p = state.players[t];
+        var healed = Math.min(2, MAX_HP - p.hp);
+        if (healed > 0 && p.hp > 0){
+          p.hp += healed; healedAny = true;
+          floatText(p, "晴天 +" + healed, "heal");
+          renderStats(p);
+        }
+      });
+      if (healedAny) SFX.sunnyHeal();
+    }
+  } else if (w.id === "thunder"){
+    w.thunderMs -= ms;
+    if (w.thunderMs <= 0){
+      w.thunderMs = 8000;
+      thunderStrikeBoth();
+    }
+  } else if (w.id === "sandstorm"){
+    /* each side has its own 12s answer clock; it pauses while that
+       side is frozen, answer-locked, covered or picking a summon */
+    ["A","B"].forEach(function(t){
+      var p = state.players[t];
+      if (p.sandMsLeft == null) p.sandMsLeft = 12000;
+      if (p.locked || isCovered(p) || Date.now() < p.frozenUntil || isAnswerLocked(p)) return;
+      var tray = el(p, "sumtray");
+      if (tray && !tray.classList.contains("hidden")) return;
+      p.sandMsLeft -= ms;
+      if (p.sandMsLeft <= 0) sandTimeUp(p);
+    });
+  }
+  renderWeather(state.players.A);
+  renderWeather(state.players.B);
+}
+
+/* ================= FIREWORKS (勝利煙火) ================= */
+var fireworksRaf = null, fireworksToken = 0;
+function stopFireworks(){
+  fireworksToken++;
+  if (fireworksRaf) cancelAnimationFrame(fireworksRaf);
+  fireworksRaf = null;
+  var cv = $("fireworks");
+  if (cv){
+    var ctx = cv.getContext("2d");
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    cv.classList.add("hidden");
+  }
+}
+function launchFireworks(){
+  if (reducedMotion) return;
+  stopFireworks();
+  var token = ++fireworksToken;
+  var cv = $("fireworks");
+  cv.classList.remove("hidden");
+  cv.width = window.innerWidth; cv.height = window.innerHeight;
+  var ctx = cv.getContext("2d");
+  var colors = ["#ffd166","#4fc3e8","#f07f3c","#8bf0a4","#ff8fab","#b48ae0","#ffffff"];
+  var parts = [], start = Date.now(), lastBurst = -9999, burstCount = 0;
+  function burst(now){
+    burstCount++;
+    var cx = cv.width * (0.12 + Math.random() * 0.76);
+    var cy = cv.height * (0.1 + Math.random() * 0.42);
+    var color = colors[burstCount % colors.length];
+    for (var i = 0; i < 46; i++){
+      var ang = (i / 46) * Math.PI * 2 + Math.random() * 0.14;
+      var speed = 2.2 + Math.random() * 3.6;
+      parts.push({ x:cx, y:cy, vx:Math.cos(ang) * speed, vy:Math.sin(ang) * speed,
+                   life:1, decay:0.011 + Math.random() * 0.01, color:color, r:2 + Math.random() * 2.4 });
+    }
+    SFX.firework((cx / cv.width) * 1.4 - 0.7);
+    lastBurst = now;
+  }
+  (function frame(){
+    if (token !== fireworksToken) return;
+    var now = Date.now(), t = now - start;
+    if (t < 3300 && now - lastBurst > 460) burst(now);
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    parts = parts.filter(function(pt){ return pt.life > 0; });
+    parts.forEach(function(pt){
+      pt.x += pt.vx; pt.y += pt.vy;
+      pt.vx *= 0.985; pt.vy = pt.vy * 0.985 + 0.045;
+      pt.life -= pt.decay;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, pt.life);
+      ctx.fillStyle = pt.color;
+      ctx.shadowColor = pt.color; ctx.shadowBlur = 9;
+      ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    });
+    if (t < 4600 || parts.length) fireworksRaf = requestAnimationFrame(frame);
+    else { ctx.clearRect(0, 0, cv.width, cv.height); cv.classList.add("hidden"); fireworksRaf = null; }
+  })();
+}
+
 /* ================= WIN ================= */
 function win(winner, reason){
   if (state.gameOver) return;
   state.gameOver = true;
   cancelMini(); cancelEvent(); cancelChest();
+  stopAmbient(); hideWeatherBanner();
   closeAllSummonTrays();
   clearInterval(state.timerId);
   var loser = opponent(winner);
@@ -5321,6 +5979,8 @@ function win(winner, reason){
   });
   renderStats(winner); renderStats(loser);
   renderItems(winner); renderItems(loser);
+  el(winner, "fighter").classList.add("dancing"); /* victory dance on the panel first */
+  floatText(winner, "勝利舞！", "heal");
   if (reason === "door") SFX.door(winner); else SFX.ko(loser);
   var winToken = state.token;
   setTimeout(function(){ if (winToken === state.token) SFX.win(winner); }, reason === "door" ? 550 : 750);
@@ -5343,6 +6003,24 @@ function win(winner, reason){
   setTimeout(function(){
     if (token !== state.token) return;
     $("winArt").innerHTML = charSVG(winner.charId);
+    $("winArt").classList.add("dancing");
+    var wrap = $("winArtWrap");
+    wrap.querySelectorAll(".dance-note").forEach(function(n){ n.remove(); });
+    [["♪","6%","18%","0s","26px"],["♫","84%","8%",".45s","30px"],["♪","72%","42%",".9s","22px"],["♬","2%","48%","1.25s","24px"]].forEach(function(cfg){
+      var note = document.createElement("span");
+      note.className = "dance-note";
+      note.textContent = cfg[0];
+      note.style.left = cfg[1]; note.style.top = cfg[2];
+      note.style.animationDelay = cfg[3]; note.style.fontSize = cfg[4];
+      wrap.appendChild(note);
+    });
+    $("winSpeech").textContent = charById(winner.charId).name + "：「" + pickBanterLine("win") + "」";
+    $("loseArt").innerHTML = charSVG(loser.charId);
+    $("loseArt").classList.add("sway");
+    $("loseSpeech").textContent = charById(loser.charId).name + "：「" + pickBanterLine("lose") + "」";
+    SFX.dance(winner);
+    SFX.banter(winner, "win");
+    setTimeout(function(){ if (token === state.token) SFX.banter(loser, "lose"); }, 900);
     $("winTitle").textContent = winner.name + " 獲勝！";
     $("winReason").textContent = reason === "door"
       ? "拼出密碼「" + PASSWORD + "」，率先打開大地之門（勝利獎勵 +200 分）"
@@ -5352,6 +6030,7 @@ function win(winner, reason){
     $("victoryOverlay").classList.remove("hidden");
     setupSlot(winner);
     launchConfetti();
+    launchFireworks();
   }, 1150);
 }
 function renderScoreTable(){
@@ -5526,6 +6205,7 @@ $("eventBtn").addEventListener("click", function(){ ensureAudio(); SFX.click(); 
 function backToSelect(){
   state.token++;
   cancelMini(); cancelEvent(); cancelSummon(); cancelChest();
+  stopAmbient(); hideWeatherBanner(); stopFireworks();
   state.eventPending = false; state.treasureBonus = null;
   state.gameOver = true;
   clearInterval(state.timerId);
@@ -5546,6 +6226,7 @@ document.querySelectorAll(".mute-btn").forEach(function(b){
     ensureAudio();
     muted = !muted;
     renderMuteBtns();
+    updateAmbient();
     if (!muted) SFX.click();
   });
 });
