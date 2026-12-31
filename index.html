@@ -824,7 +824,7 @@
   /* ===== TERRAIN (地形變化) ===== */
   .panel { overflow:hidden; }
   .panel > .stats, .panel > .play-area, .panel > .bottom-bar { position:relative; z-index:2; }
-  .terrain-layer { position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden; transition:background .8s ease; }
+  .terrain-layer { position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden; } /* static background: no weather/terrain animation */
   .terrain-layer svg { position:absolute; left:0; right:0; bottom:0; width:100%; height:58%; display:block; opacity:.62; }
   .panel[data-terrain="upstream"] .terrain-layer { background:linear-gradient(180deg, rgba(70,150,110,.20), rgba(20,70,60,.10) 55%, rgba(30,110,140,.28)); }
   .panel[data-terrain="midstream"] .terrain-layer { background:linear-gradient(180deg, rgba(90,170,90,.18), rgba(30,90,70,.10) 55%, rgba(35,130,170,.26)); }
@@ -839,20 +839,7 @@
   }
   .terrain-badge.pulse { animation:terrainPulse .8s ease; }
   @keyframes terrainPulse { 0%{transform:scale(1)} 35%{transform:scale(1.22); background:rgba(185,111,18,.9); color:#fff} 100%{transform:scale(1)} }
-  .t-flow { stroke-dasharray:14 10; animation:tFlow 1.1s linear infinite; }
-  @keyframes tFlow { to { stroke-dashoffset:-24; } }
-  .t-wave { animation:tWave 2.6s ease-in-out infinite alternate; }
-  @keyframes tWave { from{transform:translateX(-14px)} to{transform:translateX(14px)} }
-  .t-lava { animation:tLava 1.5s ease-in-out infinite alternate; }
-  @keyframes tLava { from{opacity:.55} to{opacity:1} }
-  .t-smoke { animation:tSmoke 3.4s ease-in-out infinite alternate; }
-  @keyframes tSmoke { from{transform:translate(0,4px); opacity:.55} to{transform:translate(10px,-8px); opacity:.95} }
-  .t-spark { transform-origin:center; transform-box:fill-box; animation:tSpark 1.6s ease-in-out infinite alternate; }
-  @keyframes tSpark { from{transform:scale(.65) rotate(-8deg); opacity:.45} to{transform:scale(1.18) rotate(8deg); opacity:1} }
-  .t-drift { animation:tDrift 5s ease-in-out infinite alternate; }
-  @keyframes tDrift { from{transform:translateX(-10px)} to{transform:translateX(16px)} }
-  .t-glow { animation:tGlow 1.8s ease-in-out infinite alternate; }
-  @keyframes tGlow { from{opacity:.35} to{opacity:.9} }
+  /* terrain artwork is static (river/lava/cloud shapes do not move) */
   /* next-event meter in the spine */
   .event-meter {
     display:flex; flex-direction:column; align-items:center; gap:3px; color:#ffe9b8;
@@ -1160,7 +1147,7 @@
     .fighter.bob .art, .ult-btn.ready, .opt-btn.peek, .match-btn.peek, .pw-btn.peek, .freeze-overlay svg,
     body.shake, body.shake-big, #gameScreen.ult-mode, .slot-lights i, .reel.win-cell, .lock-overlay svg,
     .fighter.on-fire .flame-ring, .bet-btn.has-bet, .mini-side.winner, .mini-side.winner .m-art, .mini-clock.urgent,
-    .t-flow, .t-wave, .t-lava, .t-smoke, .t-spark, .t-drift, .t-glow, .event-art, .event-meter.ready, #eventOverlay::before, .event-fx { animation: none !important; }
+    .event-art, .event-meter.ready, #eventOverlay::before, .event-fx { animation: none !important; }
   }
 
   /* ===== CHAR CARD LAYOUT FIX: icon on top, full horizontal name below ===== */
@@ -1259,7 +1246,6 @@
     border-radius:11px; padding:3px 10px; border:2px solid rgba(255,255,255,.35);
     background:linear-gradient(180deg, rgba(255,214,110,.92), rgba(240,160,50,.92)); color:#4a2c05;
     font-weight:900; font-size:13px; line-height:1.2; box-shadow:0 3px 0 rgba(0,0,0,.35);
-    transition:background .6s ease, color .6s ease;
   }
   .weather-bar .w-icon { width:20px; height:20px; flex:none; display:grid; place-items:center; }
   .weather-bar .w-icon svg { width:20px; height:20px; display:block; }
@@ -1271,44 +1257,7 @@
   .panel[data-weather="thunder"] .weather-bar { background:linear-gradient(180deg, rgba(70,66,110,.97), rgba(38,34,72,.97)); color:#ffeeb0; }
   .panel[data-weather="sandstorm"] .weather-bar { background:linear-gradient(180deg, rgba(222,170,92,.96), rgba(176,116,44,.96)); color:#4a2c05; }
   .panel[data-weather="snow"] .weather-bar { background:linear-gradient(180deg, rgba(225,244,255,.97), rgba(165,212,242,.97)); color:#14486e; }
-  .weather-bar.warn { animation:weatherWarn .45s ease-in-out infinite alternate; }
-  @keyframes weatherWarn { from{filter:brightness(1)} to{filter:brightness(1.45)} }
-  .weather-layer { position:absolute; inset:0; z-index:1; pointer-events:none; overflow:hidden; transition:background .8s ease; }
-  .panel[data-weather="sunny"] .weather-layer { background:radial-gradient(420px 240px at 78% -6%, rgba(255,224,130,.38), transparent 62%), linear-gradient(180deg, rgba(255,214,110,.10), transparent 46%); }
-  .panel[data-weather="rain"] .weather-layer { background:linear-gradient(180deg, rgba(30,80,130,.34), rgba(20,60,105,.16) 60%, rgba(40,120,180,.22)); }
-  .panel[data-weather="thunder"] .weather-layer { background:linear-gradient(180deg, rgba(24,22,54,.5), rgba(30,28,66,.26) 58%, rgba(20,18,44,.4)); }
-  .panel[data-weather="sandstorm"] .weather-layer { background:linear-gradient(180deg, rgba(214,160,80,.30), rgba(190,130,55,.18) 58%, rgba(160,105,40,.28)); }
-  .panel[data-weather="snow"] .weather-layer { background:linear-gradient(180deg, rgba(205,235,255,.30), rgba(180,220,250,.14) 58%, rgba(230,246,255,.24)); }
-  .w-drop { position:absolute; top:-42px; width:2.5px; height:17px; border-radius:3px;
-    background:linear-gradient(180deg, transparent, rgba(175,228,255,.95)); animation:wRain .72s linear infinite; }
-  @keyframes wRain { from{transform:translate(0,-30px)} to{transform:translate(-46px,760px)} }
-  .w-flake { position:absolute; top:-24px; border-radius:50%; background:#ffffff; opacity:.92;
-    box-shadow:0 0 7px rgba(255,255,255,.9); animation:wSnow 4.6s linear infinite; }
-  @keyframes wSnow { 0%{transform:translate(0,-20px)} 30%{transform:translate(20px,190px)} 55%{transform:translate(-14px,360px)} 80%{transform:translate(16px,540px)} 100%{transform:translate(-6px,730px)} }
-  .w-sand { position:absolute; left:-70px; height:3.5px; border-radius:99px;
-    background:linear-gradient(90deg, transparent, rgba(255,226,160,.85), transparent); animation:wSand 1.15s linear infinite; }
-  @keyframes wSand { from{transform:translateX(0)} to{transform:translateX(820px)} }
-  .w-spark { position:absolute; width:7px; height:7px; border-radius:50%; background:#ffe9a8;
-    box-shadow:0 0 12px 3px rgba(255,214,110,.85); animation:wSpark 2.2s ease-in-out infinite alternate; }
-  @keyframes wSpark { from{opacity:.25; transform:scale(.65)} to{opacity:1; transform:scale(1.25)} }
-  .w-cloud { position:absolute; top:-16px; height:44px; border-radius:99px; background:rgba(38,36,72,.72);
-    filter:blur(1px); animation:wCloud 7s ease-in-out infinite alternate; }
-  @keyframes wCloud { from{transform:translateX(-16px)} to{transform:translateX(22px)} }
-  .w-bolt { position:absolute; top:6%; width:54px; height:96px; opacity:0; filter:drop-shadow(0 0 16px rgba(255,230,120,1)); }
-  .w-bolt svg { width:100%; height:100%; display:block; }
-  .weather-layer.strike .w-bolt { animation:wBolt .42s steps(2) 2; }
-  @keyframes wBolt { 0%,100%{opacity:0} 25%,70%{opacity:1} }
-  #weatherBanner {
-    position:fixed; top:12px; left:50%; transform:translate(-50%,-16px); z-index:54; pointer-events:none;
-    display:flex; align-items:center; gap:9px; max-width:94vw;
-    background:linear-gradient(180deg,#fffaf0,#f7ead2); color:#4a3421; border:3.5px solid #ffd166;
-    border-radius:999px; padding:8px 20px; font-weight:900; font-size:clamp(15px,2.6vh,21px); line-height:1.25;
-    box-shadow:0 16px 40px rgba(0,0,0,.55); opacity:0; transition:opacity .25s ease, transform .25s ease; text-align:center;
-  }
-  #weatherBanner.show { opacity:1; transform:translate(-50%,0); }
-  #weatherBanner .wb-icon { width:28px; height:28px; flex:none; }
-  #weatherBanner .wb-icon svg { width:100%; height:100%; display:block; }
-  #weatherBanner .wb-effect { color:#b96f12; }
+  .weather-bar.warn { filter:brightness(1.18); border-color:#ffffff; } /* static warning highlight, no flashing */
   /* banter strip: its own row between arena and options, never covers the question */
   .fighter { width:clamp(72px,13.5vh,124px); }
   .banter-row { flex:none; display:flex; align-items:center; min-height:34px; }
@@ -1367,7 +1316,6 @@
     .banter-bubble { font-size:12px; padding:2px 9px 2px 4px; }
     .banter-who { font-size:10px; padding:1px 6px; }
     .fighter { width:46px; }
-    #weatherBanner { top:8px; padding:6px 14px; }
     .panel { gap:4px; padding-top:5px; }
     .stats { gap:3px; }
     .bar { height:12px; }
@@ -1393,9 +1341,8 @@
     .win-art { width:84px; height:84px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .w-drop, .w-flake, .w-sand, .w-spark, .w-cloud, .weather-layer.strike .w-bolt,
     .banter-bubble.pop, .fighter.dancing .art, .win-art.dancing, .dance-note,
-    .lose-art.sway, .weather-bar.warn { animation:none !important; }
+    .lose-art.sway { animation:none !important; }
     .dance-note { display:none; }
   }
   /* ===== GUARD / SCIENCE CARDS / BADGES / OUTFITS ===== */
@@ -1868,15 +1815,15 @@
 
   /* ===== PERFORMANCE (小遊戲順暢模式) =====
      The mini-game overlay is opaque, so the whole battle screen behind
-     it (weather particles, terrain SVG animation, fighter bobbing,
-     pulsing buttons, backdrop blur) is hidden and paused instead of
+     it (fighter bobbing, pulsing buttons, backdrop blur) is hidden and
+     paused instead of
      being painted under the overlay. Moving mini-game objects are
      positioned with transform only (see the JS engines), so a frame
      never triggers layout. body.perf-lite / .perf-ultra are added by
      the automatic frame-rate monitor when a tablet is struggling. */
   body.mini-active { overflow:hidden; }
   body.mini-active #gameScreen, body.mini-active #selectScreen,
-  body.mini-active #fxLayer, body.mini-active #weatherBanner,
+  body.mini-active #fxLayer,
   body.mini-active #flashOverlay, body.mini-active #ultBanner { visibility:hidden !important; }
   body.mini-active #gameScreen *, body.mini-active #selectScreen * { animation-play-state:paused !important; }
   #miniOverlay { background:linear-gradient(180deg,#121820,#261c12); contain:layout paint; }
@@ -1907,12 +1854,7 @@
   body.mini-active .river-stone { box-shadow:0 5px 0 #b96f12; }
   body.mini-active .hard-mineral { box-shadow:0 5px 0 rgba(0,0,0,.3); }
   /* auto lite/ultra: drop glows, blur and ambient animation everywhere */
-  body.perf-lite .weather-layer .w-flake, body.perf-lite .weather-layer .w-spark,
   body.perf-lite .event-meter .em-dots i.on, body.perf-lite .particle { box-shadow:none; }
-  body.perf-lite .w-cloud { filter:none; }
-  body.perf-lite .t-flow, body.perf-lite .t-wave, body.perf-lite .t-lava,
-  body.perf-lite .t-smoke, body.perf-lite .t-spark, body.perf-lite .t-drift,
-  body.perf-lite .t-glow { animation:none !important; }
   body.perf-lite .fighter .flame-ring { filter:none; animation:none; }
   body.perf-lite .freeze-overlay, body.perf-lite .lock-overlay { backdrop-filter:none; }
   body.perf-lite .fighter .art svg, body.perf-lite .summon-card .s-art svg,
@@ -1929,9 +1871,8 @@
   body.perf-ultra .fighter.bob .art, body.perf-ultra .ult-btn.ready,
   body.perf-ultra .summon-btn.ready, body.perf-ultra .bet-btn.has-bet,
   body.perf-ultra .reversal-btn.ready, body.perf-ultra .event-meter.ready,
-  body.perf-ultra .weather-bar.warn, body.perf-ultra .opt-btn.peek,
+  body.perf-ultra .opt-btn.peek,
   body.perf-ultra .match-btn.peek, body.perf-ultra .pw-btn.peek { animation:none !important; }
-  body.perf-ultra .weather-layer .w-drop, body.perf-ultra .weather-layer .w-sand { opacity:.75; }
 
 </style>
 </head>
@@ -1996,7 +1937,6 @@
 <div id="countdown" class="hidden"><div class="cd-num" id="cdNum">3</div></div>
 <canvas id="confetti" class="hidden"></canvas>
 <canvas id="fireworks" class="hidden"></canvas>
-<div id="weatherBanner" role="status" aria-live="polite"></div>
 
 
 <!-- ===== RANDOM EVENT ===== -->
@@ -2072,7 +2012,7 @@
       <li><b>道具卡抽卡：</b>每答對 2 題抽一張道具卡（配對完成算 1 題），連對抽得更快。<b>冰凍</b>凍住對手、<b>護盾</b>擋下一次攻擊、<b>雙倍</b>下一次攻擊傷害加倍、<b>偷看</b>提示正確答案。</li>
       <li><b>角色養成：</b>贏的一方角色得 60 經驗值、輸的也有 20。角色升級絕招傷害變高，<b>Lv3 解鎖強化絕招</b>。六位角色一開始<b>全部開放</b>，不用解鎖。養成進度會<b>保存在這台裝置的瀏覽器裡</b>，連續再玩、重新選角、重新整理頁面都不會消失（換裝置或清除瀏覽資料才會重置），和電與磁 PK 版一樣。</li>
       <li><b>溫和互嗆＋勝利舞：</b>角色會用大地科學梗互相打氣嗆聲，像「我比花崗岩還硬！」「河流要把你沖到下游了！」答錯時對方會說「地震了嗎？站穩再答！」進化、召喚、逆轉、絕招也都有台詞，台詞泡泡只出現在該邊的專屬位置、<b>不會擋住題目</b>。贏的角色會<b>跳勝利舞、放煙火</b>，輸的角色會說「下次我會贏回來！」</li>
-      <li><b>天氣系統：</b>兩邊<b>同一種天氣、一起受影響</b>，每過 <b>3 關（兩隊合計）</b>換一次天氣，頂欄會顯示目前天氣和效果，背景和音效也會跟著變。<b>晴天</b>雙方每 5 秒回復 2 HP；<b>下雨</b>河流攻擊變強（河流精靈普攻與絕招 +4 傷害、河流巨鱷召喚 +6）；<b>打雷</b>每 8 秒雷擊雙方各 -3 HP（至少保留 1 HP，不會被雷打到輸）；<b>沙塵暴</b>答題時間縮短——平常答題不限時，沙塵暴時<b>每題限時 12 秒</b>（頂欄顯示各自的倒數，答對或換新題就重新計時），時間到還沒答完，沙塵會吹亂該邊選項位置重新洗牌並重新計時，不扣血；選項一樣看得清楚、點得到；<b>大雪</b>冰凍時間 +2 秒（冰凍道具 6 秒、河流與冰河絕招和寶箱凍結 5 秒），被凍住時解凍更慢。操作小遊戲進行時天氣效果暫停。</li>
+      <li><b>天氣系統：</b>兩邊<b>同一種天氣、一起受影響</b>，每過 <b>3 關（兩隊合計）</b>換一次天氣，頂欄徽章會顯示目前天氣和效果（沒有天氣動畫，背景保持靜態，畫面不會被雨雪遮住）。<b>晴天</b>雙方每 5 秒回復 2 HP；<b>下雨</b>河流攻擊變強（河流精靈普攻與絕招 +4 傷害、河流巨鱷召喚 +6）；<b>打雷</b>每 8 秒雷擊雙方各 -3 HP（至少保留 1 HP，不會被雷打到輸）；<b>沙塵暴</b>答題時間縮短——平常答題不限時，沙塵暴時<b>每題限時 12 秒</b>（頂欄顯示各自的倒數，答對或換新題就重新計時），時間到還沒答完，沙塵會吹亂該邊選項位置重新洗牌並重新計時，不扣血；選項一樣看得清楚、點得到；<b>大雪</b>冰凍時間 +2 秒（冰凍道具 6 秒、河流與冰河絕招和寶箱凍結 5 秒），被凍住時解凍更慢。操作小遊戲進行時天氣效果暫停。</li>
       <li><b>閃避格擋：</b>絕招、召喚獸、逆轉絕招等<b>大攻擊</b>飛過來時，被攻擊那一邊會跳出藍色<b>「格擋！」</b>按鈕，趕快點下去減傷：越接近打中才點，格擋越強；<b>最後一瞬間點中是「完美格擋」</b>，完全不受傷，還把一半傷害<b>反彈</b>回去！有護盾時護盾會自動擋下，不用格擋；被冰凍時不能格擋。</li>
       <li><b>大地科學卡：</b>答對選擇題／圖片題會掉落一張<b>大地科學卡</b>（花崗岩、化石、河流、火山……共 12 張，分岩石、河流、大地三套），卡片上有小知識。同一場<b>集滿一套</b>獎勵 +60 分並回復 12 HP；重複卡換 +15 分。收集進度會<b>保存在這台裝置</b>，選角畫面點「卡片徽章」看圖鑑。</li>
       <li><b>成就徽章：</b>格擋、完美反彈、集卡、連擊、召喚、逆轉、獲勝、換造型都能解鎖徽章，徽章牆同樣保存在這台裝置，跨場累積。</li>
@@ -3532,10 +3472,6 @@ var SFX = {
     tone(1568, 0.2, "sine", 0, 0.06, -0.35, 1870);
     tone(2093, 0.24, "sine", 0.1, 0.055, 0.35, 2489);
   },
-  bird:function(){
-    var pan = Math.random() < 0.5 ? -0.45 : 0.45;
-    [2093, 2637, 2349].forEach(function(f, i){ tone(f, 0.1, "sine", i * 0.09, 0.045, pan, f * 1.14); });
-  },
   firework:function(pan){
     thump(0, 0.2, pan || 0, 150, 52);
     noiseHit(0.42, 0.03, 0.13, pan || 0, 2400, 0.8, "bandpass", 700);
@@ -3553,40 +3489,6 @@ var SFX = {
     });
   }
 };
-/* looping weather ambience (rain / thunder rumble / sand wind / snow hush) */
-var ambientNodes = null;
-function stopAmbient(){
-  if (!ambientNodes) return;
-  var nodes = ambientNodes; ambientNodes = null;
-  try {
-    var t = audioCtx.currentTime;
-    nodes.gain.gain.cancelScheduledValues(t);
-    nodes.gain.gain.setValueAtTime(nodes.gain.gain.value, t);
-    nodes.gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
-    nodes.src.stop(t + 0.55);
-  } catch(e){}
-}
-function updateAmbient(){
-  stopAmbient();
-  if (muted || !audioCtx || !noiseBuf || state.gameOver || state.locked) return;
-  if (!state.players.A || $("gameScreen").classList.contains("hidden")) return;
-  var conf = {
-    rain:{ type:"bandpass", freq:1350, q:0.55, gain:0.026 },
-    thunder:{ type:"lowpass", freq:210, q:0.6, gain:0.02 },
-    sandstorm:{ type:"bandpass", freq:540, q:0.75, gain:0.024 },
-    snow:{ type:"highpass", freq:4200, q:0.7, gain:0.006 }
-  }[state.weather.id];
-  if (!conf) return; /* sunny: birds instead of a loop */
-  var src = audioCtx.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
-  var f = audioCtx.createBiquadFilter(); f.type = conf.type; f.frequency.value = conf.freq; f.Q.value = conf.q;
-  var g = audioCtx.createGain();
-  g.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-  g.gain.exponentialRampToValueAtTime(conf.gain, audioCtx.currentTime + 0.9);
-  src.connect(f); f.connect(g); g.connect(masterGain);
-  src.start();
-  ambientNodes = { src:src, gain:g };
-}
-
 /* ================= STATE ================= */
 var MAX_HP = 180;
 var WRONG_DMG = 10, LOCK_MS = 3000, MAX_WRONG = 2; /* wrong: -10 HP + 3s answer lock, max 2 tries per question */
@@ -3604,7 +3506,7 @@ var state = {
   eventActive:false, eventPending:false, eventClears:0, eventCount:0, lastEvent:null, treasureBonus:null, eventTimers:[], eventTargetTeam:null,
   summonActive:false, summonTimers:[], cinematicTeam:null,
   chest:null, chestTimer:null, lastChestTeam:null, chestSameSide:0, reversalActive:false,
-  weather:{ id:"sunny", clears:0, accMs:0, thunderMs:8000, birdMs:5000, warned:false }
+  weather:{ id:"sunny", clears:0, accMs:0, thunderMs:8000 }
 };
 CHARACTERS.forEach(function(c){ state.progression.chars[c.id] = { xp:0, wins:0 }; });
 var XP_LEVELS = [0, 60, 140, 240, 360]; /* cumulative XP for Lv1..Lv5 */
@@ -4105,7 +4007,6 @@ function panelHTML(p){
   }).join("");
   return ''
   + '<div class="terrain-layer" data-el="terrainLayer" aria-hidden="true">'+terrainSVG(terrainForLevel(0).id)+'</div>'
-  + '<div class="weather-layer" data-el="weatherLayer" aria-hidden="true"></div>'
   + '<div class="weather-bar" data-el="weatherbar" role="status" aria-label="目前天氣">'
   +   '<span class="w-icon" data-el="wicon"></span><span class="w-name" data-el="wname"></span>'
   +   '<span class="w-effect" data-el="weffect"></span><span class="w-next" data-el="wnext"></span></div>'
@@ -4219,8 +4120,8 @@ function initGame(){
   state.usedKeys = {};
   Object.keys(drawn.keys).forEach(function(k){ state.usedKeys[k] = true; });
   state.winInfo = null; state.slotSpun = false;
-  state.weather = { id:"sunny", clears:0, accMs:0, thunderMs:8000, birdMs:5000, warned:false };
-  stopAmbient(); hideWeatherBanner(); stopFireworks();
+  state.weather = { id:"sunny", clears:0, accMs:0, thunderMs:8000 };
+  stopFireworks();
   state.itemRewards = [0,1,2,3].map(function(){ return ITEM_KEYS[Math.floor(Math.random()*4)]; });
   var nameA = ($("nameA").value || "藍隊").trim().slice(0,6) || "藍隊";
   var nameB = ($("nameB").value || "紅隊").trim().slice(0,6) || "紅隊";
@@ -4273,7 +4174,6 @@ function countdown(){
     ["A","B"].forEach(function(t){
       toast(state.players[t], "獲得道具卡：" + ITEMS[state.itemRewards[0]].name + "・天氣：" + weatherDef().name);
     });
-    updateAmbient();
     scheduleChest(16000 + Math.random()*12000); /* first mystery chest */
   }, seq.length*800);
 }
@@ -4500,7 +4400,7 @@ var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matche
    and steps the level down (never up mid-game, so it cannot oscillate)
    when frames stay slow. Higher levels spawn fewer simultaneous
    targets on BOTH sides equally, drop glows/blur/ambient animation
-   (CSS above), thin the weather particles and cap the mini-game
+   (CSS above) and cap the mini-game
    update rate, so a low-end classroom tablet stays smooth. */
 var PERF = (function(){
   var cores = navigator.hardwareConcurrency || 8;
@@ -4527,10 +4427,6 @@ function applyPerfLevel(level){
   document.body.classList.toggle("perf-ultra", level >= 2);
   document.body.setAttribute("data-perf-level", level);
   if (state.mini && state.mini.active) trimMiniToCaps();
-  else if (state.players && state.players.A && state.players.B){
-    renderWeather(state.players.A, true);
-    renderWeather(state.players.B, true);
-  }
 }
 function perfMonitorFrame(ts, rawDt){
   if (!rawDt || rawDt > 100 || PERF.level >= 2) return; /* tab switch / intro gap */
@@ -6280,11 +6176,6 @@ function finishMini(winner){
   m.active = false; m.phase = "idle";
   $("miniOverlay").classList.add("hidden");
   document.body.classList.remove("mini-active");
-  if (PERF.level !== m.perfAtStart && state.players.A && state.players.B){
-    /* frame monitor stepped the level down: rebuild weather thinner */
-    renderWeather(state.players.A, true);
-    renderWeather(state.players.B, true);
-  }
   /* resume freeze / answer-lock clocks where they left off */
   ["A","B"].forEach(function(t){
     var pl = state.players[t];
@@ -7399,7 +7290,7 @@ function terrainSVG(id){
     return '<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' + inner + '</svg>';
   };
   var spark = function(x,y,c,d){
-    return '<path class="t-spark" style="animation-delay:'+d+'s" d="M'+x+' '+(y-11)+' l3 8 8 3 -8 3 -3 8 -3-8 -8-3 8-3Z" fill="'+c+'"/>';
+    return '<path d="M'+x+' '+(y-11)+' l3 8 8 3 -8 3 -3 8 -3-8 -8-3 8-3Z" fill="'+c+'"/>';
   };
   if (id === "upstream") return wrap(
     '<circle cx="344" cy="38" r="22" fill="#ffd166" opacity=".85"/>'
@@ -7418,7 +7309,7 @@ function terrainSVG(id){
     + '<path d="M-10 240 L-10 172 Q110 128 220 162 T410 150 L410 240Z" fill="#38603e"/>'
     + '<path d="M-16 196 Q90 150 168 188 T330 176 Q382 168 416 190 L416 240 L-16 240Z" fill="#2e7fb8" opacity=".85"/>'
     + '<path class="t-flow" d="M-10 204 Q96 162 172 196 T334 186 Q384 178 410 196" fill="none" stroke="#c9efff" stroke-width="7" stroke-linecap="round"/>'
-    + '<path class="t-flow" style="animation-duration:1.6s" d="M-10 224 Q110 190 200 218 T410 214" fill="none" stroke="#8fe0ff" stroke-width="5" stroke-linecap="round"/>'
+    + '<path d="M-10 224 Q110 190 200 218 T410 214" fill="none" stroke="#8fe0ff" stroke-width="5" stroke-linecap="round"/>'
     + '<g fill="#22472c"><path d="M66 150 l14-36 14 36Z"/><path d="M104 158 l11-28 11 28Z"/><path d="M292 146 l14-36 14 36Z"/><path d="M330 154 l11-28 11 28Z"/></g>'
     + '<g fill="#a8b2ba"><ellipse cx="150" cy="206" rx="17" ry="10"/><ellipse cx="258" cy="196" rx="14" ry="9"/><ellipse cx="356" cy="212" rx="15" ry="9"/></g>');
   if (id === "downstream") return wrap(
@@ -7451,8 +7342,8 @@ function terrainSVG(id){
     + '<path d="M176 62 L238 62 L250 96 L164 96Z" fill="#54331e"/>'
     + '<ellipse cx="207" cy="63" rx="31" ry="9" fill="#ff7a2e"/>'
     + '<path class="t-lava" d="M188 70 q4 42-10 74 q-10 24-4 52 l22 0 q-4-34 4-62 q8-30 4-64Z" fill="#ff8a3c"/>'
-    + '<path class="t-lava" style="animation-delay:.5s" d="M226 70 q10 38 22 66 q10 26 20 44 l-20 6 q-12-30-20-58 q-7-28-8-58Z" fill="#ff6a1e"/>'
-    + '<path class="t-lava" style="animation-delay:.25s" d="M205 72 q2 30-3 54 l14 2 q-2-28 1-54Z" fill="#ffb340"/>'
+    + '<path d="M226 70 q10 38 22 66 q10 26 20 44 l-20 6 q-12-30-20-58 q-7-28-8-58Z" fill="#ff6a1e"/>'
+    + '<path d="M205 72 q2 30-3 54 l14 2 q-2-28 1-54Z" fill="#ffb340"/>'
     + '<g fill="#2e2018"><path d="M40 222 l22-20 26 10-6 18Z"/><path d="M316 228 l20-17 24 9-5 15Z"/></g>'
     + spark(150,120,"#ffb340",0) + spark(272,104,"#ff9e57",.5) + spark(238,168,"#ffd166",.9));
   if (id === "mine") return wrap(
@@ -7572,7 +7463,7 @@ function eventSVG(id){
     + '<path d="M22 186 L78 58 L124 58 L180 186Z" fill="#6e452a"/>'
     + '<ellipse cx="101" cy="59" rx="24" ry="8" fill="#ff7a2e"/>'
     + '<path class="t-lava" d="M86 66 q2 34-8 58 q-8 20-4 40 l18 0 q-2-28 4-50 q6-24 4-48Z" fill="#ff8a3c"/>'
-    + '<path class="t-lava" style="animation-delay:.45s" d="M116 66 q8 30 18 52 q8 20 16 34 l-16 6 q-10-24-16-46 q-6-22-7-46Z" fill="#ff6a1e"/>'
+    + '<path d="M116 66 q8 30 18 52 q8 20 16 34 l-16 6 q-10-24-16-46 q-6-22-7-46Z" fill="#ff6a1e"/>'
     + '<g fill="#ffb340"><circle cx="66" cy="52" r="6"/><circle cx="142" cy="44" r="5"/><circle cx="122" cy="78" r="4"/><circle cx="78" cy="86" r="4"/></g>'
     + '<path d="M14 186 Q60 168 104 182 T190 180 L190 194 L14 194Z" fill="#4a3428"/>');
   if (id === "treasure") return wrap(
@@ -7854,7 +7745,8 @@ function closeEvent(){
    its own strip on that player's side — it never covers the question
    or the options. Weather: ONE weather for both sides at a time,
    changing every 3 combined level-clears; top bar on each panel shows
-   the current weather and its effect, background + ambience follow. */
+   the current weather and its effect. Badge + rules only: no
+   weather animation, background stays static for performance. */
 var BANTER = {
   correct:[
     "我比花崗岩還硬！",
@@ -7972,44 +7864,6 @@ function weatherIcon(id){
   if (id === "sandstorm") return '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#a86a1e" stroke-width="2.3" stroke-linecap="round"><path d="M3 8h11a3 3 0 1 0-3-3.2M2 13h15a3.2 3.2 0 1 1-3.2 3.4M4 18h8"/></g><circle cx="19" cy="6" r="1.4" fill="#c98a3a"/><circle cx="21" cy="11" r="1.2" fill="#c98a3a"/></svg>';
   return '<svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="#2e7fb8" stroke-width="2.1" stroke-linecap="round"><path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10M12 2l-2.5 3M12 2l2.5 3M12 22l-2.5-3M12 22l2.5-3"/></g></svg>';
 }
-function buildWeatherLayer(id){
-  var html = "", i, left, delay, dur;
-  var counts = { sunny:[10,6,4], rain:[26,16,10], sand:[20,12,8], snow:[24,14,8] };
-  if (id === "sunny"){
-    for (i = 0; i < counts.sunny[PERF.level]; i++){
-      left = (i * 37 + 9) % 96;
-      html += '<span class="w-spark" style="left:' + left + '%;top:' + ((i * 29 + 6) % 52) + '%;animation-delay:' + (i * 0.23) + 's"></span>';
-    }
-  } else if (id === "rain" || id === "thunder"){
-    for (i = 0; i < counts.rain[PERF.level]; i++){
-      left = (i * 41 + 5) % 102;
-      delay = -((i * 0.17) % 0.72);
-      dur = 0.58 + (i % 5) * 0.07;
-      html += '<span class="w-drop" style="left:' + left + '%;animation-delay:' + delay + 's;animation-duration:' + dur + 's"></span>';
-    }
-    if (id === "thunder"){
-      html += '<span class="w-cloud" style="left:2%;width:56%"></span><span class="w-cloud" style="left:44%;width:58%;animation-delay:-3s"></span>';
-      html += '<span class="w-bolt" style="left:16%"><svg viewBox="0 0 54 96" aria-hidden="true"><path d="M34 2 L12 52 h13 L18 94 L46 40 H31 L42 2Z" fill="#ffe97a" stroke="#f2b705" stroke-width="2.5" stroke-linejoin="round"/></svg></span>';
-      html += '<span class="w-bolt" style="left:68%"><svg viewBox="0 0 54 96" aria-hidden="true"><path d="M34 2 L12 52 h13 L18 94 L46 40 H31 L42 2Z" fill="#ffe97a" stroke="#f2b705" stroke-width="2.5" stroke-linejoin="round"/></svg></span>';
-    }
-  } else if (id === "sandstorm"){
-    for (i = 0; i < counts.sand[PERF.level]; i++){
-      var top = (i * 47 + 4) % 96;
-      delay = -((i * 0.31) % 1.15);
-      dur = 0.85 + (i % 4) * 0.18;
-      html += '<span class="w-sand" style="top:' + top + '%;width:' + (44 + (i % 4) * 22) + 'px;animation-delay:' + delay + 's;animation-duration:' + dur + 's"></span>';
-    }
-  } else { /* snow */
-    for (i = 0; i < counts.snow[PERF.level]; i++){
-      left = (i * 43 + 4) % 100;
-      delay = -((i * 0.53) % 4.6);
-      dur = 3.8 + (i % 5) * 0.45;
-      var size = 4 + (i % 4) * 1.8;
-      html += '<span class="w-flake" style="left:' + left + '%;width:' + size + 'px;height:' + size + 'px;animation-delay:' + delay + 's;animation-duration:' + dur + 's"></span>';
-    }
-  }
-  return html;
-}
 function weatherNextText(p){
   var w = state.weather, tail = "・換天氣 " + w.clears + "/3關";
   if (w.id === "sunny") return "回血 " + Math.max(1, Math.ceil((5000 - w.accMs) / 1000)) + "秒" + tail;
@@ -8021,40 +7875,33 @@ function weatherNextText(p){
   return "換天氣 " + w.clears + "/3關";
 }
 function renderWeather(p, force){
+  /* badge only: no weather layer/particles, background stays static.
+     Called every tick, so only touch the DOM when something changed. */
   if (!p) return;
   var panel = $("panel" + p.team);
   if (!panel || !el(p, "weatherbar")) return;
   var def = weatherDef();
-  panel.setAttribute("data-weather", def.id);
-  var bar = el(p, "weatherbar");
-  bar.setAttribute("aria-label", "目前天氣：" + def.name + "，" + def.effect + "，雙方都受影響");
-  el(p, "wicon").innerHTML = weatherIcon(def.id);
-  el(p, "wname").textContent = def.name;
-  el(p, "weffect").textContent = def.short;
-  el(p, "wnext").textContent = weatherNextText(p);
-  var warn = (def.id === "thunder" && state.weather.thunderMs <= 1600)
-          || (def.id === "sandstorm" && p.sandMsLeft != null && p.sandMsLeft <= 3200);
-  bar.classList.toggle("warn", !!warn && !state.gameOver && !state.locked);
-  var layer = el(p, "weatherLayer");
-  if (layer && (force || layer.getAttribute("data-weather") !== def.id)){
-    layer.setAttribute("data-weather", def.id);
-    layer.innerHTML = buildWeatherLayer(def.id);
+  var next = weatherNextText(p);
+  var warn = !!(((def.id === "thunder" && state.weather.thunderMs <= 1600)
+          || (def.id === "sandstorm" && p.sandMsLeft != null && p.sandMsLeft <= 3200))
+          && !state.gameOver && !state.locked);
+  var cache = p._weatherBadge || (p._weatherBadge = {});
+  if (force || cache.id !== def.id){
+    cache.id = def.id;
+    panel.setAttribute("data-weather", def.id);
+    el(p, "weatherbar").setAttribute("aria-label", "目前天氣：" + def.name + "，" + def.effect + "，雙方都受影響");
+    el(p, "wicon").innerHTML = weatherIcon(def.id);
+    el(p, "wname").textContent = def.name;
+    el(p, "weffect").textContent = def.short;
   }
-}
-var weatherBannerTimer = null;
-function hideWeatherBanner(){
-  clearTimeout(weatherBannerTimer);
-  var b = $("weatherBanner");
-  if (b) b.classList.remove("show");
-}
-function showWeatherBanner(def){
-  var b = $("weatherBanner");
-  b.innerHTML = '<span class="wb-icon">' + weatherIcon(def.id) + '</span>'
-    + '<span>天氣變成「' + def.name + '」</span><span class="wb-effect">' + def.effect + '（雙方）</span>';
-  b.classList.remove("show"); void b.offsetWidth;
-  b.classList.add("show");
-  clearTimeout(weatherBannerTimer);
-  weatherBannerTimer = setTimeout(hideWeatherBanner, 2500);
+  if (force || cache.next !== next){
+    cache.next = next;
+    el(p, "wnext").textContent = next;
+  }
+  if (force || cache.warn !== warn){
+    cache.warn = warn;
+    el(p, "weatherbar").classList.toggle("warn", warn);
+  }
 }
 function changeWeather(){
   var pool = WEATHERS.filter(function(w){ return w.id !== state.weather.id; });
@@ -8063,18 +7910,14 @@ function changeWeather(){
   state.weather.accMs = 0;
   state.weather.thunderMs = 8000;
   ["A","B"].forEach(function(t){ if (state.players[t]) state.players[t].sandMsLeft = 12000; });
-  state.weather.birdMs = 4500;
-  state.weather.warned = false;
   ["A","B"].forEach(function(t){
     var p = state.players[t];
     renderWeather(p, true);
     toast(p, "天氣變成「" + next.name + "」：" + next.effect + "（雙方都受影響）");
     floatText(p, next.name + "！", "info");
   });
-  showWeatherBanner(next);
   ensureAudio();
   SFX.weather(next.id);
-  updateAmbient();
 }
 function thunderStrikeBoth(){
   SFX.thunderStrike();
@@ -8082,12 +7925,6 @@ function thunderStrikeBoth(){
   screenShake(false);
   ["A","B"].forEach(function(t){
     var p = state.players[t];
-    var layer = el(p, "weatherLayer");
-    if (layer){
-      layer.classList.remove("strike"); void layer.offsetWidth;
-      layer.classList.add("strike");
-      setTimeout(function(){ layer.classList.remove("strike"); }, 950);
-    }
     var actual = Math.min(3, Math.max(0, p.hp - 1)); /* lightning never KOs */
     p.hp -= actual;
     fighterAnim(p, "hit");
@@ -8112,8 +7949,6 @@ function weatherTick(ms){
   var w = state.weather;
   if (w.id === "sunny"){
     w.accMs += ms;
-    w.birdMs -= ms;
-    if (w.birdMs <= 0){ w.birdMs = 5500 + Math.random() * 4500; SFX.bird(); }
     if (w.accMs >= 5000){
       w.accMs = 0;
       var healedAny = false;
@@ -8216,7 +8051,6 @@ function win(winner, reason){
   state.gameOver = true;
   clearGuard(state.players.A); clearGuard(state.players.B);
   cancelMini(); cancelEvent(); cancelChest();
-  stopAmbient(); hideWeatherBanner();
   closeAllSummonTrays();
   clearInterval(state.timerId);
   var loser = opponent(winner);
@@ -8490,7 +8324,7 @@ function backToSelect(){
   if (state.players.A) clearGuard(state.players.A);
   if (state.players.B) clearGuard(state.players.B);
   cancelMini(); cancelEvent(); cancelSummon(); cancelChest();
-  stopAmbient(); hideWeatherBanner(); stopFireworks();
+  stopFireworks();
   state.eventPending = false; state.treasureBonus = null;
   state.gameOver = true;
   clearInterval(state.timerId);
@@ -8512,7 +8346,6 @@ document.querySelectorAll(".mute-btn").forEach(function(b){
     ensureAudio();
     muted = !muted;
     renderMuteBtns();
-    updateAmbient();
     if (!muted) SFX.click();
   });
 });
