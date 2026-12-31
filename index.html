@@ -1605,6 +1605,188 @@
     .bottom-bar .ult-sub, .bottom-bar .sum-sub, .bottom-bar .rev-sub { font-size:9.5px; }
   }
 
+
+  /* ===== OPTIONS NEVER COMPRESS（選項壓成細線修正）=====
+     Root cause: .opt-btn/.match-btn had min-height:0 in the portrait and
+     short-landscape blocks, and the tablet-landscape block (min-width:721px)
+     also matches a phone on its side, overriding the short-screen sizes.
+     Inside a fixed-height panel the flex/grid stage then shrank the answer
+     cards to 16-24px lines with the text clipped away.
+     Fix: answer cards keep a real min-height at every size, chrome
+     (weather/stats/banter/bottom bar) shrinks first, and on screens too
+     short to fit everything the page scrolls a little instead of ever
+     compressing or clipping the question or the options. */
+  .options { grid-template-rows:repeat(2,minmax(54px,1fr)); }
+  .opt-btn { min-height:54px; }
+  .match-col { grid-template-rows:repeat(4,minmax(42px,1fr)); }
+  .match-btn { min-height:42px; }
+  .pw-grid { grid-template-rows:repeat(2,minmax(48px,1fr)); }
+  .stage { min-height:118px; }
+  .panel:has(.match-wrap) .stage { min-height:186px; }
+
+  /* portrait / narrow (phone upright, two panels stacked) */
+  @media (max-aspect-ratio:1/1), (max-width:720px) {
+    #gameScreen { grid-template-rows:minmax(0,1fr) 38px minmax(0,1fr); }
+    .spine { gap:12px; }
+    .vs-badge { width:34px; height:34px; font-size:14px; }
+    .spine-btn { width:34px; height:34px; }
+    .panel { gap:3px; padding:5px 8px calc(5px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+    .weather-bar { min-height:19px; padding:1px 8px; font-size:11px; }
+    .weather-bar .w-name { font-size:12px; }
+    .weather-bar .w-effect { display:none; }
+    .weather-bar .w-next { font-size:10px; padding:1px 6px; }
+    .weather-bar .w-icon, .weather-bar .w-icon svg { width:14px; height:14px; }
+    .stats { gap:1px; }
+    .stats-top { gap:5px; }
+    .p-name { font-size:14px; }
+    .stat-chip { font-size:11.5px; }
+    .bar { height:9px; }
+    .bar-num { font-size:11.5px; min-width:24px; }
+    .play-area { gap:3px; }
+    .fighter { width:34px; }
+    .bubble { padding:6px 10px; gap:2px; }
+    .q-tag { font-size:10.5px; }
+    .q-text { font-size:18px; line-height:1.32; }
+    .q-sub { display:none; }
+    .bubble.has-pic { padding:5px 10px; }
+    .bubble.has-pic .q-text { font-size:17px; line-height:1.3; }
+    .q-pic { max-height:36px; }
+    .q-pic svg { height:36px; }
+    .banter-row { min-height:20px; }
+    .banter-bubble { font-size:11.5px; padding:1px 8px 1px 4px; }
+    .options { gap:6px; grid-template-rows:repeat(2,minmax(52px,1fr)); }
+    .opt-btn { font-size:16.5px; line-height:1.3; min-height:52px; padding:6px 8px 6px 22px; }
+    .match-wrap { gap:8px; }
+    .match-col { gap:5px; grid-template-rows:repeat(4,minmax(38px,1fr)); }
+    .match-btn { font-size:15.5px; line-height:1.28; min-height:38px; padding:4px 6px; }
+    .match-col:first-child .match-btn { font-size:18px; }
+    .match-col:last-child .match-btn { font-size:15px; }
+    .stage { min-height:110px; }
+    .panel:has(.match-wrap) .stage { min-height:167px; }
+    .bottom-bar { gap:4px; }
+    .item-btn, .ult-btn, .bet-btn, .summon-btn, .reversal-btn {
+      min-height:38px; padding-top:2px; padding-bottom:2px; font-size:11px; white-space:nowrap;
+    }
+    .item-btn svg { width:13px; height:13px; }
+    .ult-btn .ult-sub, .summon-btn .sum-sub, .reversal-btn .rev-sub { display:none; }
+    .ult-btn > span:first-child { max-width:100%; overflow:hidden; text-overflow:ellipsis; }
+    .toast { top:-40px; font-size:12px; max-width:80%; }
+  }
+  /* short portrait (phone inside app chrome): picture/matching questions
+     drop the banter strip so the options keep their full height */
+  @media (max-aspect-ratio:1/1) and (max-height:800px) {
+    .panel:has(.bubble.has-pic) .banter-row,
+    .panel:has(.match-wrap) .banter-row,
+    .panel:has(.pw-grid) .banter-row { display:none; }
+    .q-pic { max-height:32px; }
+    .q-pic svg { height:32px; }
+  }
+  /* portrait tablet: plenty of height, so text goes bigger, not smaller */
+  @media (max-aspect-ratio:1/1) and (min-width:600px) {
+    .q-text { font-size:22px; }
+    .bubble.has-pic .q-text { font-size:20px; }
+    .q-pic { max-height:64px; }
+    .q-pic svg { height:64px; }
+    .options { grid-template-rows:repeat(2,minmax(62px,1fr)); }
+    .opt-btn { font-size:19px; min-height:62px; padding:8px 12px 8px 26px; }
+    .match-col { grid-template-rows:repeat(4,minmax(48px,1fr)); }
+    .match-btn { font-size:18px; min-height:48px; }
+    .match-col:first-child .match-btn { font-size:21px; }
+    .match-col:last-child .match-btn { font-size:17.5px; }
+    .fighter { width:52px; }
+  }
+
+  /* short landscape (phone on its side): this block must win over the
+     tablet-landscape block above, which also matches width>720px */
+  @media (max-height:560px) and (min-aspect-ratio:1/1) {
+    .panel { gap:3px; padding:5px 8px calc(5px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+    .weather-bar { min-height:21px; padding:1px 8px; font-size:11px; }
+    .weather-bar .w-name { font-size:12px; }
+    .weather-bar .w-effect { display:none; }
+    .weather-bar .w-next { font-size:10px; padding:1px 6px; }
+    .weather-bar .w-icon, .weather-bar .w-icon svg { width:14px; height:14px; }
+    .stats { gap:1px; }
+    .stats-top { gap:5px; }
+    .p-name { font-size:14px; }
+    .terrain-badge, .p-charname { display:none; }
+    .stat-chip { font-size:11.5px; }
+    .bar { height:9px; }
+    .bar-num { font-size:11.5px; min-width:24px; }
+    .play-area { gap:3px; }
+    .fighter { width:40px; }
+    .bubble { padding:6px 11px; gap:2px; }
+    .q-tag { font-size:11px; }
+    .q-text { font-size:19px; line-height:1.32; }
+    .q-sub { display:none; }
+    .bubble.has-pic { padding:5px 11px; }
+    .bubble.has-pic .q-text { font-size:18px; line-height:1.3; }
+    .q-pic { max-height:38px; }
+    .q-pic svg { height:38px; }
+    .banter-row { min-height:20px; }
+    .banter-bubble { font-size:11.5px; padding:1px 8px 1px 4px; }
+    .card-pill { display:none; }
+    .options { gap:6px; grid-template-rows:repeat(2,minmax(52px,1fr)); }
+    .opt-btn { position:relative; font-size:17px; line-height:1.3; min-height:52px; padding:6px 9px 6px 23px; }
+    .opt-letter { position:absolute; top:-7px; left:-5px; z-index:2; width:25px; height:25px; font-size:13.5px;
+      background:linear-gradient(180deg,#ffe08a,#ffb340); color:#3a2405; border-color:#fff3d6; }
+    .match-wrap { gap:8px; }
+    .match-col { gap:5px; grid-template-rows:repeat(4,minmax(38px,1fr)); }
+    .match-btn { font-size:16px; line-height:1.28; min-height:38px; padding:4px 7px; }
+    .match-col:first-child .match-btn { font-size:19px; }
+    .match-col:last-child .match-btn { font-size:15.5px; }
+    .stage { min-height:110px; }
+    .panel:has(.match-wrap) .stage { min-height:167px; }
+    .panel:has(.match-wrap) .banter-row,
+    .panel:has(.pw-grid) .banter-row { display:none; }
+    .bottom-bar { gap:4px; }
+    .item-btn, .ult-btn, .bet-btn, .summon-btn, .reversal-btn {
+      min-height:39px; padding-top:2px; padding-bottom:2px; font-size:11px; white-space:nowrap;
+    }
+    .item-btn svg { width:13px; height:13px; }
+    .ult-btn .ult-sub, .summon-btn .sum-sub, .reversal-btn .rev-sub { display:none; }
+    .ult-btn > span:first-child { max-width:100%; overflow:hidden; text-overflow:ellipsis; }
+    .toast { top:-40px; font-size:12px; max-width:80%; }
+  }
+
+  /* safety net: when even the compact layout cannot fit (very short
+     viewport, longest question + longest options), scroll a little
+     rather than compressing the answer cards into unreadable lines */
+  @media (max-aspect-ratio:1/1) and (max-height:800px),
+         (max-height:560px) and (min-aspect-ratio:1/1) {
+    html, body { height:auto; }
+    body { overflow-y:auto; }
+    #gameScreen { height:auto; min-height:100dvh; }
+    .panel { overflow:visible; }
+  }
+
+  /* compact chrome: stats merge into one row (name/score + HP/energy/
+     summon bars) and the bottom bar goes single-line, so a short phone
+     viewport fits both panels without scrolling for typical questions */
+  @media (max-aspect-ratio:1/1), (max-width:720px),
+         (max-height:560px) and (min-aspect-ratio:1/1) {
+    .stats { flex-direction:row; align-items:center; gap:8px; }
+    .stats-top { flex:none; }
+    .stats-top .stat-chip:nth-of-type(5) { display:none; }
+    .bars { flex:1; min-width:0; gap:6px; }
+    .bar-wrap { gap:3px; }
+    .bar-wrap svg { width:13px; height:13px; }
+    .bottom-bar .item-btn, .bottom-bar .bet-btn { flex-direction:row; gap:2px; }
+    .item-btn, .ult-btn, .bet-btn, .summon-btn, .reversal-btn { min-height:34px; }
+    .item-btn svg { width:12px; height:12px; }
+  }
+
+  /* long question/options: a step smaller on short screens only,
+     normal questions keep the big readable size */
+  @media (max-aspect-ratio:1/1) and (max-height:800px),
+         (max-height:560px) and (min-aspect-ratio:1/1) {
+    .bubble.long-q .q-text { font-size:15.5px; line-height:1.3; }
+    .bubble.has-pic.long-q .q-text { font-size:15px; }
+    .stage.long-opts .opt-btn { font-size:15px; line-height:1.26; padding-top:4px; padding-bottom:4px; }
+    .stage.long-opts .match-btn { font-size:14px; line-height:1.25; }
+    .stage.long-opts .match-col:first-child .match-btn { font-size:16.5px; }
+    .stage.long-opts .match-col:last-child .match-btn { font-size:13.5px; }
+  }
+
 </style>
 </head>
 <body>
@@ -4045,6 +4227,10 @@ function renderStage(p){
   var d = p.stageData;
   if (d.type === "mcq" || d.type === "pic"){
     bubble.classList.toggle("has-pic", d.type === "pic");
+    /* long question/options get a slightly smaller size on short screens
+       (CSS .long-q/.long-opts) so everything still fits without scrolling */
+    bubble.classList.toggle("long-q", d.q[0].length > 34);
+    stage.classList.toggle("long-opts", d.opts.some(function(o){ return o.text.length > 13; }));
     bubble.innerHTML = '<div class="q-tag">第 '+(p.level+1)+' 關・'+terrainForLevel(p.level).name+'・'+(d.type==="pic"?"圖片題（看圖選答案）・最多答 2 次":"選擇題")+'</div>'
       + (d.type==="pic" ? '<div class="q-pic">'+picSVG(d.picId)+'</div>' : '')
       + '<div class="q-text">'+esc(d.q[0])+'</div>'
@@ -4055,6 +4241,8 @@ function renderStage(p){
     }).join("") + '</div>';
   } else if (d.type === "match"){
     bubble.classList.remove("has-pic");
+    bubble.classList.remove("long-q");
+    stage.classList.toggle("long-opts", d.right.some(function(it){ return it.text.length > 14; }));
     bubble.innerHTML = '<div class="q-tag">第 '+(p.level+1)+' 關・'+terrainForLevel(p.level).name+'・配對題</div>'
       + '<div class="q-text">'+esc(d.set.title)+'</div>'
       + '<div class="q-sub">點左邊的詞，再點右邊正確的配對（已完成 '+d.doneCount+'/4）・配錯扣 10 HP 鎖定 3 秒，錯 2 次換題</div>';
@@ -4069,6 +4257,8 @@ function renderStage(p){
     var slots = "";
     for (var i=0;i<10;i++) slots += '<span class="pw-slot'+(i<p.pwIndex?" filled":"")+'">'+(i<p.pwIndex?PASSWORD[i]:"?")+'</span>';
     bubble.classList.remove("has-pic");
+    bubble.classList.remove("long-q");
+    stage.classList.remove("long-opts");
     bubble.innerHTML = '<div class="q-tag">大地之門・密碼門・密碼（答錯扣 10 HP 鎖定 3 秒）</div>'
       + '<div class="q-text">把 10 個字依正確順序點出來開門！</div>'
       + '<div class="pw-slots">'+slots+'</div>';
