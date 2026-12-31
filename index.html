@@ -735,6 +735,83 @@
   .shot-ring { position:absolute; z-index:5; width:44px; height:44px; margin:-22px 0 0 -22px; border-radius:50%;
     border:4px solid #ffd166; pointer-events:none; animation:shotRing .35s ease forwards; }
   @keyframes shotRing { from{transform:scale(.35); opacity:1} to{transform:scale(1.5); opacity:0} }
+
+  /* catch / memory / mole / rhythm / maze / fishing */
+  .catch-arena { background:linear-gradient(180deg,#4a3a5e 0%,#2c2138 55%,#5e4630 100%); cursor:ew-resize; touch-action:none; }
+  .catch-arena::before { content:""; position:absolute; left:0; right:0; top:0; height:16%;
+    background:repeating-linear-gradient(115deg, rgba(255,209,102,.20) 0 14px, transparent 14px 42px); pointer-events:none; }
+  .fall-item { position:absolute; z-index:3; width:clamp(46px,8vh,66px); transform:translate(-50%,-50%);
+    text-align:center; color:#fff; font-weight:900; font-size:11.5px; text-shadow:0 2px 3px rgba(0,0,0,.8); pointer-events:none; will-change:top; }
+  .fall-item svg { width:100%; height:auto; display:block; filter:drop-shadow(0 5px 4px rgba(0,0,0,.45)); }
+  .basket { position:absolute; z-index:4; bottom:2.5%; width:min(30%,150px); height:clamp(44px,8vh,62px);
+    transform:translateX(-50%); pointer-events:none; will-change:left;
+    clip-path:polygon(0 0,100% 0,87% 100%,13% 100%);
+    background:repeating-linear-gradient(90deg,#c98f3a 0 12px,#a8742a 12px 24px),linear-gradient(180deg,#e0aa4e,#8a5a10);
+    display:flex; align-items:flex-start; justify-content:center; padding-top:7px;
+    color:#fff3d6; font-weight:900; font-size:clamp(13px,2.2vh,17px); text-shadow:0 2px 2px rgba(0,0,0,.6); }
+  .basket::before { content:""; position:absolute; left:0; right:0; top:0; height:10px; background:#7a4a05; }
+  .memory-grid { flex:1; min-height:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); grid-template-rows:1fr 1fr; gap:9px; }
+  .mem-card { position:relative; border-radius:16px; border:3px solid rgba(255,255,255,.4); min-height:56px;
+    background:linear-gradient(160deg,#7a5aa0,#46306e); color:#fff; font-weight:900; padding:4px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0;
+    box-shadow:0 5px 0 rgba(0,0,0,.35); touch-action:manipulation; transition:transform .18s ease, background .18s ease; }
+  .mem-card .mem-back { font-size:clamp(26px,5vh,42px); color:#ffd166; text-shadow:0 3px 0 rgba(0,0,0,.4); }
+  .mem-card .mem-face { display:none; flex-direction:column; align-items:center; font-size:clamp(12px,2vh,16px); }
+  .mem-card .mem-face svg { width:clamp(34px,6.4vh,58px); height:clamp(34px,6.4vh,58px); display:block; }
+  .mem-card.open { background:linear-gradient(180deg,#fffaf0,#f7ead2); color:#4a2c05; border-color:#ffd166; transform:scale(1.04); }
+  .mem-card.open .mem-back { display:none; } .mem-card.open .mem-face { display:flex; }
+  .mem-card.matched { background:linear-gradient(180deg,#4ecb71,#2b9e4f); color:#fff; border-color:#b9f5cb; transform:scale(1); }
+  .mole-grid { flex:1; min-height:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(3,minmax(0,1fr)); gap:9px; position:relative; }
+  .mole-hole { position:relative; overflow:hidden; border-radius:18px; border:3px solid rgba(255,255,255,.28); min-height:52px;
+    background:radial-gradient(ellipse at 50% 88%, #2e1c0e 0 34%, #6e5236 52%, #8a6a4a 78%, #75582f 100%);
+    box-shadow:inset 0 -10px 18px rgba(0,0,0,.45); touch-action:manipulation; padding:0; }
+  .mole-creature { position:absolute; left:50%; bottom:4%; width:min(74%,92px); transform:translate(-50%,112%);
+    transition:transform .16s ease; pointer-events:none; text-align:center; color:#fff; font-weight:900;
+    font-size:11.5px; text-shadow:0 2px 3px rgba(0,0,0,.8); }
+  .mole-creature svg { width:100%; height:auto; display:block; filter:drop-shadow(0 5px 4px rgba(0,0,0,.45)); }
+  .mole-hole.up .mole-creature { transform:translate(-50%,0); }
+  .rhythm-arena { background:linear-gradient(180deg,#26355e,#141c38 70%,#3a2a4a); }
+  .rhythm-lane { position:absolute; left:50%; top:0; bottom:0; width:min(34%,150px); transform:translateX(-50%);
+    background:rgba(255,255,255,.07); border-left:3px dashed rgba(255,255,255,.35); border-right:3px dashed rgba(255,255,255,.35); }
+  .rhythm-ring { position:absolute; left:50%; top:82%; width:clamp(72px,12vh,104px); height:clamp(72px,12vh,104px);
+    transform:translate(-50%,-50%); border-radius:50%; border:6px solid #ffd166;
+    box-shadow:0 0 0 4px rgba(255,209,102,.35), 0 0 26px rgba(255,180,60,.55); pointer-events:none; z-index:2;
+    animation:ringPulse .95s ease-in-out infinite; }
+  @keyframes ringPulse { 0%,100%{scale:1} 50%{scale:1.07} }
+  .rhythm-ring.hit { border-color:#8bf0a4; box-shadow:0 0 0 6px rgba(139,240,164,.6), 0 0 36px rgba(78,203,113,.9); }
+  .note-item { position:absolute; left:50%; z-index:3; width:clamp(52px,9vh,76px); transform:translate(-50%,-50%);
+    text-align:center; color:#fff; font-weight:900; font-size:11px; text-shadow:0 2px 3px rgba(0,0,0,.8); pointer-events:none; will-change:top; }
+  .note-item svg { width:100%; height:auto; display:block; filter:drop-shadow(0 5px 5px rgba(0,0,0,.5)); }
+  .maze-wrap { flex:1; min-height:0; display:flex; flex-direction:column; gap:8px; }
+  .maze-grid { flex:1; min-height:0; display:grid; grid-template-columns:repeat(11,minmax(0,1fr)); grid-template-rows:repeat(7,minmax(0,1fr));
+    gap:2px; border-radius:14px; padding:5px; background:rgba(0,0,0,.45); border:3px solid rgba(255,255,255,.3); touch-action:none; }
+  .mz { border-radius:5px; display:flex; align-items:center; justify-content:center; min-height:0; overflow:hidden;
+    font-weight:900; font-size:clamp(10px,1.8vh,14px); color:#7a4a05; }
+  .mz.wall { background:linear-gradient(160deg,#8d97a3,#565e68); box-shadow:inset 0 -4px 0 rgba(0,0,0,.35); }
+  .mz.path { background:linear-gradient(180deg,#f2e2bc,#e2c98f); }
+  .mz.exit { background:linear-gradient(180deg,#ffe29a,#ffb340); color:#6e3c05; border:2px solid #fff3d6; font-size:clamp(9px,1.7vh,14px); white-space:nowrap; }
+  .mz svg { width:88%; height:88%; display:block; }
+  .mz .mz-player { width:96%; height:96%; filter:drop-shadow(0 3px 3px rgba(0,0,0,.4)); }
+  .dpad { display:flex; gap:8px; }
+  .dpad-btn { flex:1; min-height:54px; border-radius:16px; border:3px solid #ffe9b8; color:#4a2c05;
+    background:linear-gradient(180deg,#ffe29a,#ffb340); font-weight:900; font-size:clamp(20px,3.4vh,28px);
+    box-shadow:0 5px 0 #b96f12; touch-action:manipulation; }
+  .dpad-btn:active { transform:translateY(3px); box-shadow:0 2px 0 #b96f12; }
+  .fish-arena { background:linear-gradient(180deg,#bfeaf7 0%,#7fd0ea 20%,#2e8fc4 46%,#14608f 100%); cursor:ew-resize; touch-action:none; }
+  .fish-arena::before { content:""; position:absolute; left:0; right:0; top:19%; height:8px;
+    background:repeating-linear-gradient(90deg, rgba(255,255,255,.9) 0 22px, transparent 22px 44px); animation:groundDash .8s linear infinite; }
+  .fish-item { position:absolute; z-index:3; transform:translate(-50%,-50%); text-align:center; pointer-events:none;
+    color:#fff; font-weight:900; font-size:11px; text-shadow:0 2px 3px rgba(0,0,0,.75); will-change:left; }
+  .fish-item svg { width:100%; height:auto; display:block; filter:drop-shadow(0 4px 4px rgba(0,0,0,.4)); }
+  .fish-art { display:block; }
+  .fish-item.flip .fish-art { transform:scaleX(-1); }
+  .hook-wrap { position:absolute; inset:0; z-index:4; pointer-events:none; }
+  .hook-line { position:absolute; top:0; width:4px; margin-left:-2px; background:rgba(255,255,255,.95); box-shadow:0 0 4px rgba(0,0,0,.5); }
+  .hook-icon { position:absolute; width:38px; height:38px; transform:translate(-50%,-6px); }
+  .hook-icon svg { width:100%; height:100%; display:block; filter:drop-shadow(0 3px 3px rgba(0,0,0,.5)); }
+  .bobber { position:absolute; top:15%; width:22px; height:22px; border-radius:50%; transform:translateX(-50%);
+    background:linear-gradient(180deg,#e05252 50%,#fff 50%); border:2.5px solid rgba(0,0,0,.35); }
+
   .mini-result {
     position:absolute; left:50%; top:46%; transform:translate(-50%,-50%); z-index:5; text-align:center;
     background:rgba(16,12,6,.94); border:4px solid #ffd166; border-radius:24px; padding:18px 34px;
@@ -1051,6 +1128,8 @@
     .arena { min-height:132px; } .jump-btn { min-height:46px; font-size:18px; }
     .target { width:58px; min-height:54px; font-size:11px; } .target svg { width:32px; height:32px; }
     .runner { width:52px; height:52px; } .obstacle { width:42px; }
+    .memory-grid, .mole-grid { gap:6px; } .mem-card { min-height:44px; } .mem-card .mem-face svg { width:30px; height:30px; }
+    .mole-hole { min-height:42px; } .dpad-btn { min-height:44px; } .basket { height:42px; }
     .char-card { padding:4px 7px; gap:6px; }
     .char-card .art { width:34px; height:34px; }
     .char-card .cname { font-size:14px; line-height:1.25; }
@@ -1916,7 +1995,7 @@
       <li><b>神秘寶箱：</b>比賽中寶箱會<b>隨機掉在左邊或右邊某一側</b>（落後的一邊比較常掉到），只有那一側的玩家能在 <b>8 秒內</b>點開抽獎：偷對手一張道具卡、凍結對手 3 秒、召喚值 +35、回復 24 HP、低機率交換雙方血量，也可能開到<b>空箱陷阱</b>扣 12 HP（至少保留 1 HP）。沒及時點開寶箱就會消失。</li>
       <li><b>逆轉絕招：</b>血量掉到 <b>54 HP 以下（30%）</b>時，下方紅色「逆轉絕招」按鈕會亮起來，<b>一場只能用一次</b>：在自己那一邊爆發「火山爆發逆轉」造成 <b>34 傷害</b>並回復自己 <b>26 HP</b>（護盾可以擋下傷害，但回血照常）。留到最危險的時候再放！</li>
       <li><b>地形變化：</b>每過一關地形就跟著變——河流<b>上游（侵蝕）→中游（搬運）→下游（堆積）→海岸→火山→礦坑</b>，之後再進峽谷瀑布、海蝕地形、火山口與水晶礦坑，最後到大地之門。兩邊地形各自跟著自己的進度走，看背景就知道對方闖到哪了。</li>
-      <li><b>操作小遊戲穿插：</b>任一隊先過<b>第 2、4、6、8 關</b>就觸發 15 秒操作挑戰，左右兩邊<b>同時操作競速</b>（收集礦物岩石、拖石頭到河流上中下游、選工具刻劃礦物、<b>逃跑跳躍</b>閃岩石／火山彈／河浪、<b>射擊</b>點射礦物水晶化石並避開炸彈，五種輪替）。小遊戲贏的隊伍<b>額外攻擊對手 14 HP</b> 並加分，平手兩隊都加分。逃跑：點自己那邊畫面或「跳！」按鈕跳起來，跑越遠、閃過越多障礙分數越高，撞到扣 3 分；射擊：點中礦物 +2、水晶／化石 +3，點到炸彈扣 3 分，目標會移動也會消失，要快！</li>
+      <li><b>操作小遊戲穿插：</b>任一隊先過<b>第 2、4、6、8 關</b>就觸發 15 秒操作挑戰，左右兩邊<b>同時操作競速</b>，共 <b>11 種輪替</b>：收集礦物岩石、拖石頭到河流上中下游、選工具刻劃礦物、<b>逃跑跳躍</b>閃岩石／火山彈／河浪、<b>射擊</b>點射礦物水晶化石、<b>接礦物</b>左右拖籃子接礦物水晶（炸彈別接）、<b>記憶翻牌</b>翻出相同大地圖案配對、<b>打地鼠</b>點冒出來的地鼠（金地鼠高分、炸彈別打）、<b>節奏敲擊</b>水晶音符落到金圈時敲下去、<b>大地迷宮</b>用方向按鈕或滑動走迷宮收集水晶到出口、<b>河流釣魚</b>拖動釣鉤瞄準、魚游到鉤子下按拉竿。小遊戲贏的隊伍<b>額外攻擊對手 14 HP</b> 並加分，平手兩隊都加分。</li>
       <li><b>搶答賭分：</b>每隊開局有 100 分本金。每題答題前點下方<b>「賭分」</b>可下注 20／50／100 分：答對贏回<b>雙倍</b>（淨賺下注分數），答錯<b>扣掉下注分數</b>。配對題要全部配對完成才贏賭分，配錯就輸掉。</li>
       <li>答錯自己 <b>-10 HP</b> 並<b>鎖定答題 3 秒</b>（選項變灰、顯示倒數，鎖定期間不能點）。鎖定期間對方先答對，就<b>搶走這次攻擊</b>：對方攻擊你，你這題直接換新題目。</li>
       <li>每題<b>最多答 2 次</b>：兩次都錯就換新題目（還在同一關，答對才解鎖密碼字，不能亂點到對為止）。密碼門答錯同樣扣血鎖定，同一位置錯 2 次順序重置。</li>
@@ -4059,7 +4138,7 @@ function initGame(){
   state.token++;
   cancelMini(); cancelEvent(); cancelSummon(); cancelChest();
   state.eventPending = false; state.eventClears = 0; state.eventCount = 0; state.lastEvent = null; state.treasureBonus = null; state.lastChestTeam = null; state.chestSameSide = 0;
-  state.miniOrder = shuffle(["collect","river","hardness","escape","shoot"]);
+  state.miniOrder = shuffle(["collect","river","hardness","escape","shoot","catch","memory","mole","rhythm","maze","fishing"]);
   state.miniCount = 0; state.miniCheckpoints = {}; state.miniQueued = false;
   state.gameOver = false; state.locked = true;
   /* 3 of the 7 choice levels become picture questions (same for both teams) */
@@ -5633,7 +5712,13 @@ var MINI_INFO = {
   river:{ title:"操作挑戰・河流侵蝕搬運", how:"把石頭拖到正確位置（或直接點位置）：上游侵蝕、中游搬運、下游堆積" },
   hardness:{ title:"操作挑戰・硬度刻劃", how:"看清楚題目，選對工具刻劃礦物！硬度大的才能留下痕跡" },
   escape:{ title:"操作挑戰・大地大逃跑", how:"點自己那邊畫面或「跳！」跳起來，閃過岩石、火山彈、河浪！跑越遠分數越高，撞到扣 3 分" },
-  shoot:{ title:"操作挑戰・礦坑射擊", how:"點射礦物 +2、水晶和化石 +3，千萬別點到炸彈 -3！目標會移動也會消失" }
+  shoot:{ title:"操作挑戰・礦坑射擊", how:"點射礦物 +2、水晶和化石 +3，千萬別點到炸彈 -3！目標會移動也會消失" },
+  catch:{ title:"操作挑戰・接礦物水晶", how:"左右拖動籃子接住礦物 +2、水晶化石 +3，千萬別接到炸彈 -3！" },
+  memory:{ title:"操作挑戰・大地記憶翻牌", how:"翻開兩張牌，圖案相同配對成功 +5！全部配完再獎勵 +5 換新牌" },
+  mole:{ title:"操作挑戰・打地鼠", how:"地鼠冒出來快點它 +2，金地鼠 +5，千萬別打到炸彈 -3！" },
+  rhythm:{ title:"操作挑戰・水晶節奏敲擊", how:"水晶音符落到金色圈圈時按「敲！」：正中 +4、接近 +2" },
+  maze:{ title:"操作挑戰・大地迷宮", how:"用方向按鈕或在迷宮上滑動移動，收集水晶 +3、走到出口 +8！" },
+  fishing:{ title:"操作挑戰・河流釣魚", how:"左右拖動釣鉤瞄準，魚游到鉤子下方按「拉竿！」：大魚 +4、金魚 +6，破靴 -2" }
 };
 var COLLECT_CATS = { igneous:"火成岩", sedimentary:"沉積岩", metamorphic:"變質岩", mineral:"礦物" };
 var COLLECT_ITEMS = [
@@ -5693,7 +5778,10 @@ function cancelMini(){
   var ov = $("miniOverlay"); if (ov) ov.classList.add("hidden");
 }
 function buildMiniContent(type){
-  if (type === "escape" || type === "shoot") return {};
+  if (type === "escape" || type === "shoot" || type === "catch" || type === "mole" ||
+      type === "rhythm" || type === "fishing") return {};
+  if (type === "memory") return { icons:shuffle(MEMORY_ICONS).slice(0,4) };
+  if (type === "maze") return { mapIdx:Math.floor(Math.random()*MAZES.length) };
   if (type === "collect"){
     var cats = Object.keys(COLLECT_CATS);
     var target = cats[Math.floor(Math.random()*cats.length)];
@@ -5741,6 +5829,12 @@ function miniTaskText(){
   if (m.type === "river") return "石頭該放哪裡？拖過去！";
   if (m.type === "escape") return "點畫面跳！閃障礙跑遠一點！";
   if (m.type === "shoot") return "點射礦物水晶化石，避開炸彈！";
+  if (m.type === "catch") return "拖籃子接礦物水晶，避開炸彈！";
+  if (m.type === "memory") return "翻牌配對相同圖案！";
+  if (m.type === "mole") return "打地鼠！金地鼠 +5，避開炸彈！";
+  if (m.type === "rhythm") return "音符到金圈時敲下去！";
+  if (m.type === "maze") return "走迷宮收集水晶到出口！";
+  if (m.type === "fishing") return "瞄準魚，按拉竿釣起來！";
   return "選對工具刻劃礦物！";
 }
 function renderMiniSide(team){
@@ -5774,6 +5868,41 @@ function renderMiniSide(team){
   } else if (m.type === "shoot"){
     body.innerHTML = '<div class="arena shoot-arena" data-mini="shoot-arena" data-team="'+team+'" aria-label="射擊區，點中礦物水晶化石得分，避開炸彈">'
       + '<span class="shoot-hint">礦物 +2・水晶化石 +3・炸彈 -3</span></div>';
+  } else if (m.type === "catch"){
+    body.innerHTML = '<div class="arena catch-arena" data-team="'+team+'" aria-label="接礦物區，左右拖動籃子接住礦物水晶，避開炸彈">'
+      + '<span class="shoot-hint">拖籃子：礦物 +2・水晶化石 +3・炸彈 -3</span>'
+      + '<div class="basket" style="left:50%">接礦籃</div></div>';
+    attachCatchDrag(team);
+  } else if (m.type === "memory"){
+    body.innerHTML = '<div class="memory-grid"></div>';
+    renderMemory(team);
+  } else if (m.type === "mole"){
+    body.innerHTML = '<div class="mole-grid">' + [0,1,2,3,4,5,6,7,8].map(function(i){
+      return '<button type="button" class="mole-hole" data-mini="mole" data-team="'+team+'" data-i="'+i+'" aria-label="地鼠洞 '+(i+1)+'"><span class="mole-creature"></span></button>';
+    }).join("") + '</div>';
+  } else if (m.type === "rhythm"){
+    body.innerHTML = '<div class="arena rhythm-arena" data-team="'+team+'" aria-label="節奏區，水晶音符落到金圈時敲擊">'
+      + '<div class="rhythm-lane"></div><div class="rhythm-ring"></div>'
+      + '<span class="shoot-hint">音符到金圈就敲！正中 +4</span></div>'
+      + '<button type="button" class="jump-btn" data-mini="rhythm" data-team="'+team+'">敲！</button>';
+  } else if (m.type === "maze"){
+    body.innerHTML = '<div class="maze-wrap"><div class="maze-grid" data-team="'+team+'" aria-label="迷宮，用方向按鈕或滑動移動"></div>'
+      + '<div class="dpad">'
+      + '<button type="button" class="dpad-btn" data-mini="maze-dir" data-team="'+team+'" data-dir="left" aria-label="向左">◀</button>'
+      + '<button type="button" class="dpad-btn" data-mini="maze-dir" data-team="'+team+'" data-dir="up" aria-label="向上">▲</button>'
+      + '<button type="button" class="dpad-btn" data-mini="maze-dir" data-team="'+team+'" data-dir="down" aria-label="向下">▼</button>'
+      + '<button type="button" class="dpad-btn" data-mini="maze-dir" data-team="'+team+'" data-dir="right" aria-label="向右">▶</button>'
+      + '</div></div>';
+    setupMaze(team, m.sides[team].mapIdx);
+    attachMazeSwipe(team);
+  } else if (m.type === "fishing"){
+    body.innerHTML = '<div class="arena fish-arena" data-team="'+team+'" aria-label="釣魚區，左右拖動釣鉤瞄準魚">'
+      + '<span class="shoot-hint">拖鉤子瞄準・大魚 +4・金魚 +6・破靴 -2</span>'
+      + '<div class="hook-wrap"><div class="hook-line" style="left:50%;height:20%"></div>'
+      + '<div class="bobber" style="left:50%"></div>'
+      + '<div class="hook-icon" style="left:50%;top:20%">'+hookSVG()+'</div></div></div>'
+      + '<button type="button" class="jump-btn" data-mini="cast" data-team="'+team+'">拉竿！</button>';
+    attachFishDrag(team);
   } else {
     body.innerHTML = '<div class="hard-wrap">'
       + '<div class="hard-mineral"><span class="scratch-line"></span><div class="hm-name"></div><div class="hm-sub"></div></div>'
@@ -5827,6 +5956,12 @@ function startMini(){
     B:{ grid:m.content.grid ? m.content.grid.slice() : null, ptr:0, idx:0, streak:0, selected:false, busy:false,
         y:0, vy:0, grounded:true, obstacles:[], targets:[], spawnAt:0, dist:0, distScored:0, invUntil:0, lastMiss:0 }
   };
+  ["A","B"].forEach(function(t){
+    var sd = m.sides[t];
+    sd.items = []; sd.basketX = 50; sd.moles = {}; sd.deck = []; sd.open = []; sd.matched = 0;
+    sd.notes = []; sd.fish = []; sd.hookX = 50; sd.castResolveAt = 0; sd.castEndAt = 0; sd.castResolved = true;
+    sd.lastTapAt = 0; sd.mapIdx = (m.content && m.content.mapIdx) || 0; sd.taken = {}; sd.mx = 1; sd.my = 1;
+  });
   closeAllSummonTrays();
   removeChest();
   m.active = true; m.phase = "intro"; m.lastTickSec = -1;
@@ -5853,8 +5988,11 @@ function startMini(){
     m.phase = "play";
     m.remainMs = 15000;
     SFX.go();
-    miniFeedback("A", m.type === "escape" ? "快跑！點畫面跳！" : m.type === "shoot" ? "開射！避開炸彈！" : "開始！", "good");
-    miniFeedback("B", m.type === "escape" ? "快跑！點畫面跳！" : m.type === "shoot" ? "開射！避開炸彈！" : "開始！", "good");
+    var goMsg = { escape:"快跑！點畫面跳！", shoot:"開射！避開炸彈！", catch:"拖籃子接礦物！",
+      memory:"翻牌找相同圖案！", mole:"地鼠冒出來快打！", rhythm:"音符到金圈就敲！",
+      maze:"收集水晶衝向出口！", fishing:"瞄準魚，準備拉竿！" }[m.type] || "開始！";
+    miniFeedback("A", goMsg, "good");
+    miniFeedback("B", goMsg, "good");
     startMiniLoop();
     miniTickUpdate(0);
   }, 1800);
@@ -5994,7 +6132,7 @@ function miniPop(arena, xPct, yPct, text, bad){
 }
 function startMiniLoop(){
   var m = state.mini;
-  if (m.type !== "escape" && m.type !== "shoot") return;
+  if (["escape","shoot","catch","mole","rhythm","fishing"].indexOf(m.type) < 0) return;
   if (m.raf) cancelAnimationFrame(m.raf);
   m.lastTs = 0;
   var step = function(ts){
@@ -6002,7 +6140,11 @@ function startMiniLoop(){
     var dt = m.lastTs ? Math.min(0.05, (ts - m.lastTs) / 1000) : 0.016;
     m.lastTs = ts;
     if (m.type === "escape"){ updateEscape("A", dt, ts); updateEscape("B", dt, ts); }
-    else { updateShoot("A", dt, ts); updateShoot("B", dt, ts); }
+    else if (m.type === "shoot"){ updateShoot("A", dt, ts); updateShoot("B", dt, ts); }
+    else if (m.type === "catch"){ updateCatch("A", dt, ts); updateCatch("B", dt, ts); }
+    else if (m.type === "mole"){ updateMole("A", dt, ts); updateMole("B", dt, ts); }
+    else if (m.type === "rhythm"){ updateRhythm("A", dt, ts); updateRhythm("B", dt, ts); }
+    else if (m.type === "fishing"){ updateFish("A", dt, ts); updateFish("B", dt, ts); }
     m.raf = requestAnimationFrame(step);
   };
   m.raf = requestAnimationFrame(step);
@@ -6201,6 +6343,555 @@ function shootMiss(team, ev){
   }
 }
 
+/* ---- catch / memory / mole / rhythm / maze / fishing engines ---- */
+function addMiniPts(team, pts){
+  state.mini.scores[team] = Math.max(0, state.mini.scores[team] + pts);
+  setMiniScore(team);
+}
+var MEMORY_ICONS = [
+  { id:"crystal", name:"紫水晶" }, { id:"fossil", name:"化石" }, { id:"mineral", name:"礦物" },
+  { id:"rock", name:"岩石" }, { id:"lava", name:"火山彈" }, { id:"wave", name:"河浪" }
+];
+function memorySVG(id){
+  if (id === "rock" || id === "lava" || id === "wave") return obstacleSVG(id);
+  return targetSVG(id);
+}
+var MAZES = [
+  [ "###########",
+    "#S...#...*#",
+    "#.##.#.#.##",
+    "#.#....#.##",
+    "#.#.####.##",
+    "#*...#...E#",
+    "###########" ],
+  [ "###########",
+    "#S#...#..*#",
+    "#.#.#.#.###",
+    "#...#...###",
+    "#.#####.###",
+    "#*....#..E#",
+    "###########" ],
+  [ "###########",
+    "#S....#.*.#",
+    "#.###.#.#.#",
+    "#.#......##",
+    "#.#.####.##",
+    "#.*...#..E#",
+    "###########" ]
+];
+function moleSVG(gold){
+  var body = gold ? "#e8b23a" : "#9a6a44", belly = gold ? "#ffe9a8" : "#e8cfa8", helm = gold ? "#ffd166" : "#ffb340";
+  return '<svg viewBox="0 0 60 60" aria-hidden="true">'
+    + '<circle cx="14" cy="24" r="7" fill="'+body+'" stroke="rgba(0,0,0,.4)" stroke-width="2.5"/>'
+    + '<circle cx="46" cy="24" r="7" fill="'+body+'" stroke="rgba(0,0,0,.4)" stroke-width="2.5"/>'
+    + '<ellipse cx="30" cy="38" rx="19" ry="20" fill="'+body+'" stroke="rgba(0,0,0,.4)" stroke-width="2.5"/>'
+    + '<ellipse cx="30" cy="45" rx="11" ry="11" fill="'+belly+'"/>'
+    + '<path d="M13 26 a17 15 0 0 1 34 0Z" fill="'+helm+'" stroke="#b96f12" stroke-width="2.5"/>'
+    + '<rect x="10" y="24" width="40" height="6" rx="3" fill="#b96f12"/>'
+    + '<circle cx="23" cy="37" r="2.8" fill="#26221e"/><circle cx="37" cy="37" r="2.8" fill="#26221e"/>'
+    + '<ellipse cx="30" cy="43" rx="4.5" ry="3.2" fill="#e58aa0"/>'
+    + '<rect x="26" y="47" width="8" height="7" rx="1.5" fill="#fff" stroke="rgba(0,0,0,.35)" stroke-width="1.5"/>'
+    + '<path d="M30 47 v7" stroke="rgba(0,0,0,.35)" stroke-width="1.5"/></svg>';
+}
+function fishSVG(color, fin){
+  return '<svg viewBox="0 0 70 44" aria-hidden="true">'
+    + '<path d="M6 22 L22 8 Q44 2 58 14 Q66 22 58 30 Q44 42 22 36Z" fill="'+color+'" stroke="rgba(0,0,0,.4)" stroke-width="2.5" stroke-linejoin="round"/>'
+    + '<path d="M8 22 L0 10 Q10 12 14 18 M8 22 L0 34 Q10 32 14 26" fill="'+fin+'" stroke="rgba(0,0,0,.35)" stroke-width="2" stroke-linejoin="round"/>'
+    + '<path d="M30 8 Q38 2 46 8 Q38 12 30 8Z" fill="'+fin+'"/>'
+    + '<circle cx="52" cy="19" r="3.2" fill="#fff"/><circle cx="53" cy="19" r="1.8" fill="#26221e"/>'
+    + '<path d="M58 26 q4 2 7 0" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="2" stroke-linecap="round"/>'
+    + '<path d="M38 12 q5 10 0 20 M30 14 q4 8 0 16" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="2.5"/></svg>';
+}
+function bootSVG(){
+  return '<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M22 6 h16 v26 l16 8 q4 2 4 7 v5 H22Z" fill="#6e7a52" stroke="rgba(0,0,0,.45)" stroke-width="3" stroke-linejoin="round"/><rect x="18" y="50" width="42" height="6" rx="3" fill="#4a3a28"/><path d="M24 14 h12 M24 22 h12" stroke="#e8e0cc" stroke-width="3" stroke-linecap="round"/></svg>';
+}
+function hookSVG(){
+  return '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 v18 a8 8 0 1 1-8-8" fill="none" stroke="#e8eef2" stroke-width="4.5" stroke-linecap="round"/><path d="M12 12 l-3-6 8 2Z" fill="#e8eef2"/><circle cx="20" cy="4" r="3.5" fill="#ffd166" stroke="rgba(0,0,0,.4)" stroke-width="1.5"/></svg>';
+}
+
+/* 接礦物水晶: drag the basket, catch falling minerals, dodge bombs */
+var CATCH_ITEMS = [
+  { id:"mineral", name:"礦物", pts:2, w:45 }, { id:"crystal", name:"水晶", pts:3, w:30 },
+  { id:"fossil", name:"化石", pts:3, w:15 }, { id:"bomb", name:"炸彈", pts:-3, w:10 }
+];
+function attachCatchDrag(team){
+  var arena = miniSideEl(team).querySelector(".catch-arena");
+  if (!arena) return;
+  var dragId = null;
+  function move(ev){
+    var r = arena.getBoundingClientRect();
+    if (!r.width) return;
+    var x = Math.max(9, Math.min(91, (ev.clientX - r.left) / r.width * 100));
+    state.mini.sides[team].basketX = x;
+    var basket = arena.querySelector(".basket");
+    if (basket) basket.style.left = x + "%";
+  }
+  arena.addEventListener("pointerdown", function(ev){
+    dragId = ev.pointerId;
+    try { arena.setPointerCapture(ev.pointerId); } catch(e){}
+    move(ev); ev.preventDefault();
+  });
+  arena.addEventListener("pointermove", function(ev){
+    if (dragId !== null && ev.pointerId === dragId){ move(ev); ev.preventDefault(); }
+  });
+  function end(ev){ if (ev.pointerId === dragId) dragId = null; }
+  arena.addEventListener("pointerup", end);
+  arena.addEventListener("pointercancel", end);
+}
+function updateCatch(team, dt, now){
+  var m = state.mini, side = m.sides[team], p = state.players[team];
+  var arena = miniSideEl(team).querySelector(".catch-arena");
+  if (!arena) return;
+  if (now >= side.spawnAt && side.items.length < 6){
+    side.spawnAt = now + 560 + Math.random() * 240;
+    var total = 0, i, roll;
+    for (i = 0; i < CATCH_ITEMS.length; i++) total += CATCH_ITEMS[i].w;
+    roll = Math.random() * total;
+    var t = CATCH_ITEMS[0];
+    for (i = 0; i < CATCH_ITEMS.length; i++){ roll -= CATCH_ITEMS[i].w; if (roll <= 0){ t = CATCH_ITEMS[i]; break; } }
+    var el = document.createElement("div");
+    el.className = "fall-item";
+    el.innerHTML = targetSVG(t.id) + "<span>" + t.name + "</span>";
+    var rec = { el:el, type:t, x:8 + Math.random() * 84, y:-6, vy:36 + Math.random() * 15 };
+    el.style.left = rec.x + "%"; el.style.top = rec.y + "%";
+    arena.appendChild(el);
+    side.items.push(rec);
+  }
+  for (var j = side.items.length - 1; j >= 0; j--){
+    var r = side.items[j];
+    r.y += r.vy * dt;
+    r.el.style.top = r.y + "%";
+    if (r.y >= 84 && Math.abs(r.x - side.basketX) <= 13){
+      if (r.el.parentNode) r.el.parentNode.removeChild(r.el);
+      side.items.splice(j, 1);
+      if (r.type.pts > 0){
+        side.streak++;
+        addMiniPts(team, r.type.pts);
+        SFX.miniGood(p, side.streak);
+        miniFeedback(team, "接到" + r.type.name + " +" + r.type.pts + "！", "good");
+        miniPop(arena, side.basketX, 76, "+" + r.type.pts, false);
+      } else {
+        side.streak = 0;
+        addMiniPts(team, r.type.pts);
+        SFX.boom(p); SFX.miniBad(p);
+        miniFeedback(team, "接到炸彈 -3！快閃開！", "bad");
+        miniPop(arena, side.basketX, 76, "-3", true);
+      }
+      continue;
+    }
+    if (r.y > 104){
+      if (r.el.parentNode) r.el.parentNode.removeChild(r.el);
+      side.items.splice(j, 1);
+      if (r.type.pts > 0 && now - side.lastMiss > 1600){
+        side.lastMiss = now;
+        miniFeedback(team, r.type.name + "掉下去了，拖籃子去接！", "");
+      }
+    }
+  }
+}
+
+/* 記憶翻牌: flip two cards, match the earth pictures */
+function renderMemory(team){
+  var m = state.mini, side = m.sides[team];
+  side.deck = shuffle(m.content.icons.concat(m.content.icons));
+  side.open = []; side.matched = 0; side.busy = false;
+  var grid = miniSideEl(team).querySelector(".memory-grid");
+  if (!grid) return;
+  grid.innerHTML = side.deck.map(function(icon, i){
+    return '<button type="button" class="mem-card" data-mini="memory" data-team="'+team+'" data-i="'+i+'" aria-label="翻牌 '+(i+1)+'">'
+      + '<span class="mem-back">?</span>'
+      + '<span class="mem-face">' + memorySVG(icon.id) + '<span>' + icon.name + '</span></span></button>';
+  }).join("");
+}
+function memoryTap(team, idx, btn){
+  var m = state.mini, side = m.sides[team], p = state.players[team];
+  if (!m.active || m.phase !== "play" || side.busy) return;
+  if (btn.classList.contains("open") || btn.classList.contains("matched")) return;
+  ensureAudio();
+  btn.classList.add("open");
+  SFX.tap(p);
+  side.open.push({ idx:idx, btn:btn });
+  if (side.open.length < 2) return;
+  var a = side.open[0], b = side.open[1];
+  side.open = [];
+  if (side.deck[a.idx].id === side.deck[b.idx].id){
+    a.btn.classList.add("matched"); b.btn.classList.add("matched");
+    side.matched++;
+    side.streak++;
+    addMiniPts(team, 5);
+    SFX.miniGood(p, side.streak);
+    if (side.matched >= 4){
+      addMiniPts(team, 5);
+      miniFeedback(team, "全部配對完成！獎勵 +5，換新牌！", "good");
+      side.busy = true;
+      miniTimeout(function(){
+        if (m.active && m.phase === "play") renderMemory(team);
+      }, 850);
+    } else {
+      miniFeedback(team, side.deck[a.idx].name + "配對成功 +5！剩 " + (4 - side.matched) + " 對", "good");
+    }
+  } else {
+    side.streak = 0;
+    side.busy = true;
+    SFX.miniBad(p);
+    miniFeedback(team, side.deck[a.idx].name + "和" + side.deck[b.idx].name + "不一樣，記住位置！", "bad");
+    miniTimeout(function(){
+      a.btn.classList.remove("open"); b.btn.classList.remove("open");
+      side.busy = false;
+    }, 680);
+  }
+}
+
+/* 打地鼠: tap moles as they pop up, dodge bombs */
+var MOLE_TYPES = [
+  { id:"mole", name:"地鼠", pts:2, w:62 }, { id:"gold", name:"金地鼠", pts:5, w:16 },
+  { id:"bomb", name:"炸彈", pts:-3, w:22 }
+];
+function updateMole(team, dt, now){
+  var m = state.mini, side = m.sides[team];
+  var grid = miniSideEl(team).querySelector(".mole-grid");
+  if (!grid) return;
+  var holes = grid.querySelectorAll(".mole-hole");
+  Object.keys(side.moles).forEach(function(k){
+    if (now >= side.moles[k].expires){
+      holes[k].classList.remove("up");
+      delete side.moles[k];
+    }
+  });
+  if (now >= side.spawnAt && Object.keys(side.moles).length < 3){
+    side.spawnAt = now + 600 + Math.random() * 260;
+    var empty = [];
+    for (var i = 0; i < 9; i++) if (!side.moles[i]) empty.push(i);
+    if (!empty.length) return;
+    var idx = empty[Math.floor(Math.random() * empty.length)];
+    var total = 0, j, roll;
+    for (j = 0; j < MOLE_TYPES.length; j++) total += MOLE_TYPES[j].w;
+    roll = Math.random() * total;
+    var t = MOLE_TYPES[0];
+    for (j = 0; j < MOLE_TYPES.length; j++){ roll -= MOLE_TYPES[j].w; if (roll <= 0){ t = MOLE_TYPES[j]; break; } }
+    var creature = holes[idx].querySelector(".mole-creature");
+    creature.innerHTML = (t.id === "bomb" ? targetSVG("bomb") : moleSVG(t.id === "gold"))
+      + "<span>" + t.name + (t.pts > 0 ? " +" + t.pts : " " + t.pts) + "</span>";
+    holes[idx].classList.add("up");
+    side.moles[idx] = { type:t, expires:now + (t.id === "gold" ? 850 : 1100) };
+  }
+}
+function moleTap(team, idx, btn){
+  var m = state.mini, side = m.sides[team], p = state.players[team];
+  if (!m.active || m.phase !== "play") return;
+  ensureAudio();
+  var rec = side.moles[idx];
+  if (!rec){ SFX.tap(p); return; }
+  delete side.moles[idx];
+  btn.classList.remove("up");
+  var grid = miniSideEl(team).querySelector(".mole-grid");
+  var px = (idx % 3) * 33.3 + 16.6, py = Math.floor(idx / 3) * 33.3 + 14;
+  if (rec.type.pts > 0){
+    side.streak++;
+    addMiniPts(team, rec.type.pts);
+    SFX.miniGood(p, side.streak);
+    miniFeedback(team, "打中" + rec.type.name + " +" + rec.type.pts + "！", "good");
+    miniPop(grid, px, py, "+" + rec.type.pts, false);
+  } else {
+    side.streak = 0;
+    addMiniPts(team, rec.type.pts);
+    SFX.boom(p); SFX.miniBad(p);
+    miniFeedback(team, "打到炸彈 -3！看清楚再打！", "bad");
+    miniPop(grid, px, py, "-3", true);
+  }
+}
+
+/* 節奏敲擊: tap when the crystal note reaches the gold ring */
+var RHYTHM_NOTES = [
+  { id:"crystal", name:"水晶" }, { id:"mineral", name:"礦物" }, { id:"fossil", name:"化石" }
+];
+function updateRhythm(team, dt, now){
+  var m = state.mini, side = m.sides[team], p = state.players[team];
+  var arena = miniSideEl(team).querySelector(".rhythm-arena");
+  if (!arena) return;
+  if (now >= side.spawnAt){
+    side.spawnAt = now + 950;
+    var t = RHYTHM_NOTES[Math.floor(Math.random() * RHYTHM_NOTES.length)];
+    var el = document.createElement("div");
+    el.className = "note-item";
+    el.innerHTML = targetSVG(t.id) + "<span>" + t.name + "</span>";
+    var rec = { el:el, type:t, y:4 };
+    el.style.top = rec.y + "%";
+    arena.appendChild(el);
+    side.notes.push(rec);
+  }
+  for (var i = side.notes.length - 1; i >= 0; i--){
+    var r = side.notes[i];
+    r.y += 50 * dt;
+    r.el.style.top = r.y + "%";
+    if (r.y > 97){
+      if (r.el.parentNode) r.el.parentNode.removeChild(r.el);
+      side.notes.splice(i, 1);
+      side.streak = 0;
+      SFX.miniBad(p);
+      miniFeedback(team, "錯過了！音符到金圈時敲！", "bad");
+    }
+  }
+}
+function rhythmTap(team){
+  var m = state.mini, side = m.sides[team], p = state.players[team];
+  if (!m.active || m.phase !== "play") return;
+  ensureAudio();
+  var now = performance.now();
+  if (now - side.lastTapAt < 200) return;
+  side.lastTapAt = now;
+  var arena = miniSideEl(team).querySelector(".rhythm-arena");
+  var best = -1, bestDist = 1e9;
+  side.notes.forEach(function(r, i){
+    var d = Math.abs(r.y - 82);
+    if (d < bestDist){ bestDist = d; best = i; }
+  });
+  if (best < 0 || bestDist > 14){
+    SFX.tap(p);
+    miniFeedback(team, "等音符落到金色圈圈再敲！", "");
+    return;
+  }
+  var rec = side.notes[best];
+  side.notes.splice(best, 1);
+  if (rec.el.parentNode) rec.el.parentNode.removeChild(rec.el);
+  var ring = arena ? arena.querySelector(".rhythm-ring") : null;
+  if (ring){ ring.classList.add("hit"); setTimeout(function(){ ring.classList.remove("hit"); }, 240); }
+  side.streak++;
+  if (bestDist <= 6){
+    addMiniPts(team, 4);
+    SFX.miniGood(p, side.streak + 3);
+    miniFeedback(team, "正中節奏！+" + 4 + "（連擊 " + side.streak + "）", "good");
+    miniPop(arena, 50, 68, "完美 +4", false);
+  } else {
+    addMiniPts(team, 2);
+    SFX.miniGood(p, side.streak);
+    miniFeedback(team, "敲到了 +2，再準一點拿 +4！", "good");
+    miniPop(arena, 50, 68, "+2", false);
+  }
+}
+
+/* 大地迷宮: move with the pad or a swipe, grab crystals, reach the exit */
+function setupMaze(team, mapIdx){
+  var side = state.mini.sides[team];
+  side.mapIdx = ((mapIdx % MAZES.length) + MAZES.length) % MAZES.length;
+  side.taken = {};
+  var map = MAZES[side.mapIdx];
+  for (var y = 0; y < map.length; y++)
+    for (var x = 0; x < map[y].length; x++)
+      if (map[y][x] === "S"){ side.mx = x; side.my = y; }
+  renderMazeGrid(team);
+}
+function renderMazeGrid(team){
+  var side = state.mini.sides[team], p = state.players[team];
+  var grid = miniSideEl(team).querySelector(".maze-grid");
+  if (!grid) return;
+  var map = MAZES[side.mapIdx], html = "";
+  for (var y = 0; y < map.length; y++){
+    for (var x = 0; x < map[y].length; x++){
+      var c = map[y][x], key = x + "," + y;
+      if (x === side.mx && y === side.my){
+        html += '<div class="mz path"><span class="mz-player">' + dressedCharSVG(p.charId, p.outfit) + '</span></div>';
+      } else if (c === "#"){
+        html += '<div class="mz wall"></div>';
+      } else if (c === "E"){
+        html += '<div class="mz exit">出口</div>';
+      } else if (c === "*" && !side.taken[key]){
+        html += '<div class="mz path">' + targetSVG("crystal") + '</div>';
+      } else {
+        html += '<div class="mz path"></div>';
+      }
+    }
+  }
+  grid.innerHTML = html;
+}
+function mazeMove(team, dx, dy){
+  var m = state.mini, side = m.sides[team], p = state.players[team];
+  if (!m.active || m.phase !== "play") return;
+  ensureAudio();
+  var map = MAZES[side.mapIdx];
+  var nx = side.mx + dx, ny = side.my + dy;
+  if (ny < 0 || ny >= map.length || nx < 0 || nx >= map[ny].length || map[ny][nx] === "#"){
+    var now = performance.now();
+    if (now - side.lastMiss > 500){
+      side.lastMiss = now;
+      SFX.tap(p);
+      miniFeedback(team, "前面是岩壁，換個方向走！", "bad");
+    }
+    return;
+  }
+  side.mx = nx; side.my = ny;
+  var c = map[ny][nx], key = nx + "," + ny;
+  if (c === "*" && !side.taken[key]){
+    side.taken[key] = true;
+    side.streak++;
+    addMiniPts(team, 3);
+    SFX.miniGood(p, side.streak);
+    miniFeedback(team, "收集到水晶 +3！繼續找出口！", "good");
+  } else if (c === "E"){
+    side.streak++;
+    addMiniPts(team, 8);
+    SFX.miniGood(p, side.streak + 3);
+    miniFeedback(team, "走出迷宮 +8！進入下一座迷宮！", "good");
+    setupMaze(team, side.mapIdx + 1);
+    return;
+  } else {
+    SFX.tap(p);
+  }
+  renderMazeGrid(team);
+}
+function mazeDir(team, dir){
+  if (dir === "left") mazeMove(team, -1, 0);
+  else if (dir === "right") mazeMove(team, 1, 0);
+  else if (dir === "up") mazeMove(team, 0, -1);
+  else if (dir === "down") mazeMove(team, 0, 1);
+}
+function attachMazeSwipe(team){
+  var grid = miniSideEl(team).querySelector(".maze-grid");
+  if (!grid) return;
+  var start = null;
+  grid.addEventListener("pointerdown", function(ev){
+    start = { id:ev.pointerId, x:ev.clientX, y:ev.clientY };
+    try { grid.setPointerCapture(ev.pointerId); } catch(e){}
+    ev.preventDefault();
+  });
+  grid.addEventListener("pointerup", function(ev){
+    if (!start || ev.pointerId !== start.id) return;
+    var dx = ev.clientX - start.x, dy = ev.clientY - start.y;
+    start = null;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 22) return;
+    if (Math.abs(dx) > Math.abs(dy)) mazeMove(team, dx > 0 ? 1 : -1, 0);
+    else mazeMove(team, 0, dy > 0 ? 1 : -1);
+    ev.preventDefault();
+  });
+  grid.addEventListener("pointercancel", function(){ start = null; });
+}
+
+/* 河流釣魚: aim the hook, cast when a fish swims under it */
+var FISH_TYPES = [
+  { id:"small", name:"小魚", pts:2, w:46, size:13, color:"#7fd0ea", fin:"#2e8fc4" },
+  { id:"big", name:"大魚", pts:4, w:30, size:19, color:"#ffb340", fin:"#e07a2e" },
+  { id:"gold", name:"金魚", pts:6, w:12, size:15, color:"#ffd166", fin:"#e8a00c" },
+  { id:"boot", name:"破靴", pts:-2, w:12, size:12, color:"", fin:"" }
+];
+function attachFishDrag(team){
+  var arena = miniSideEl(team).querySelector(".fish-arena");
+  if (!arena) return;
+  var dragId = null;
+  function move(ev){
+    var r = arena.getBoundingClientRect();
+    if (!r.width) return;
+    var x = Math.max(6, Math.min(94, (ev.clientX - r.left) / r.width * 100));
+    state.mini.sides[team].hookX = x;
+    positionHook(team);
+  }
+  arena.addEventListener("pointerdown", function(ev){
+    dragId = ev.pointerId;
+    try { arena.setPointerCapture(ev.pointerId); } catch(e){}
+    move(ev); ev.preventDefault();
+  });
+  arena.addEventListener("pointermove", function(ev){
+    if (dragId !== null && ev.pointerId === dragId){ move(ev); ev.preventDefault(); }
+  });
+  function end(ev){ if (ev.pointerId === dragId) dragId = null; }
+  arena.addEventListener("pointerup", end);
+  arena.addEventListener("pointercancel", end);
+}
+function positionHook(team, depthPct){
+  var side = state.mini.sides[team];
+  var arena = miniSideEl(team).querySelector(".fish-arena");
+  if (!arena) return;
+  var depth = depthPct == null ? 20 : depthPct;
+  var line = arena.querySelector(".hook-line");
+  var bobber = arena.querySelector(".bobber");
+  var icon = arena.querySelector(".hook-icon");
+  if (line){ line.style.left = side.hookX + "%"; line.style.height = depth + "%"; }
+  if (bobber) bobber.style.left = side.hookX + "%";
+  if (icon){ icon.style.left = side.hookX + "%"; icon.style.top = depth + "%"; }
+}
+function fishCast(team){
+  var m = state.mini, side = m.sides[team], p = state.players[team];
+  if (!m.active || m.phase !== "play") return;
+  ensureAudio();
+  var now = performance.now();
+  if (now < side.castEndAt) return;
+  side.castResolveAt = now + 300;
+  side.castEndAt = now + 880;
+  side.castResolved = false;
+  SFX.shoot(p);
+  miniFeedback(team, "拉竿！", "");
+}
+function updateFish(team, dt, now){
+  var m = state.mini, side = m.sides[team], p = state.players[team];
+  var arena = miniSideEl(team).querySelector(".fish-arena");
+  if (!arena) return;
+  if (now >= side.spawnAt && side.fish.length < 4){
+    side.spawnAt = now + 720 + Math.random() * 320;
+    var total = 0, i, roll;
+    for (i = 0; i < FISH_TYPES.length; i++) total += FISH_TYPES[i].w;
+    roll = Math.random() * total;
+    var t = FISH_TYPES[0];
+    for (i = 0; i < FISH_TYPES.length; i++){ roll -= FISH_TYPES[i].w; if (roll <= 0){ t = FISH_TYPES[i]; break; } }
+    var fromLeft = Math.random() < 0.5;
+    var el = document.createElement("div");
+    el.className = "fish-item";
+    el.style.width = t.size + "%";
+    el.innerHTML = '<span class="fish-art">' + (t.id === "boot" ? bootSVG() : fishSVG(t.color, t.fin)) + '</span>'
+      + "<span>" + t.name + (t.pts > 0 ? " +" + t.pts : " " + t.pts) + "</span>";
+    var rec = { el:el, type:t, x:fromLeft ? -8 : 108, y:40 + Math.random() * 38,
+                vx:(fromLeft ? 1 : -1) * (13 + Math.random() * 9) };
+    el.style.left = rec.x + "%"; el.style.top = rec.y + "%";
+    if (rec.vx < 0) el.classList.add("flip");
+    arena.appendChild(el);
+    side.fish.push(rec);
+  }
+  for (var j = side.fish.length - 1; j >= 0; j--){
+    var r = side.fish[j];
+    r.x += r.vx * dt;
+    r.el.style.left = r.x + "%";
+    if (r.x < -14 || r.x > 114){
+      if (r.el.parentNode) r.el.parentNode.removeChild(r.el);
+      side.fish.splice(j, 1);
+    }
+  }
+  /* hook depth animation + catch resolution */
+  var depth = 20;
+  if (now < side.castEndAt){
+    if (now < side.castResolveAt) depth = 20 + 42 * (1 - (side.castResolveAt - now) / 300);
+    else depth = 62 - 42 * Math.min(1, (now - side.castResolveAt) / 580);
+  }
+  positionHook(team, depth);
+  if (!side.castResolved && side.castResolveAt && now >= side.castResolveAt){
+    side.castResolved = true;
+    var best = -1, bestDist = 1e9;
+    side.fish.forEach(function(f, i){
+      var d = Math.abs(f.x - side.hookX);
+      if (d < bestDist){ bestDist = d; best = i; }
+    });
+    if (best >= 0 && bestDist <= 8.5){
+      var caught = side.fish[best];
+      side.fish.splice(best, 1);
+      if (caught.el.parentNode) caught.el.parentNode.removeChild(caught.el);
+      if (caught.type.pts > 0){
+        side.streak++;
+        addMiniPts(team, caught.type.pts);
+        SFX.miniGood(p, side.streak);
+        miniFeedback(team, "釣到" + caught.type.name + " +" + caught.type.pts + "！", "good");
+        miniPop(arena, side.hookX, 34, "+" + caught.type.pts, false);
+      } else {
+        side.streak = 0;
+        addMiniPts(team, caught.type.pts);
+        SFX.miniBad(p);
+        miniFeedback(team, "釣到破靴 -2！瞄準魚再拉竿！", "bad");
+        miniPop(arena, side.hookX, 34, "-2", true);
+      }
+    } else {
+      side.streak = 0;
+      SFX.tap(p);
+      miniFeedback(team, "沒釣到！等魚游到鉤子正下方再拉竿", "");
+    }
+  }
+}
+
 /* ---- mini inputs ---- */
 function collectTap(team, idx, btn){
   var m = state.mini;
@@ -6383,6 +7074,11 @@ $("miniOverlay").addEventListener("pointerdown", function(e){
   if (kind === "jump" || kind === "escape-arena"){ e.preventDefault(); escapeJump(team); }
   else if (kind === "target"){ e.preventDefault(); shootTap(team, btn, e); }
   else if (kind === "shoot-arena"){ e.preventDefault(); shootMiss(team, e); }
+  else if (kind === "mole"){ e.preventDefault(); moleTap(team, parseInt(btn.getAttribute("data-i"),10), btn); }
+  else if (kind === "memory"){ e.preventDefault(); memoryTap(team, parseInt(btn.getAttribute("data-i"),10), btn); }
+  else if (kind === "rhythm"){ e.preventDefault(); rhythmTap(team); }
+  else if (kind === "maze-dir"){ e.preventDefault(); mazeDir(team, btn.getAttribute("data-dir")); }
+  else if (kind === "cast"){ e.preventDefault(); fishCast(team); }
 });
 
 
