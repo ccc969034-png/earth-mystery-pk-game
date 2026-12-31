@@ -689,6 +689,52 @@
   .tool-btn:active { transform:translateY(3px); box-shadow:0 2px 0 rgba(0,0,0,.35); }
   .tool-btn.got { background:linear-gradient(180deg,#4ecb71,#2b9e4f); border-color:#b9f5cb; }
   .tool-btn.bad { background:linear-gradient(180deg,#e05252,#b02a2a); border-color:#ffb3b3; animation:hitshake .4s ease; }
+  /* escape + shooting arenas */
+  .arena { flex:1; min-height:170px; position:relative; overflow:hidden; border-radius:18px;
+    border:3px solid rgba(255,255,255,.35); touch-action:manipulation; user-select:none; -webkit-user-select:none; cursor:pointer; }
+  .escape-arena { background:linear-gradient(180deg,#8fd8f2 0%,#cdeffd 52%,#8a6a4a 52.2%,#6e5236 100%); }
+  .escape-arena::before { content:""; position:absolute; right:6%; top:6%; width:92px; height:74px;
+    background:linear-gradient(180deg,#8a5a3a,#6e452a); clip-path:polygon(38% 0,62% 0,100% 100%,0 100%); opacity:.85; }
+  .escape-arena::after { content:""; position:absolute; left:0; right:0; bottom:17%; height:5px;
+    background:repeating-linear-gradient(90deg, rgba(255,255,255,.75) 0 26px, transparent 26px 52px); animation:groundDash .45s linear infinite; }
+  @keyframes groundDash { to { background-position-x:-52px; } }
+  .esc-dist { position:absolute; left:10px; top:8px; z-index:4; background:rgba(0,0,0,.55); color:#ffe9b8;
+    font-weight:900; font-size:clamp(14px,2.4vh,19px); border:2px solid rgba(255,209,102,.7); border-radius:999px; padding:2px 13px; }
+  .runner { position:absolute; left:11%; bottom:17%; width:clamp(58px,10vh,86px); height:clamp(58px,10vh,86px); z-index:3; will-change:transform; }
+  .runner svg { width:100%; height:100%; display:block; filter:drop-shadow(0 6px 5px rgba(0,0,0,.35)); }
+  .runner.hurt { animation:hitshake .4s ease; filter:saturate(.3) brightness(1.5); }
+  .runner.inv { opacity:.45; }
+  .obstacle { position:absolute; bottom:17%; width:clamp(46px,8vh,66px); z-index:2; text-align:center; will-change:left; pointer-events:none; }
+  .obstacle svg { width:100%; height:auto; display:block; filter:drop-shadow(0 5px 4px rgba(0,0,0,.4)); }
+  .obstacle span { display:block; margin-top:-4px; font-size:11.5px; font-weight:900; color:#fff; text-shadow:0 2px 3px rgba(0,0,0,.75); }
+  .jump-btn { min-height:56px; border-radius:16px; border:3px solid #ffe9b8; color:#4a2c05;
+    background:linear-gradient(180deg,#ffe29a,#ffb340); font-weight:900; font-size:clamp(19px,3.2vh,26px);
+    box-shadow:0 6px 0 #b96f12; touch-action:manipulation; }
+  .jump-btn:active { transform:translateY(4px); box-shadow:0 2px 0 #b96f12; }
+  .shoot-arena { background:radial-gradient(ellipse at 50% 38%, rgba(122,90,180,.55), rgba(24,16,40,.92) 72%), linear-gradient(180deg,#3a2a4a,#171021); cursor:crosshair; }
+  .shoot-arena::after { content:""; position:absolute; left:0; right:0; bottom:0; height:13%;
+    background:linear-gradient(180deg, rgba(138,106,74,.0), rgba(70,48,28,.9)); pointer-events:none; }
+  .shoot-hint { position:absolute; left:50%; top:8px; transform:translateX(-50%); z-index:4; white-space:nowrap;
+    background:rgba(0,0,0,.55); color:#ffe9b8; font-weight:900; font-size:clamp(12px,2vh,15px);
+    border:2px solid rgba(255,209,102,.6); border-radius:999px; padding:2px 13px; pointer-events:none; }
+  .target { position:absolute; z-index:3; width:clamp(62px,10.5vh,88px); min-height:62px; padding:2px;
+    border-radius:18px; border:3px solid rgba(255,255,255,.55); background:rgba(255,255,255,.14);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0;
+    color:#fff; font-weight:900; font-size:12.5px; text-shadow:0 2px 3px rgba(0,0,0,.7);
+    box-shadow:0 6px 14px rgba(0,0,0,.45); touch-action:manipulation; animation:targetPop .22s ease; will-change:left,top; }
+  .target svg { width:clamp(36px,6vh,52px); height:clamp(36px,6vh,52px); display:block; pointer-events:none; }
+  .target span { pointer-events:none; }
+  .target.bomb { border-color:#ff9a8a; background:rgba(176,42,42,.45); }
+  .target:active { transform:scale(.92); }
+  @keyframes targetPop { from{transform:scale(.4); opacity:0} to{transform:scale(1); opacity:1} }
+  .mini-pop { position:absolute; z-index:6; transform:translate(-50%,-50%); pointer-events:none;
+    font-weight:900; font-size:clamp(20px,3.6vh,30px); color:#8bf0a4; text-shadow:0 3px 0 rgba(0,0,0,.55);
+    animation:miniPop .8s ease forwards; white-space:nowrap; }
+  .mini-pop.bad { color:#ff9a8a; }
+  @keyframes miniPop { 0%{opacity:0; margin-top:10px; scale:.6} 25%{opacity:1; scale:1.15} 100%{opacity:0; margin-top:-46px; scale:1} }
+  .shot-ring { position:absolute; z-index:5; width:44px; height:44px; margin:-22px 0 0 -22px; border-radius:50%;
+    border:4px solid #ffd166; pointer-events:none; animation:shotRing .35s ease forwards; }
+  @keyframes shotRing { from{transform:scale(.35); opacity:1} to{transform:scale(1.5); opacity:0} }
   .mini-result {
     position:absolute; left:50%; top:46%; transform:translate(-50%,-50%); z-index:5; text-align:center;
     background:rgba(16,12,6,.94); border:4px solid #ffd166; border-radius:24px; padding:18px 34px;
@@ -1002,6 +1048,9 @@
     .river-zone { min-height:52px; } .river-zone .z-name { font-size:17px; } .river-zone .z-sub { font-size:10.5px; }
     .hard-mineral { padding:5px 12px; } .hard-mineral .hm-name { font-size:19px; }
     .tool-btn { min-height:40px; font-size:15px; }
+    .arena { min-height:132px; } .jump-btn { min-height:46px; font-size:18px; }
+    .target { width:58px; min-height:54px; font-size:11px; } .target svg { width:32px; height:32px; }
+    .runner { width:52px; height:52px; } .obstacle { width:42px; }
     .char-card { padding:4px 7px; gap:6px; }
     .char-card .art { width:34px; height:34px; }
     .char-card .cname { font-size:14px; line-height:1.25; }
@@ -1520,7 +1569,7 @@
       <li><b>神秘寶箱：</b>比賽中寶箱會<b>隨機掉在左邊或右邊某一側</b>（落後的一邊比較常掉到），只有那一側的玩家能在 <b>8 秒內</b>點開抽獎：偷對手一張道具卡、凍結對手 3 秒、召喚值 +35、回復 24 HP、低機率交換雙方血量，也可能開到<b>空箱陷阱</b>扣 12 HP（至少保留 1 HP）。沒及時點開寶箱就會消失。</li>
       <li><b>逆轉絕招：</b>血量掉到 <b>54 HP 以下（30%）</b>時，下方紅色「逆轉絕招」按鈕會亮起來，<b>一場只能用一次</b>：在自己那一邊爆發「火山爆發逆轉」造成 <b>34 傷害</b>並回復自己 <b>26 HP</b>（護盾可以擋下傷害，但回血照常）。留到最危險的時候再放！</li>
       <li><b>地形變化：</b>每過一關地形就跟著變——河流<b>上游（侵蝕）→中游（搬運）→下游（堆積）→海岸→火山→礦坑</b>，之後再進峽谷瀑布、海蝕地形、火山口與水晶礦坑，最後到大地之門。兩邊地形各自跟著自己的進度走，看背景就知道對方闖到哪了。</li>
-      <li><b>操作小遊戲穿插：</b>任一隊先過<b>第 2、4、6、8 關</b>就觸發 15 秒操作挑戰，左右兩邊<b>同時操作競速</b>（收集礦物岩石、拖石頭到河流上中下游、選工具刻劃礦物，三種輪替）。小遊戲贏的隊伍<b>額外攻擊對手 14 HP</b> 並加分，平手兩隊都加分。</li>
+      <li><b>操作小遊戲穿插：</b>任一隊先過<b>第 2、4、6、8 關</b>就觸發 15 秒操作挑戰，左右兩邊<b>同時操作競速</b>（收集礦物岩石、拖石頭到河流上中下游、選工具刻劃礦物、<b>逃跑跳躍</b>閃岩石／火山彈／河浪、<b>射擊</b>點射礦物水晶化石並避開炸彈，五種輪替）。小遊戲贏的隊伍<b>額外攻擊對手 14 HP</b> 並加分，平手兩隊都加分。逃跑：點自己那邊畫面或「跳！」按鈕跳起來，跑越遠、閃過越多障礙分數越高，撞到扣 3 分；射擊：點中礦物 +2、水晶／化石 +3，點到炸彈扣 3 分，目標會移動也會消失，要快！</li>
       <li><b>搶答賭分：</b>每隊開局有 100 分本金。每題答題前點下方<b>「賭分」</b>可下注 20／50／100 分：答對贏回<b>雙倍</b>（淨賺下注分數），答錯<b>扣掉下注分數</b>。配對題要全部配對完成才贏賭分，配錯就輸掉。</li>
       <li>答錯自己 <b>-10 HP</b> 並<b>鎖定答題 3 秒</b>（選項變灰、顯示倒數，鎖定期間不能點）。鎖定期間對方先答對，就<b>搶走這次攻擊</b>：對方攻擊你，你這題直接換新題目。</li>
       <li>每題<b>最多答 2 次</b>：兩次都錯就換新題目（還在同一關，答對才解鎖密碼字，不能亂點到對為止）。密碼門答錯同樣扣血鎖定，同一位置錯 2 次順序重置。</li>
@@ -2749,6 +2798,21 @@ var SFX = {
     tone(220 * m, 0.18, "sawtooth", 0, 0.11, pan, 165 * m);
     noiseHit(0.14, 0, 0.08, pan, 800, 0.8, "lowpass", 260);
   },
+  jump:function(side){
+    var pan = panOf(side), m = pitchOf(side);
+    tone(392 * m, 0.2, "sine", 0, 0.13, pan, 880 * m);
+    noiseHit(0.12, 0, 0.05, pan, 1400, 1, "bandpass", 3200);
+  },
+  shoot:function(side){
+    var pan = panOf(side);
+    noiseHit(0.14, 0, 0.16, pan, 3200, 0.8, "bandpass", 500);
+    tone(1568 * pitchOf(side), 0.1, "square", 0, 0.06, pan, 587);
+  },
+  boom:function(side){
+    var pan = panOf(side);
+    thump(0, 0.42, pan, 120, 36); rumble(0, 0.5, 0.2, pan);
+    noiseHit(0.45, 0, 0.22, pan, 900, 0.6, "lowpass", 140);
+  },
   scratch:function(side, ok){
     var pan = panOf(side);
     noiseHit(0.28, 0, 0.16, pan, ok ? 3400 : 700, 1.1, "bandpass", ok ? 900 : 2400);
@@ -3648,7 +3712,7 @@ function initGame(){
   state.token++;
   cancelMini(); cancelEvent(); cancelSummon(); cancelChest();
   state.eventPending = false; state.eventClears = 0; state.eventCount = 0; state.lastEvent = null; state.treasureBonus = null; state.lastChestTeam = null; state.chestSameSide = 0;
-  state.miniOrder = shuffle(["collect","river","hardness"]);
+  state.miniOrder = shuffle(["collect","river","hardness","escape","shoot"]);
   state.miniCount = 0; state.miniCheckpoints = {}; state.miniQueued = false;
   state.gameOver = false; state.locked = true;
   /* 3 of the 7 choice levels become picture questions (same for both teams) */
@@ -5212,7 +5276,9 @@ function applyReversal(att){
 var MINI_INFO = {
   collect:{ title:"操作挑戰・收集礦物岩石", how:"只點指定的種類，點錯扣 1 分！15 秒內收集越多越好" },
   river:{ title:"操作挑戰・河流侵蝕搬運", how:"把石頭拖到正確位置（或直接點位置）：上游侵蝕、中游搬運、下游堆積" },
-  hardness:{ title:"操作挑戰・硬度刻劃", how:"看清楚題目，選對工具刻劃礦物！硬度大的才能留下痕跡" }
+  hardness:{ title:"操作挑戰・硬度刻劃", how:"看清楚題目，選對工具刻劃礦物！硬度大的才能留下痕跡" },
+  escape:{ title:"操作挑戰・大地大逃跑", how:"點自己那邊畫面或「跳！」跳起來，閃過岩石、火山彈、河浪！跑越遠分數越高，撞到扣 3 分" },
+  shoot:{ title:"操作挑戰・礦坑射擊", how:"點射礦物 +2、水晶和化石 +3，千萬別點到炸彈 -3！目標會移動也會消失" }
 };
 var COLLECT_CATS = { igneous:"火成岩", sedimentary:"沉積岩", metamorphic:"變質岩", mineral:"礦物" };
 var COLLECT_ITEMS = [
@@ -5265,12 +5331,14 @@ function miniTimeout(fn, ms){
 function cancelMini(){
   var m = state.mini;
   clearInterval(m.timerId); m.timerId = null;
+  if (m.raf) cancelAnimationFrame(m.raf); m.raf = null;
   m.timeouts.forEach(function(id){ clearTimeout(id); });
   m.timeouts = [];
   m.active = false; m.phase = "idle";
   var ov = $("miniOverlay"); if (ov) ov.classList.add("hidden");
 }
 function buildMiniContent(type){
+  if (type === "escape" || type === "shoot") return {};
   if (type === "collect"){
     var cats = Object.keys(COLLECT_CATS);
     var target = cats[Math.floor(Math.random()*cats.length)];
@@ -5316,6 +5384,8 @@ function miniTaskText(){
   var m = state.mini;
   if (m.type === "collect") return "只收集「" + COLLECT_CATS[m.content.target] + "」！";
   if (m.type === "river") return "石頭該放哪裡？拖過去！";
+  if (m.type === "escape") return "點畫面跳！閃障礙跑遠一點！";
+  if (m.type === "shoot") return "點射礦物水晶化石，避開炸彈！";
   return "選對工具刻劃礦物！";
 }
 function renderMiniSide(team){
@@ -5341,6 +5411,14 @@ function renderMiniSide(team){
         }).join("") + '</div></div>';
     renderRiverStone(team);
     attachStoneDrag(team);
+  } else if (m.type === "escape"){
+    body.innerHTML = '<div class="arena escape-arena" data-mini="escape-arena" data-team="'+team+'" role="button" aria-label="點一下跳躍閃避障礙">'
+      + '<span class="esc-dist">0 公尺</span>'
+      + '<div class="runner">'+dressedCharSVG(p.charId, p.outfit)+'</div></div>'
+      + '<button type="button" class="jump-btn" data-mini="jump" data-team="'+team+'">跳！</button>';
+  } else if (m.type === "shoot"){
+    body.innerHTML = '<div class="arena shoot-arena" data-mini="shoot-arena" data-team="'+team+'" aria-label="射擊區，點中礦物水晶化石得分，避開炸彈">'
+      + '<span class="shoot-hint">礦物 +2・水晶化石 +3・炸彈 -3</span></div>';
   } else {
     body.innerHTML = '<div class="hard-wrap">'
       + '<div class="hard-mineral"><span class="scratch-line"></span><div class="hm-name"></div><div class="hm-sub"></div></div>'
@@ -5389,8 +5467,10 @@ function startMini(){
   m.content = buildMiniContent(m.type);
   m.scores = { A:0, B:0 };
   m.sides = {
-    A:{ grid:m.content.grid ? m.content.grid.slice() : null, ptr:0, idx:0, streak:0, selected:false, busy:false },
-    B:{ grid:m.content.grid ? m.content.grid.slice() : null, ptr:0, idx:0, streak:0, selected:false, busy:false }
+    A:{ grid:m.content.grid ? m.content.grid.slice() : null, ptr:0, idx:0, streak:0, selected:false, busy:false,
+        y:0, vy:0, grounded:true, obstacles:[], targets:[], spawnAt:0, dist:0, distScored:0, invUntil:0, lastMiss:0 },
+    B:{ grid:m.content.grid ? m.content.grid.slice() : null, ptr:0, idx:0, streak:0, selected:false, busy:false,
+        y:0, vy:0, grounded:true, obstacles:[], targets:[], spawnAt:0, dist:0, distScored:0, invUntil:0, lastMiss:0 }
   };
   closeAllSummonTrays();
   removeChest();
@@ -5418,7 +5498,9 @@ function startMini(){
     m.phase = "play";
     m.remainMs = 15000;
     SFX.go();
-    miniFeedback("A", "開始！", "good"); miniFeedback("B", "開始！", "good");
+    miniFeedback("A", m.type === "escape" ? "快跑！點畫面跳！" : m.type === "shoot" ? "開射！避開炸彈！" : "開始！", "good");
+    miniFeedback("B", m.type === "escape" ? "快跑！點畫面跳！" : m.type === "shoot" ? "開射！避開炸彈！" : "開始！", "good");
+    startMiniLoop();
     miniTickUpdate(0);
   }, 1800);
 }
@@ -5446,6 +5528,7 @@ function endMini(){
   if (!m.active || m.phase === "result") return;
   m.phase = "result";
   clearInterval(m.timerId); m.timerId = null;
+  if (m.raf) cancelAnimationFrame(m.raf); m.raf = null;
   $("miniClock").textContent = "0";
   $("miniTimerFill").style.width = "0%";
   var a = m.scores.A, b = m.scores.B;
@@ -5525,6 +5608,244 @@ function finishMini(winner){
   scheduleChest(14000 + Math.random()*14000);
   maybeStartEvent(1750); /* a random event due during the mini-game fires now */
 }
+
+/* ---- escape + shooting engines (rAF, both halves at once) ---- */
+var OBSTACLES = [
+  { id:"rock", name:"岩石" }, { id:"lava", name:"火山彈" }, { id:"wave", name:"河浪" }
+];
+var TARGETS = [
+  { id:"mineral", name:"礦物", pts:2, w:34 }, { id:"crystal", name:"水晶", pts:3, w:30 },
+  { id:"fossil", name:"化石", pts:3, w:21 }, { id:"bomb", name:"炸彈", pts:-3, w:15 }
+];
+function obstacleSVG(id){
+  if (id === "lava") return '<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 4 q14 16 13 30 a14 14 0 1 1-28 0 q-1-14 15-30Z" fill="#ff7a2e" stroke="#b03a1e" stroke-width="3"/><path d="M30 20 q7 9 6 16 a7 8 0 1 1-14 0 q0-8 8-16Z" fill="#ffd166"/></svg>';
+  if (id === "wave") return '<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M4 52 L4 34 Q14 14 34 18 Q52 22 50 38 Q48 48 38 44 Q30 41 34 32 Q24 36 22 52Z" fill="#35a7d8" stroke="#14608f" stroke-width="3" stroke-linejoin="round"/><path d="M10 46 q8-6 16 0 t16 0" fill="none" stroke="#eaf9ff" stroke-width="4" stroke-linecap="round"/></svg>';
+  return '<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M10 52 L6 28 L24 10 L46 14 L56 34 L44 52Z" fill="#8d97a3" stroke="#4a4a52" stroke-width="3" stroke-linejoin="round"/><path d="M24 10 L32 30 L20 48 M46 14 L36 32" stroke="rgba(0,0,0,.35)" stroke-width="2.5" fill="none"/></svg>';
+}
+function targetSVG(id){
+  if (id === "bomb") return '<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="28" cy="38" r="19" fill="#2e2a33" stroke="#000" stroke-width="3"/><rect x="23" y="12" width="11" height="9" rx="2" fill="#8a7a68"/><path d="M30 12 q8-9 15-6" fill="none" stroke="#c98f3a" stroke-width="3.5" stroke-linecap="round"/><path d="M47 2 l2 5 5 1-4 3 1 5-4-3-5 2 2-5-3-4 5 0Z" fill="#ffd166"/><circle cx="21" cy="31" r="5" fill="#cfd6dc" opacity=".8"/></svg>';
+  if (id === "crystal") return '<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M18 54 L24 14 L32 4 L38 18 L44 54Z" fill="#b48ae0" stroke="#6a3aa0" stroke-width="3" stroke-linejoin="round"/><path d="M32 4 L31 54 M24 14 L38 18" stroke="#e3d0ff" stroke-width="2.5" fill="none"/><path d="M8 54 L14 30 L20 38 L18 54Z M42 54 L48 34 L54 42 L52 54Z" fill="#8fe0ff" stroke="#14608f" stroke-width="2.5" stroke-linejoin="round"/></svg>';
+  if (id === "fossil") return '<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="24" fill="#e8cf96" stroke="#a87c3a" stroke-width="3.5"/><path d="M30 14 a16 16 0 1 1-16 16 a11 11 0 1 0 11-11 a6.5 6.5 0 1 1-6.5 6.5" fill="none" stroke="#8a5a10" stroke-width="3.5" stroke-linecap="round"/><path d="M30 6 v7 M48 16 l-6 5 M54 34 h-7 M12 16 l6 5 M6 34 h7" stroke="#a87c3a" stroke-width="3" stroke-linecap="round"/></svg>';
+  return '<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M14 52 L20 20 L34 8 L48 24 L44 52Z" fill="#ffd166" stroke="#b96f12" stroke-width="3" stroke-linejoin="round"/><path d="M20 20 L34 30 L48 24 M34 8 L34 30 L32 52" stroke="rgba(122,74,5,.55)" stroke-width="2.5" fill="none"/><path d="M46 6 l1.8 4.6L52 12l-4.2 1.6L46 18l-1.8-4.4L40 12l4.2-1.4Z" fill="#fff3d6"/></svg>';
+}
+function miniPop(arena, xPct, yPct, text, bad){
+  if (!arena) return;
+  var el = document.createElement("div");
+  el.className = "mini-pop" + (bad ? " bad" : "");
+  el.textContent = text;
+  el.style.left = xPct + "%"; el.style.top = yPct + "%";
+  arena.appendChild(el);
+  setTimeout(function(){ if (el.parentNode) el.parentNode.removeChild(el); }, 820);
+}
+function startMiniLoop(){
+  var m = state.mini;
+  if (m.type !== "escape" && m.type !== "shoot") return;
+  if (m.raf) cancelAnimationFrame(m.raf);
+  m.lastTs = 0;
+  var step = function(ts){
+    if (!m.active || m.phase !== "play") { m.raf = null; return; }
+    var dt = m.lastTs ? Math.min(0.05, (ts - m.lastTs) / 1000) : 0.016;
+    m.lastTs = ts;
+    if (m.type === "escape"){ updateEscape("A", dt, ts); updateEscape("B", dt, ts); }
+    else { updateShoot("A", dt, ts); updateShoot("B", dt, ts); }
+    m.raf = requestAnimationFrame(step);
+  };
+  m.raf = requestAnimationFrame(step);
+}
+function escapeJump(team){
+  var m = state.mini;
+  if (!m.active || m.phase !== "play" || m.type !== "escape") return;
+  ensureAudio();
+  var side = m.sides[team];
+  if (!side.grounded) return;
+  side.grounded = false;
+  side.vy = 1080;
+  SFX.jump(state.players[team]);
+}
+function updateEscape(team, dt, now){
+  var m = state.mini, side = m.sides[team], p = state.players[team];
+  var arena = miniSideEl(team).querySelector(".escape-arena");
+  if (!arena) return;
+  var W = arena.clientWidth, H = arena.clientHeight;
+  if (!W || !H) return;
+  var elapsed = 15 - (m.remainMs == null ? 15000 : m.remainMs) / 1000;
+  /* distance score: +1 per 10 metres */
+  side.dist += dt * (9 + elapsed * 0.55);
+  var distScore = Math.floor(side.dist / 10);
+  if (distScore > side.distScored){
+    m.scores[team] += distScore - side.distScored;
+    side.distScored = distScore;
+    setMiniScore(team);
+  }
+  var distEl = arena.querySelector(".esc-dist");
+  if (distEl) distEl.textContent = Math.floor(side.dist) + " 公尺";
+  /* jump physics */
+  if (!side.grounded){
+    side.vy -= 2650 * dt;
+    side.y += side.vy * dt;
+    if (side.y <= 0){ side.y = 0; side.vy = 0; side.grounded = true; }
+  }
+  var runner = arena.querySelector(".runner");
+  var runnerW = runner ? runner.clientWidth : 70;
+  var runnerX = W * 0.11;
+  if (runner){
+    runner.style.transform = "translateY(" + (-side.y) + "px) rotate(" + (side.grounded ? 0 : Math.max(-10, Math.min(14, -side.vy / 90))) + "deg)";
+    runner.classList.toggle("inv", now < side.invUntil);
+  }
+  /* spawn obstacles */
+  if (now >= side.spawnAt){
+    side.spawnAt = now + 1050 + Math.random() * 650 - Math.min(320, elapsed * 22);
+    var ob = OBSTACLES[Math.floor(Math.random() * OBSTACLES.length)];
+    var el = document.createElement("div");
+    el.className = "obstacle";
+    el.innerHTML = obstacleSVG(ob.id) + "<span>" + ob.name + "</span>";
+    arena.appendChild(el);
+    side.obstacles.push({ el:el, x:W + 10, name:ob.name, counted:false });
+  }
+  var speed = W * (0.52 + elapsed * 0.022);
+  for (var i = side.obstacles.length - 1; i >= 0; i--){
+    var o = side.obstacles[i];
+    o.x -= speed * dt;
+    o.el.style.left = o.x + "px";
+    var ow = o.el.clientWidth || 56;
+    var overlap = o.x < runnerX + runnerW - 26 && o.x + ow > runnerX + 24;
+    if (overlap && side.y < 40 && now >= side.invUntil){
+      side.invUntil = now + 950;
+      side.streak = 0;
+      m.scores[team] = Math.max(0, m.scores[team] - 3);
+      setMiniScore(team);
+      SFX.miniBad(p); SFX.boom(p);
+      miniFeedback(team, "撞到" + o.name + " -3！跳早一點！", "bad");
+      miniPop(arena, 18, 42, "-3", true);
+      if (runner){ runner.classList.remove("hurt"); void runner.offsetWidth; runner.classList.add("hurt"); }
+      if (o.el.parentNode) o.el.parentNode.removeChild(o.el);
+      side.obstacles.splice(i, 1);
+      continue;
+    }
+    if (!o.counted && o.x + ow < runnerX){
+      o.counted = true;
+      side.streak++;
+      m.scores[team] += 2;
+      setMiniScore(team);
+      SFX.miniGood(p, side.streak);
+      miniFeedback(team, "閃過" + o.name + " +2！", "good");
+      miniPop(arena, 18, 34, "+2", false);
+    }
+    if (o.x < -90){
+      if (o.el.parentNode) o.el.parentNode.removeChild(o.el);
+      side.obstacles.splice(i, 1);
+    }
+  }
+}
+function pickTarget(){
+  var total = 0, i;
+  for (i = 0; i < TARGETS.length; i++) total += TARGETS[i].w;
+  var roll = Math.random() * total;
+  for (i = 0; i < TARGETS.length; i++){ roll -= TARGETS[i].w; if (roll <= 0) return TARGETS[i]; }
+  return TARGETS[0];
+}
+function updateShoot(team, dt, now){
+  var m = state.mini, side = m.sides[team];
+  var arena = miniSideEl(team).querySelector(".shoot-arena");
+  if (!arena) return;
+  if (now >= side.spawnAt && side.targets.length < 5){
+    side.spawnAt = now + 600 + Math.random() * 260;
+    var t = pickTarget();
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "target" + (t.id === "bomb" ? " bomb" : "");
+    btn.setAttribute("data-mini", "target");
+    btn.setAttribute("data-team", team);
+    btn.setAttribute("aria-label", "射擊" + t.name);
+    btn.innerHTML = targetSVG(t.id) + "<span>" + t.name + (t.pts > 0 ? " +" + t.pts : " " + t.pts) + "</span>";
+    var sx = 4 + Math.random() * 76, sy = 14 + Math.random() * 46;
+    for (var tries = 0; tries < 8; tries++){
+      var clash = side.targets.some(function(r){ return Math.abs(r.x - sx) < 19 && Math.abs(r.y - sy) < 24; });
+      if (!clash) break;
+      sx = 4 + Math.random() * 76; sy = 14 + Math.random() * 46;
+    }
+    var rec = { el:btn, type:t, x:sx, y:sy,
+                vx:(Math.random() < 0.5 ? -1 : 1) * (2.2 + Math.random() * 3.4),
+                vy:(Math.random() < 0.5 ? -1 : 1) * (1.6 + Math.random() * 2.6),
+                expires:now + 2150 };
+    btn.style.left = rec.x + "%"; btn.style.top = rec.y + "%";
+    arena.appendChild(btn);
+    side.targets.push(rec);
+  }
+  for (var i = side.targets.length - 1; i >= 0; i--){
+    var r = side.targets[i];
+    if (now >= r.expires){
+      if (r.el.parentNode) r.el.parentNode.removeChild(r.el);
+      side.targets.splice(i, 1);
+      continue;
+    }
+    r.x += r.vx * dt; r.y += r.vy * dt;
+    if (r.x < 2 || r.x > 82) r.vx = -r.vx;
+    if (r.y < 11 || r.y > 66) r.vy = -r.vy;
+    r.x = Math.max(2, Math.min(82, r.x));
+    r.y = Math.max(11, Math.min(66, r.y));
+    r.el.style.left = r.x + "%"; r.el.style.top = r.y + "%";
+  }
+}
+function shootTap(team, btn, ev){
+  var m = state.mini;
+  if (!m.active || m.phase !== "play" || m.type !== "shoot") return;
+  ensureAudio();
+  var side = m.sides[team], p = state.players[team];
+  var arena = miniSideEl(team).querySelector(".shoot-arena");
+  var idx = -1;
+  for (var i = 0; i < side.targets.length; i++) if (side.targets[i].el === btn) idx = i;
+  if (idx < 0) return;
+  var rec = side.targets[idx];
+  side.targets.splice(idx, 1);
+  if (btn.parentNode) btn.parentNode.removeChild(btn);
+  SFX.shoot(p);
+  if (arena && ev){
+    var rect = arena.getBoundingClientRect();
+    var ring = document.createElement("div");
+    ring.className = "shot-ring";
+    ring.style.left = (ev.clientX - rect.left) + "px";
+    ring.style.top = (ev.clientY - rect.top) + "px";
+    arena.appendChild(ring);
+    setTimeout(function(){ if (ring.parentNode) ring.parentNode.removeChild(ring); }, 380);
+  }
+  if (rec.type.pts > 0){
+    side.streak++;
+    m.scores[team] += rec.type.pts;
+    SFX.miniGood(p, side.streak);
+    miniFeedback(team, "打中" + rec.type.name + " +" + rec.type.pts + "！", "good");
+    miniPop(arena, rec.x + 6, rec.y, "+" + rec.type.pts, false);
+  } else {
+    side.streak = 0;
+    m.scores[team] = Math.max(0, m.scores[team] + rec.type.pts);
+    SFX.boom(p); SFX.miniBad(p);
+    miniFeedback(team, "打到炸彈 -3！看清楚再射！", "bad");
+    miniPop(arena, rec.x + 6, rec.y, "-3", true);
+  }
+  setMiniScore(team);
+}
+function shootMiss(team, ev){
+  var m = state.mini;
+  if (!m.active || m.phase !== "play" || m.type !== "shoot") return;
+  ensureAudio();
+  var side = m.sides[team], now = performance.now();
+  SFX.shoot(state.players[team]);
+  var arena = miniSideEl(team).querySelector(".shoot-arena");
+  if (arena && ev){
+    var rect = arena.getBoundingClientRect();
+    var ring = document.createElement("div");
+    ring.className = "shot-ring";
+    ring.style.left = (ev.clientX - rect.left) + "px";
+    ring.style.top = (ev.clientY - rect.top) + "px";
+    arena.appendChild(ring);
+    setTimeout(function(){ if (ring.parentNode) ring.parentNode.removeChild(ring); }, 380);
+  }
+  if (now - side.lastMiss > 900){
+    side.lastMiss = now;
+    miniFeedback(team, "沒打中，瞄準礦物水晶化石！", "");
+  }
+}
+
 /* ---- mini inputs ---- */
 function collectTap(team, idx, btn){
   var m = state.mini;
@@ -5695,6 +6016,18 @@ $("miniOverlay").addEventListener("click", function(e){
   if (kind === "collect") collectTap(team, parseInt(btn.getAttribute("data-i"),10), btn);
   else if (kind === "zone") riverPlace(team, btn.getAttribute("data-zone"));
   else if (kind === "tool") hardTap(team, parseInt(btn.getAttribute("data-i"),10), btn);
+  else if (kind === "target") shootTap(team, btn, e); /* fallback if pointerdown was missed */
+  else if (kind === "jump" || kind === "escape-arena") escapeJump(team);
+});
+/* escape/shooting use pointerdown so taps register instantly on touch screens */
+$("miniOverlay").addEventListener("pointerdown", function(e){
+  var btn = e.target.closest("[data-mini]");
+  if (!btn) return;
+  var team = btn.getAttribute("data-team");
+  var kind = btn.getAttribute("data-mini");
+  if (kind === "jump" || kind === "escape-arena"){ e.preventDefault(); escapeJump(team); }
+  else if (kind === "target"){ e.preventDefault(); shootTap(team, btn, e); }
+  else if (kind === "shoot-arena"){ e.preventDefault(); shootMiss(team, e); }
 });
 
 
