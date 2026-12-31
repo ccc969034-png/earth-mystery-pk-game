@@ -1440,6 +1440,171 @@
     .guard-btn, .fighter.guarding .art, .sci-pop, .badge-pop { animation:none !important; }
   }
 
+
+  /* ===== BIG READABLE QUESTION TEXT (題幹／選項／配對放大) =====
+     The main arena must not flex: it was stealing half the play area
+     (the .arena rule for mini-games also matched it), squeezing the
+     options/matching stage. Question bubble sizes to its text and
+     the stage gets all remaining height. */
+  .play-area > .arena { flex:none; min-height:0; overflow:visible; border:none; border-radius:0; cursor:default; touch-action:auto; }
+  .play-area { gap:8px; }
+  .fighter { width:clamp(68px,11vh,106px); }
+  .bubble { padding:12px 16px; gap:5px; position:relative; z-index:3; }
+  .q-tag { font-size:14px; letter-spacing:.08em; }
+  .q-text { font-size:clamp(23px,2.35vw,34px); line-height:1.38; overflow-wrap:anywhere; }
+  .q-sub { font-size:15.5px; line-height:1.45; color:#6a5736; }
+  .bubble.has-pic { padding:10px 14px; }
+  .bubble.has-pic .q-text { font-size:clamp(21px,2.1vw,30px); line-height:1.35; }
+  .stage { position:relative; z-index:3; }
+  .options { gap:11px; }
+  .opt-btn {
+    font-size:clamp(19px,1.95vw,28px); line-height:1.38; padding:10px 14px; gap:11px; min-height:60px;
+    background:linear-gradient(180deg, rgba(38,46,58,.82), rgba(10,14,20,.78));
+    border-color:rgba(255,255,255,.5); text-shadow:0 2px 3px rgba(0,0,0,.7);
+  }
+  .opt-btn > span:last-child { min-width:0; overflow-wrap:anywhere; }
+  .opt-letter { width:37px; height:37px; font-size:18px; }
+  .match-wrap { grid-template-columns:minmax(0,.82fr) minmax(0,1.35fr); gap:14px; }
+  .match-col { gap:10px; }
+  .match-btn {
+    font-size:clamp(20px,2.05vw,30px); line-height:1.35; padding:9px 13px; min-height:58px;
+    background:linear-gradient(180deg, rgba(38,46,58,.82), rgba(10,14,20,.78));
+    border-color:rgba(255,255,255,.5); text-shadow:0 2px 3px rgba(0,0,0,.7); overflow-wrap:anywhere;
+  }
+  .match-col:first-child .match-btn { font-size:clamp(23px,2.45vw,36px); }
+  .match-col:last-child .match-btn { font-size:clamp(19px,1.95vw,28px); }
+  .pw-btn { font-size:clamp(26px,2.6vw,38px); min-height:62px; }
+  /* toast sits over the stats row, never over the question */
+  .toast { top:-52px; right:4px; font-size:14px; max-width:62%; }
+  .banter-bubble { font-size:clamp(14px,1.2vw,17px); }
+
+  /* portrait / narrow: panels stack, so reclaim height from chrome
+     (weather, banter, bottom bar, fighter) and give it to the text */
+  @media (max-aspect-ratio: 1/1), (max-width: 720px) {
+    .panel { gap:3px; padding:5px 8px calc(5px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+    .weather-bar { min-height:20px; padding:1px 8px; font-size:11px; }
+    .weather-bar .w-effect { display:none; }
+    .weather-bar .w-name { font-size:12px; }
+    .weather-bar .w-next { font-size:10px; }
+    .weather-bar .w-icon, .weather-bar .w-icon svg { width:15px; height:15px; }
+    .stats { gap:1px; }
+    .terrain-badge, .level-badge { display:none; }
+    .p-name { font-size:15px; }
+    .stat-chip { font-size:12px; }
+    .bar { height:10px; }
+    .bar-num { font-size:12px; min-width:26px; }
+    .play-area { gap:3px; }
+    .fighter { width:42px; }
+    .bubble { padding:6px 10px; gap:1px; }
+    .q-tag { font-size:11px; }
+    .q-text { font-size:19px; line-height:1.32; }
+    .bubble.has-pic { padding:5px 10px; }
+    .bubble.has-pic .q-text { font-size:18px; line-height:1.3; }
+    .q-pic svg { height:46px; }
+    .banter-row { min-height:21px; }
+    .banter-bubble { font-size:12px; padding:1px 8px 1px 4px; }
+    .card-pill { display:none; }
+    .options { gap:6px; }
+    /* letter badge rides the corner so the full card width is text:
+       the longest option (20 chars) wraps to 3 lines at full size */
+    .opt-btn { position:relative; font-size:16.5px; line-height:1.28; min-height:0; padding:5px 8px 5px 21px; }
+    .opt-letter { position:absolute; top:-7px; left:-5px; z-index:2; width:24px; height:24px; font-size:13px;
+      background:linear-gradient(180deg,#ffe08a,#ffb340); color:#3a2405; border-color:#fff3d6; }
+    .match-wrap { gap:8px; grid-template-columns:minmax(0,.8fr) minmax(0,1.38fr); }
+    .match-col { gap:5px; }
+    .match-btn { font-size:16.5px; line-height:1.26; min-height:0; padding:3px 6px; }
+    .match-col:first-child .match-btn { font-size:19px; }
+    .match-col:last-child .match-btn { font-size:16px; }
+    .pw-btn { font-size:24px; min-height:40px; }
+    .item-btn, .ult-btn, .bet-btn, .summon-btn, .reversal-btn { min-height:36px; padding-top:2px; padding-bottom:2px; }
+    .item-btn svg { width:14px; height:14px; }
+    .bet-btn .bet-amt { font-size:13px; }
+    .toast { top:-44px; font-size:13px; max-width:78%; }
+  }
+  /* short landscape (phone on its side / low projector): keep text big,
+     drop the helper line and shrink chrome instead of the question */
+  @media (max-height: 560px) and (min-aspect-ratio: 1/1) {
+    .panel { gap:4px; padding-top:6px; }
+    .weather-bar { min-height:24px; }
+    .stats { gap:2px; }
+    .play-area { gap:4px; }
+    .fighter { width:56px; }
+    .bubble { padding:7px 12px; gap:2px; }
+    .q-tag { font-size:12px; }
+    .q-text { font-size:clamp(20px,4.8vh,26px); line-height:1.32; }
+    .q-sub { display:none; }
+    .bubble.has-pic .q-text { font-size:clamp(18px,4.2vh,23px); }
+    .q-pic svg { height:52px; }
+    .banter-row { min-height:24px; }
+    .banter-bubble { font-size:12.5px; }
+    .options { gap:7px; }
+    .opt-btn { position:relative; font-size:clamp(16.5px,4.1vh,21px); line-height:1.3; min-height:0; padding:6px 10px 6px 22px; }
+    .opt-letter { position:absolute; top:-7px; left:-5px; z-index:2; width:26px; height:26px; font-size:14px;
+      background:linear-gradient(180deg,#ffe08a,#ffb340); color:#3a2405; border-color:#fff3d6; }
+    .match-wrap { gap:9px; }
+    .match-col { gap:6px; }
+    .match-btn { min-height:0; padding:4px 8px; line-height:1.28; }
+    .match-col:first-child .match-btn { font-size:clamp(20px,5vh,25px); }
+    .match-col:last-child .match-btn { font-size:clamp(16.5px,4.1vh,21px); }
+    .pw-btn { font-size:25px; min-height:44px; }
+    .item-btn, .ult-btn, .bet-btn, .summon-btn, .reversal-btn { min-height:40px; }
+    .toast { top:-46px; }
+  }
+  @media (max-height: 430px) and (min-aspect-ratio: 1/1) {
+    .fighter { width:44px; }
+    .q-text { font-size:19px; }
+    .bubble.has-pic .q-text { font-size:17.5px; }
+    .q-pic svg { height:42px; }
+    .banter-row { min-height:20px; }
+    .banter-bubble { font-size:11.5px; padding:1px 8px 1px 4px; }
+    .opt-btn { font-size:16px; min-height:0; padding:4px 8px 4px 20px; }
+    .match-col:first-child .match-btn { font-size:18.5px; }
+    .match-col:last-child .match-btn { font-size:15.5px; }
+    .match-btn { min-height:0; }
+    .item-btn, .ult-btn, .bet-btn, .summon-btn, .reversal-btn { min-height:36px; }
+  }
+
+  /* landscape tablet (1024x768 / 1280x800): the classroom size.
+     Shrink chrome + fighter, keep question/options/matching big,
+     and size matching columns so the longest term fits one line. */
+  @media (min-aspect-ratio: 1/1) and (min-width: 721px) and (max-width: 1320px) {
+    .panel { gap:5px; padding:6px 9px calc(6px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+    .weather-bar { min-height:26px; font-size:12.5px; }
+    .weather-bar .w-name { font-size:13.5px; }
+    .play-area { gap:6px; }
+    .fighter { width:64px; }
+    .bubble { padding:9px 14px; gap:3px; }
+    .q-tag { font-size:13px; }
+    .q-text { font-size:clamp(23px,2.45vw,31px); line-height:1.36; }
+    .q-sub { font-size:14px; line-height:1.4; }
+    .bubble.has-pic { padding:7px 12px; }
+    .bubble.has-pic .q-text { font-size:clamp(21px,2.2vw,28px); }
+    .q-pic svg { height:clamp(76px,13vh,104px); }
+    .banter-row { min-height:28px; }
+    .banter-bubble { font-size:14px; padding:3px 11px 3px 5px; }
+    .options { gap:9px; }
+    .opt-btn { font-size:clamp(19px,2vw,26px); line-height:1.34; padding:8px 11px; gap:9px; min-height:0; }
+    .opt-letter { position:static; width:33px; height:33px; font-size:16px; background:rgba(0,0,0,.45); color:#fff; border-color:rgba(255,255,255,.5); }
+    .match-wrap { grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr); gap:11px; }
+    .match-col { gap:8px; }
+    .match-btn { padding:7px 11px; min-height:0; line-height:1.32; }
+    .match-col:first-child .match-btn { font-size:clamp(22px,2.3vw,32px); }
+    .match-col:last-child .match-btn { font-size:clamp(19px,2vw,26px); }
+    .item-btn, .ult-btn, .bet-btn, .summon-btn, .reversal-btn { min-height:46px; padding-top:3px; padding-bottom:3px; }
+    .item-btn svg { width:16px; height:16px; }
+    .toast { top:-46px; }
+  }
+
+  @media (min-aspect-ratio: 1/1) and (min-width: 721px) and (max-width: 1100px) {
+    /* terrain + character name already appear in the question tag / banter */
+    .terrain-badge, .p-charname { display:none; }
+    .bottom-bar .item-btn { font-size:11px; }
+    .bottom-bar .item-btn svg { width:14px; height:14px; }
+    .bottom-bar .ult-btn, .bottom-bar .summon-btn { font-size:12px; }
+    .bottom-bar .reversal-btn, .bottom-bar .bet-btn { font-size:11.5px; }
+    .bottom-bar .ult-sub, .bottom-bar .sum-sub, .bottom-bar .rev-sub { font-size:9.5px; }
+  }
+
 </style>
 </head>
 <body>
