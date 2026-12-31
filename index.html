@@ -1866,6 +1866,73 @@
     .stage.long-opts .match-col:last-child .match-btn { font-size:13.5px; }
   }
 
+  /* ===== PERFORMANCE (小遊戲順暢模式) =====
+     The mini-game overlay is opaque, so the whole battle screen behind
+     it (weather particles, terrain SVG animation, fighter bobbing,
+     pulsing buttons, backdrop blur) is hidden and paused instead of
+     being painted under the overlay. Moving mini-game objects are
+     positioned with transform only (see the JS engines), so a frame
+     never triggers layout. body.perf-lite / .perf-ultra are added by
+     the automatic frame-rate monitor when a tablet is struggling. */
+  body.mini-active { overflow:hidden; }
+  body.mini-active #gameScreen, body.mini-active #selectScreen,
+  body.mini-active #fxLayer, body.mini-active #weatherBanner,
+  body.mini-active #flashOverlay, body.mini-active #ultBanner { visibility:hidden !important; }
+  body.mini-active #gameScreen *, body.mini-active #selectScreen * { animation-play-state:paused !important; }
+  #miniOverlay { background:linear-gradient(180deg,#121820,#261c12); contain:layout paint; }
+  .mini-side, .mini-body .arena, .mole-grid, .memory-grid, .maze-grid { contain:layout paint; }
+  .mini-timer-bar > i { width:100%; transform-origin:left center; transition:none; will-change:transform; }
+  .mini-clock.urgent { animation:none; }
+  .mini-side.winner { animation:none; box-shadow:0 0 0 4px rgba(255,209,102,.55); }
+  /* transform-positioned movers: left/top stay 0, JS sets translate3d */
+  .obstacle { left:0; will-change:transform; }
+  .target { left:0; top:0; will-change:transform; box-shadow:0 3px 0 rgba(0,0,0,.35); }
+  .target:active { scale:.92; }
+  @keyframes targetPop { from{scale:.4; opacity:0} to{scale:1; opacity:1} }
+  .fall-item, .note-item, .fish-item { left:0; top:0; will-change:transform; }
+  .basket { left:0; will-change:transform; }
+  .hook-line { left:0; height:62%; transform-origin:top center; will-change:transform; box-shadow:none; }
+  .bobber { left:0; will-change:transform; }
+  .hook-icon { left:0; top:0; will-change:transform; }
+  .mini-pop { animation:miniPop .8s ease forwards; }
+  @keyframes miniPop { 0%{opacity:0; translate:0 10px; scale:.6} 25%{opacity:1; scale:1.15} 100%{opacity:0; translate:0 -46px; scale:1} }
+  /* repaint-heavy decoration inside mini-games: flat is just as clear */
+  body.mini-active .runner svg, body.mini-active .obstacle svg,
+  body.mini-active .fall-item svg, body.mini-active .note-item svg,
+  body.mini-active .fish-item svg, body.mini-active .mole-creature svg,
+  body.mini-active .hook-icon svg, body.mini-active .mz .mz-player { filter:none; }
+  body.mini-active .escape-arena::after, body.mini-active .fish-arena::before { animation:none; }
+  body.mini-active .rhythm-ring { animation:none; box-shadow:0 0 0 4px rgba(255,209,102,.35); }
+  body.mini-active .rhythm-ring.hit { box-shadow:0 0 0 6px rgba(139,240,164,.6); }
+  body.mini-active .river-stone { box-shadow:0 5px 0 #b96f12; }
+  body.mini-active .hard-mineral { box-shadow:0 5px 0 rgba(0,0,0,.3); }
+  /* auto lite/ultra: drop glows, blur and ambient animation everywhere */
+  body.perf-lite .weather-layer .w-flake, body.perf-lite .weather-layer .w-spark,
+  body.perf-lite .event-meter .em-dots i.on, body.perf-lite .particle { box-shadow:none; }
+  body.perf-lite .w-cloud { filter:none; }
+  body.perf-lite .t-flow, body.perf-lite .t-wave, body.perf-lite .t-lava,
+  body.perf-lite .t-smoke, body.perf-lite .t-spark, body.perf-lite .t-drift,
+  body.perf-lite .t-glow { animation:none !important; }
+  body.perf-lite .fighter .flame-ring { filter:none; animation:none; }
+  body.perf-lite .freeze-overlay, body.perf-lite .lock-overlay { backdrop-filter:none; }
+  body.perf-lite .fighter .art svg, body.perf-lite .summon-card .s-art svg,
+  body.perf-lite .dressed .cape, body.perf-lite .dressed .d-hat,
+  body.perf-lite .dressed .d-acc { filter:none; }
+  body.perf-lite #miniOverlay .mini-title, body.perf-lite #miniOverlay .mini-pop,
+  body.perf-lite #miniOverlay .target, body.perf-lite #miniOverlay .fall-item,
+  body.perf-lite #miniOverlay .note-item, body.perf-lite #miniOverlay .fish-item,
+  body.perf-lite #miniOverlay .mole-creature, body.perf-lite #miniOverlay .obstacle span { text-shadow:none; }
+  body.perf-lite #miniOverlay .collect-btn, body.perf-lite #miniOverlay .tool-btn,
+  body.perf-lite #miniOverlay .mem-card, body.perf-lite #miniOverlay .jump-btn,
+  body.perf-lite #miniOverlay .dpad-btn, body.perf-lite #miniOverlay .target,
+  body.perf-lite #miniOverlay .mole-hole { box-shadow:none; }
+  body.perf-ultra .fighter.bob .art, body.perf-ultra .ult-btn.ready,
+  body.perf-ultra .summon-btn.ready, body.perf-ultra .bet-btn.has-bet,
+  body.perf-ultra .reversal-btn.ready, body.perf-ultra .event-meter.ready,
+  body.perf-ultra .weather-bar.warn, body.perf-ultra .opt-btn.peek,
+  body.perf-ultra .match-btn.peek, body.perf-ultra .pw-btn.peek { animation:none !important; }
+  body.perf-ultra .weather-layer .w-drop, body.perf-ultra .weather-layer .w-sand { opacity:.75; }
+
 </style>
 </head>
 <body>
@@ -4213,9 +4280,15 @@ function countdown(){
 
 function tick(){
   if (state.gameOver) return;
-  if (!state.mini.active) state.elapsedMs += 200; /* side-local events/cinematics never pause the match clock */
-  else if (state.mini.phase === "play") miniTickUpdate(200);
-  if (!state.locked && !state.mini.active) weatherTick(200);
+  if (state.mini.active){
+    /* battle screen is hidden behind the mini-game: only its clock
+       runs. Summon cooldown, burn, freeze/lock overlays and weather
+       all pause during the challenge and resume in finishMini. */
+    if (state.mini.phase === "play") miniTickUpdate(200);
+    return;
+  }
+  state.elapsedMs += 200; /* side-local events/cinematics never pause the match clock */
+  if (!state.locked) weatherTick(200);
   var now = Date.now();
   ["A","B"].forEach(function(t){
     var p = state.players[t];
@@ -4421,6 +4494,58 @@ function fighterAnim(p, cls){
   setTimeout(function(){ f.classList.remove(cls); }, cls==="ult-cast" ? 950 : 600);
 }
 var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* ===== PERFORMANCE MANAGER (自動效能模式) =====
+   Level 0 = normal, 1 = lite, 2 = ultra-lite. Weak hardware starts
+   at lite; during a mini-game the rAF loop measures real frame times
+   and steps the level down (never up mid-game, so it cannot oscillate)
+   when frames stay slow. Higher levels spawn fewer simultaneous
+   targets on BOTH sides equally, drop glows/blur/ambient animation
+   (CSS above), thin the weather particles and cap the mini-game
+   update rate, so a low-end classroom tablet stays smooth. */
+var PERF = (function(){
+  var cores = navigator.hardwareConcurrency || 8;
+  var mem = navigator.deviceMemory || 8;
+  var level = (cores <= 2 || mem <= 1) ? 2 : (cores <= 4 || mem <= 2) ? 1 : 0;
+  return { level:level, ema:16.7, samples:0, slow:0, cooldownUntil:0 };
+})();
+function perfCap(kind){
+  var caps = { shoot:[4,4,3], catch:[5,4,3], fish:[3,3,2], mole:[3,2,2],
+               rhythm:[3,2,2], escape:[3,3,2] };
+  return (caps[kind] || [4,3,2])[PERF.level];
+}
+function perfSpawnExtra(kind){
+  var extra = { shoot:[0,120,240], catch:[0,140,280], fish:[0,160,320],
+                mole:[0,160,300], rhythm:[0,100,200], escape:[0,100,200] };
+  return (extra[kind] || [0,120,240])[PERF.level];
+}
+function perfFrameInterval(){ return [14, 19, 29][PERF.level]; } /* ~60 / 50 / 33 updates per second */
+function applyPerfLevel(level){
+  if (level <= PERF.level) return;
+  PERF.level = level;
+  PERF.ema = 16.7; PERF.samples = 0; PERF.slow = 0;
+  document.body.classList.toggle("perf-lite", level >= 1);
+  document.body.classList.toggle("perf-ultra", level >= 2);
+  document.body.setAttribute("data-perf-level", level);
+  if (state.mini && state.mini.active) trimMiniToCaps();
+  else if (state.players && state.players.A && state.players.B){
+    renderWeather(state.players.A, true);
+    renderWeather(state.players.B, true);
+  }
+}
+function perfMonitorFrame(ts, rawDt){
+  if (!rawDt || rawDt > 100 || PERF.level >= 2) return; /* tab switch / intro gap */
+  PERF.ema = PERF.ema * 0.92 + rawDt * 0.08;
+  PERF.samples++;
+  if (rawDt > 34) PERF.slow++; else if (PERF.slow > 0) PERF.slow--;
+  if (PERF.samples >= 45 && ts >= PERF.cooldownUntil &&
+      (PERF.ema > 23 || PERF.slow >= 12)){
+    PERF.cooldownUntil = ts + 2500;
+    applyPerfLevel(PERF.level + 1);
+  }
+}
+document.body.classList.toggle("perf-lite", PERF.level >= 1);
+document.body.classList.toggle("perf-ultra", PERF.level >= 2);
+document.body.setAttribute("data-perf-level", PERF.level);
 /* Shake/flash only the affected player's half when a player is given;
    no player = both sides are genuinely affected (e.g. HP swap). */
 function screenShake(big, p){
@@ -4466,6 +4591,7 @@ function panelPoint(p, clientX, clientY){
 }
 function spawnParticles(x, y, color, count, big, container){
   if (reducedMotion) return;
+  count = Math.max(4, Math.round(count * [1, 0.6, 0.35][PERF.level]));
   var layer = container || $("fxLayer");
   for (var i=0;i<count;i++){
     var s = document.createElement("span");
@@ -5775,8 +5901,95 @@ function cancelMini(){
   m.timeouts.forEach(function(id){ clearTimeout(id); });
   m.timeouts = [];
   m.active = false; m.phase = "idle";
+  document.body.classList.remove("mini-active");
   var ov = $("miniOverlay"); if (ov) ov.classList.add("hidden");
 }
+/* ---- mini-game performance helpers ----
+   Each side caches its DOM nodes and arena size once, moving objects
+   are placed with translate3d only, and spawned artwork is cloned
+   from a parsed template instead of re-parsing SVG markup. */
+var miniSvgCache = {};
+function miniSvgNode(key, html){
+  var tpl = miniSvgCache[key];
+  if (!tpl){
+    var holder = document.createElement("div");
+    holder.innerHTML = html;
+    tpl = miniSvgCache[key] = holder.firstChild;
+  }
+  return tpl.cloneNode(true);
+}
+function miniLabel(text){
+  var s = document.createElement("span");
+  s.textContent = text;
+  return s;
+}
+function cacheMiniSide(team){
+  var side = state.mini.sides[team];
+  var root = miniSideEl(team);
+  side.rootEl = root;
+  side.scoreEl = root.querySelector(".mini-score .n");
+  side.feedbackEl = root.querySelector(".mini-feedback");
+  side.arenaEl = root.querySelector(".arena, .mole-grid, .memory-grid, .maze-grid, .collect-grid, .river-wrap, .hard-wrap");
+  side.runnerEl = root.querySelector(".runner");
+  side.distEl = root.querySelector(".esc-dist");
+  side.basketEl = root.querySelector(".basket");
+  side.ringEl = root.querySelector(".rhythm-ring");
+  side.hookLineEl = root.querySelector(".hook-line");
+  side.bobberEl = root.querySelector(".bobber");
+  side.hookIconEl = root.querySelector(".hook-icon");
+  side.holeEls = root.querySelectorAll(".mole-hole");
+  side.creatureEls = root.querySelectorAll(".mole-creature");
+  side.arenaW = 0; side.arenaH = 0; side.obstacleW = 0;
+  side.lastDistShown = -1; side.lastHookX = -1; side.lastHookDepth = -1;
+  refreshMiniArenaSize(team);
+}
+function refreshMiniArenaSize(team){
+  var side = state.mini.sides[team];
+  if (!side || !side.arenaEl) return;
+  side.arenaW = side.arenaEl.clientWidth || side.arenaW || 300;
+  side.arenaH = side.arenaEl.clientHeight || side.arenaH || 200;
+  if (side.runnerEl) side.runnerW = side.runnerEl.clientWidth || 70;
+}
+function miniPlace(el, side, xPct, yPct, center){
+  el.style.transform = "translate3d(" + (xPct * side.arenaW / 100) + "px," +
+    (yPct * side.arenaH / 100) + "px,0)" + (center ? " translate(-50%,-50%)" : "");
+}
+function trimMiniToCaps(){
+  ["A","B"].forEach(function(team){
+    var side = state.mini.sides[team];
+    if (!side) return;
+    function trim(list, cap){
+      while (list && list.length > cap){
+        var rec = list.shift();
+        if (rec.el && rec.el.parentNode) rec.el.parentNode.removeChild(rec.el);
+      }
+    }
+    trim(side.targets, perfCap("shoot"));
+    trim(side.items, perfCap("catch"));
+    trim(side.fish, perfCap("fish"));
+    trim(side.notes, perfCap("rhythm"));
+    trim(side.obstacles, perfCap("escape"));
+    if (side.moles){
+      var keys = Object.keys(side.moles);
+      while (keys.length > perfCap("mole")){
+        var k = keys.shift();
+        if (side.holeEls && side.holeEls[k]) side.holeEls[k].classList.remove("up");
+        delete side.moles[k];
+      }
+    }
+  });
+}
+window.addEventListener("resize", function(){
+  if (!state.mini.active) return;
+  ["A","B"].forEach(function(team){
+    var side = state.mini.sides[team];
+    if (!side) return;
+    side.obstacleW = 0;
+    refreshMiniArenaSize(team);
+    if (state.mini.type === "catch") positionBasket(team);
+    if (state.mini.type === "fishing"){ side.lastHookX = -1; positionHook(team, side.hookDepth || 20); }
+  });
+});
 function buildMiniContent(type){
   if (type === "escape" || type === "shoot" || type === "catch" || type === "mole" ||
       type === "rhythm" || type === "fishing") return {};
@@ -5814,14 +6027,18 @@ function buildMiniContent(type){
 }
 function miniSideEl(team){ return $("miniSide"+team); }
 function setMiniScore(team){
-  var n = miniSideEl(team).querySelector(".mini-score .n");
-  if (n) n.textContent = state.mini.scores[team];
+  var side = state.mini.sides[team];
+  var n = (side && side.scoreEl) || miniSideEl(team).querySelector(".mini-score .n");
+  if (n && n.textContent !== String(state.mini.scores[team]))
+    n.textContent = state.mini.scores[team];
 }
 function miniFeedback(team, msg, cls){
-  var f = miniSideEl(team).querySelector(".mini-feedback");
+  var side = state.mini.sides[team];
+  var f = (side && side.feedbackEl) || miniSideEl(team).querySelector(".mini-feedback");
   if (!f) return;
-  f.textContent = msg;
-  f.className = "mini-feedback" + (cls ? " " + cls : "");
+  if (f.textContent !== msg) f.textContent = msg;
+  var cn = "mini-feedback" + (cls ? " " + cls : "");
+  if (f.className !== cn) f.className = cn;
 }
 function miniTaskText(){
   var m = state.mini;
@@ -5871,7 +6088,7 @@ function renderMiniSide(team){
   } else if (m.type === "catch"){
     body.innerHTML = '<div class="arena catch-arena" data-team="'+team+'" aria-label="接礦物區，左右拖動籃子接住礦物水晶，避開炸彈">'
       + '<span class="shoot-hint">拖籃子：礦物 +2・水晶化石 +3・炸彈 -3</span>'
-      + '<div class="basket" style="left:50%">接礦籃</div></div>';
+      + '<div class="basket">接礦籃</div></div>';
     attachCatchDrag(team);
   } else if (m.type === "memory"){
     body.innerHTML = '<div class="memory-grid"></div>';
@@ -5898,9 +6115,9 @@ function renderMiniSide(team){
   } else if (m.type === "fishing"){
     body.innerHTML = '<div class="arena fish-arena" data-team="'+team+'" aria-label="釣魚區，左右拖動釣鉤瞄準魚">'
       + '<span class="shoot-hint">拖鉤子瞄準・大魚 +4・金魚 +6・破靴 -2</span>'
-      + '<div class="hook-wrap"><div class="hook-line" style="left:50%;height:20%"></div>'
-      + '<div class="bobber" style="left:50%"></div>'
-      + '<div class="hook-icon" style="left:50%;top:20%">'+hookSVG()+'</div></div></div>'
+      + '<div class="hook-wrap"><div class="hook-line"></div>'
+      + '<div class="bobber"></div>'
+      + '<div class="hook-icon">'+hookSVG()+'</div></div></div>'
       + '<button type="button" class="jump-btn" data-mini="cast" data-team="'+team+'">拉竿！</button>';
     attachFishDrag(team);
   } else {
@@ -5911,6 +6128,9 @@ function renderMiniSide(team){
         }).join("") + '</div></div>';
     renderHardRound(team);
   }
+  cacheMiniSide(team);
+  if (m.type === "catch") positionBasket(team);
+  if (m.type === "fishing") positionHook(team, 20);
 }
 function renderRiverStone(team){
   var m = state.mini, side = m.sides[team];
@@ -5977,10 +6197,13 @@ function startMini(){
   $("miniHow").textContent = MINI_INFO[m.type].how;
   $("miniClock").textContent = "15";
   $("miniClock").classList.remove("urgent");
-  $("miniTimerFill").style.width = "100%";
+  $("miniTimerFill").style.transform = "scaleX(1)";
   $("miniResult").classList.add("hidden");
-  renderMiniSide("A"); renderMiniSide("B");
+  m.perfAtStart = PERF.level;
+  PERF.ema = 16.7; PERF.samples = 0; PERF.slow = 0;
+  document.body.classList.add("mini-active"); /* pause/hide battle screen */
   $("miniOverlay").classList.remove("hidden");
+  renderMiniSide("A"); renderMiniSide("B");
   SFX.miniStart();
   var token = state.token;
   miniTimeout(function(){
@@ -5993,6 +6216,12 @@ function startMini(){
       maze:"收集水晶衝向出口！", fishing:"瞄準魚，準備拉竿！" }[m.type] || "開始！";
     miniFeedback("A", goMsg, "good");
     miniFeedback("B", goMsg, "good");
+    refreshMiniArenaSize("A"); refreshMiniArenaSize("B");
+    if (m.type === "catch"){ positionBasket("A"); positionBasket("B"); }
+    if (m.type === "fishing"){
+      m.sides.A.lastHookX = -1; m.sides.B.lastHookX = -1;
+      positionHook("A", 20); positionHook("B", 20);
+    }
     startMiniLoop();
     miniTickUpdate(0);
   }, 1800);
@@ -6006,9 +6235,11 @@ function miniTickUpdate(decrementMs){
   m.remainMs = Math.max(0, (m.remainMs == null ? 15000 : m.remainMs) - (decrementMs || 0));
   var remain = m.remainMs;
   var sec = Math.max(0, Math.ceil(remain/1000));
-  $("miniClock").textContent = sec;
-  $("miniClock").classList.toggle("urgent", sec <= 5);
-  $("miniTimerFill").style.width = Math.max(0, remain/15000*100) + "%";
+  if (sec !== m.lastTickSec){
+    $("miniClock").textContent = sec;
+    $("miniClock").classList.toggle("urgent", sec <= 5);
+  }
+  $("miniTimerFill").style.transform = "scaleX(" + Math.max(0, remain/15000) + ")";
   if (sec !== m.lastTickSec){
     m.lastTickSec = sec;
     if (sec <= 5 && sec > 0) SFX.miniTick(true);
@@ -6023,7 +6254,7 @@ function endMini(){
   clearInterval(m.timerId); m.timerId = null;
   if (m.raf) cancelAnimationFrame(m.raf); m.raf = null;
   $("miniClock").textContent = "0";
-  $("miniTimerFill").style.width = "0%";
+  $("miniTimerFill").style.transform = "scaleX(0)";
   var a = m.scores.A, b = m.scores.B;
   var winner = a === b ? null : state.players[a > b ? "A" : "B"];
   var result = $("miniResult");
@@ -6048,6 +6279,12 @@ function finishMini(winner){
   var shift = Date.now() - m.pauseStart;
   m.active = false; m.phase = "idle";
   $("miniOverlay").classList.add("hidden");
+  document.body.classList.remove("mini-active");
+  if (PERF.level !== m.perfAtStart && state.players.A && state.players.B){
+    /* frame monitor stepped the level down: rebuild weather thinner */
+    renderWeather(state.players.A, true);
+    renderWeather(state.players.B, true);
+  }
   /* resume freeze / answer-lock clocks where they left off */
   ["A","B"].forEach(function(t){
     var pl = state.players[t];
@@ -6132,19 +6369,27 @@ function miniPop(arena, xPct, yPct, text, bad){
 }
 function startMiniLoop(){
   var m = state.mini;
-  if (["escape","shoot","catch","mole","rhythm","fishing"].indexOf(m.type) < 0) return;
   if (m.raf) cancelAnimationFrame(m.raf);
-  m.lastTs = 0;
+  m.lastTs = 0;      /* last rAF timestamp (frame-time monitor) */
+  m.lastUpdateTs = 0; /* last physics/render update (throttled) */
+  var dynamic = ["escape","shoot","catch","mole","rhythm","fishing"].indexOf(m.type) >= 0;
   var step = function(ts){
     if (!m.active || m.phase !== "play") { m.raf = null; return; }
-    var dt = m.lastTs ? Math.min(0.05, (ts - m.lastTs) / 1000) : 0.016;
+    if (m.lastTs) perfMonitorFrame(ts, ts - m.lastTs);
     m.lastTs = ts;
-    if (m.type === "escape"){ updateEscape("A", dt, ts); updateEscape("B", dt, ts); }
-    else if (m.type === "shoot"){ updateShoot("A", dt, ts); updateShoot("B", dt, ts); }
-    else if (m.type === "catch"){ updateCatch("A", dt, ts); updateCatch("B", dt, ts); }
-    else if (m.type === "mole"){ updateMole("A", dt, ts); updateMole("B", dt, ts); }
-    else if (m.type === "rhythm"){ updateRhythm("A", dt, ts); updateRhythm("B", dt, ts); }
-    else if (m.type === "fishing"){ updateFish("A", dt, ts); updateFish("B", dt, ts); }
+    /* cap updates at ~60fps (50/33 in lite/ultra): high-refresh
+       tablets no longer burn frames, slow ones get breathing room.
+       Physics dt covers the whole gap, so speed/scoring are unchanged. */
+    if (dynamic && ts - m.lastUpdateTs >= perfFrameInterval()){
+      var dt = m.lastUpdateTs ? Math.min(0.05, (ts - m.lastUpdateTs) / 1000) : 0.016;
+      m.lastUpdateTs = ts;
+      if (m.type === "escape"){ updateEscape("A", dt, ts); updateEscape("B", dt, ts); }
+      else if (m.type === "shoot"){ updateShoot("A", dt, ts); updateShoot("B", dt, ts); }
+      else if (m.type === "catch"){ updateCatch("A", dt, ts); updateCatch("B", dt, ts); }
+      else if (m.type === "mole"){ updateMole("A", dt, ts); updateMole("B", dt, ts); }
+      else if (m.type === "rhythm"){ updateRhythm("A", dt, ts); updateRhythm("B", dt, ts); }
+      else if (m.type === "fishing"){ updateFish("A", dt, ts); updateFish("B", dt, ts); }
+    }
     m.raf = requestAnimationFrame(step);
   };
   m.raf = requestAnimationFrame(step);
@@ -6161,10 +6406,10 @@ function escapeJump(team){
 }
 function updateEscape(team, dt, now){
   var m = state.mini, side = m.sides[team], p = state.players[team];
-  var arena = miniSideEl(team).querySelector(".escape-arena");
+  var arena = side.arenaEl;
   if (!arena) return;
-  var W = arena.clientWidth, H = arena.clientHeight;
-  if (!W || !H) return;
+  var W = side.arenaW;
+  if (!W) return;
   var elapsed = 15 - (m.remainMs == null ? 15000 : m.remainMs) / 1000;
   /* distance score: +1 per 10 metres */
   side.dist += dt * (9 + elapsed * 0.55);
@@ -6174,37 +6419,44 @@ function updateEscape(team, dt, now){
     side.distScored = distScore;
     setMiniScore(team);
   }
-  var distEl = arena.querySelector(".esc-dist");
-  if (distEl) distEl.textContent = Math.floor(side.dist) + " 公尺";
+  var distShown = Math.floor(side.dist);
+  if (side.distEl && distShown !== side.lastDistShown){
+    side.lastDistShown = distShown;
+    side.distEl.textContent = distShown + " 公尺";
+  }
   /* jump physics */
   if (!side.grounded){
     side.vy -= 2650 * dt;
     side.y += side.vy * dt;
     if (side.y <= 0){ side.y = 0; side.vy = 0; side.grounded = true; }
   }
-  var runner = arena.querySelector(".runner");
-  var runnerW = runner ? runner.clientWidth : 70;
+  var runner = side.runnerEl;
+  var runnerW = side.runnerW || 70;
   var runnerX = W * 0.11;
   if (runner){
-    runner.style.transform = "translateY(" + (-side.y) + "px) rotate(" + (side.grounded ? 0 : Math.max(-10, Math.min(14, -side.vy / 90))) + "deg)";
-    runner.classList.toggle("inv", now < side.invUntil);
+    runner.style.transform = "translate3d(0," + (-side.y) + "px,0) rotate(" + (side.grounded ? 0 : Math.max(-10, Math.min(14, -side.vy / 90))) + "deg)";
+    var inv = now < side.invUntil;
+    if (runner.classList.contains("inv") !== inv) runner.classList.toggle("inv", inv);
   }
-  /* spawn obstacles */
-  if (now >= side.spawnAt){
-    side.spawnAt = now + 1050 + Math.random() * 650 - Math.min(320, elapsed * 22);
+  /* spawn obstacles (capped; both sides get the same cap) */
+  if (now >= side.spawnAt && side.obstacles.length < perfCap("escape")){
+    side.spawnAt = now + 1050 + Math.random() * 650 - Math.min(320, elapsed * 22) + perfSpawnExtra("escape");
     var ob = OBSTACLES[Math.floor(Math.random() * OBSTACLES.length)];
     var el = document.createElement("div");
     el.className = "obstacle";
-    el.innerHTML = obstacleSVG(ob.id) + "<span>" + ob.name + "</span>";
+    el.appendChild(miniSvgNode("ob-" + ob.id, obstacleSVG(ob.id)));
+    el.appendChild(miniLabel(ob.name));
+    el.style.transform = "translate3d(" + (W + 10) + "px,0,0)";
     arena.appendChild(el);
+    if (!side.obstacleW) side.obstacleW = el.clientWidth || 56;
     side.obstacles.push({ el:el, x:W + 10, name:ob.name, counted:false });
   }
   var speed = W * (0.52 + elapsed * 0.022);
+  var ow = side.obstacleW || 56;
   for (var i = side.obstacles.length - 1; i >= 0; i--){
     var o = side.obstacles[i];
     o.x -= speed * dt;
-    o.el.style.left = o.x + "px";
-    var ow = o.el.clientWidth || 56;
+    o.el.style.transform = "translate3d(" + o.x + "px,0,0)";
     var overlap = o.x < runnerX + runnerW - 26 && o.x + ow > runnerX + 24;
     if (overlap && side.y < 40 && now >= side.invUntil){
       side.invUntil = now + 950;
@@ -6243,10 +6495,10 @@ function pickTarget(){
 }
 function updateShoot(team, dt, now){
   var m = state.mini, side = m.sides[team];
-  var arena = miniSideEl(team).querySelector(".shoot-arena");
+  var arena = side.arenaEl;
   if (!arena) return;
-  if (now >= side.spawnAt && side.targets.length < 5){
-    side.spawnAt = now + 600 + Math.random() * 260;
+  if (now >= side.spawnAt && side.targets.length < perfCap("shoot")){
+    side.spawnAt = now + 600 + Math.random() * 260 + perfSpawnExtra("shoot");
     var t = pickTarget();
     var btn = document.createElement("button");
     btn.type = "button";
@@ -6254,7 +6506,8 @@ function updateShoot(team, dt, now){
     btn.setAttribute("data-mini", "target");
     btn.setAttribute("data-team", team);
     btn.setAttribute("aria-label", "射擊" + t.name);
-    btn.innerHTML = targetSVG(t.id) + "<span>" + t.name + (t.pts > 0 ? " +" + t.pts : " " + t.pts) + "</span>";
+    btn.appendChild(miniSvgNode("tg-" + t.id, targetSVG(t.id)));
+    btn.appendChild(miniLabel(t.name + (t.pts > 0 ? " +" + t.pts : " " + t.pts)));
     var sx = 4 + Math.random() * 76, sy = 14 + Math.random() * 46;
     for (var tries = 0; tries < 8; tries++){
       var clash = side.targets.some(function(r){ return Math.abs(r.x - sx) < 19 && Math.abs(r.y - sy) < 24; });
@@ -6264,8 +6517,8 @@ function updateShoot(team, dt, now){
     var rec = { el:btn, type:t, x:sx, y:sy,
                 vx:(Math.random() < 0.5 ? -1 : 1) * (2.2 + Math.random() * 3.4),
                 vy:(Math.random() < 0.5 ? -1 : 1) * (1.6 + Math.random() * 2.6),
-                expires:now + 2150 };
-    btn.style.left = rec.x + "%"; btn.style.top = rec.y + "%";
+                expires:now + (PERF.level ? 2450 : 2150) };
+    miniPlace(btn, side, rec.x, rec.y, false);
     arena.appendChild(btn);
     side.targets.push(rec);
   }
@@ -6281,7 +6534,7 @@ function updateShoot(team, dt, now){
     if (r.y < 11 || r.y > 66) r.vy = -r.vy;
     r.x = Math.max(2, Math.min(82, r.x));
     r.y = Math.max(11, Math.min(66, r.y));
-    r.el.style.left = r.x + "%"; r.el.style.top = r.y + "%";
+    miniPlace(r.el, side, r.x, r.y, false);
   }
 }
 function shootTap(team, btn, ev){
@@ -6289,7 +6542,7 @@ function shootTap(team, btn, ev){
   if (!m.active || m.phase !== "play" || m.type !== "shoot") return;
   ensureAudio();
   var side = m.sides[team], p = state.players[team];
-  var arena = miniSideEl(team).querySelector(".shoot-arena");
+  var arena = side.arenaEl;
   var idx = -1;
   for (var i = 0; i < side.targets.length; i++) if (side.targets[i].el === btn) idx = i;
   if (idx < 0) return;
@@ -6327,7 +6580,7 @@ function shootMiss(team, ev){
   ensureAudio();
   var side = m.sides[team], now = performance.now();
   SFX.shoot(state.players[team]);
-  var arena = miniSideEl(team).querySelector(".shoot-arena");
+  var arena = side.arenaEl;
   if (arena && ev){
     var rect = arena.getBoundingClientRect();
     var ring = document.createElement("div");
@@ -6414,36 +6667,41 @@ var CATCH_ITEMS = [
   { id:"mineral", name:"礦物", pts:2, w:45 }, { id:"crystal", name:"水晶", pts:3, w:30 },
   { id:"fossil", name:"化石", pts:3, w:15 }, { id:"bomb", name:"炸彈", pts:-3, w:10 }
 ];
+function positionBasket(team){
+  var side = state.mini.sides[team];
+  if (!side || !side.basketEl) return;
+  side.basketEl.style.transform =
+    "translate3d(" + (side.basketX * side.arenaW / 100) + "px,0,0) translateX(-50%)";
+}
 function attachCatchDrag(team){
   var arena = miniSideEl(team).querySelector(".catch-arena");
   if (!arena) return;
-  var dragId = null;
+  var dragId = null, rect = null;
   function move(ev){
-    var r = arena.getBoundingClientRect();
-    if (!r.width) return;
-    var x = Math.max(9, Math.min(91, (ev.clientX - r.left) / r.width * 100));
+    if (!rect || !rect.width) return;
+    var x = Math.max(9, Math.min(91, (ev.clientX - rect.left) / rect.width * 100));
     state.mini.sides[team].basketX = x;
-    var basket = arena.querySelector(".basket");
-    if (basket) basket.style.left = x + "%";
+    positionBasket(team);
   }
   arena.addEventListener("pointerdown", function(ev){
     dragId = ev.pointerId;
+    rect = arena.getBoundingClientRect(); /* measured once per drag */
     try { arena.setPointerCapture(ev.pointerId); } catch(e){}
     move(ev); ev.preventDefault();
   });
   arena.addEventListener("pointermove", function(ev){
     if (dragId !== null && ev.pointerId === dragId){ move(ev); ev.preventDefault(); }
   });
-  function end(ev){ if (ev.pointerId === dragId) dragId = null; }
+  function end(ev){ if (ev.pointerId === dragId){ dragId = null; rect = null; } }
   arena.addEventListener("pointerup", end);
   arena.addEventListener("pointercancel", end);
 }
 function updateCatch(team, dt, now){
   var m = state.mini, side = m.sides[team], p = state.players[team];
-  var arena = miniSideEl(team).querySelector(".catch-arena");
+  var arena = side.arenaEl;
   if (!arena) return;
-  if (now >= side.spawnAt && side.items.length < 6){
-    side.spawnAt = now + 560 + Math.random() * 240;
+  if (now >= side.spawnAt && side.items.length < perfCap("catch")){
+    side.spawnAt = now + 560 + Math.random() * 240 + perfSpawnExtra("catch");
     var total = 0, i, roll;
     for (i = 0; i < CATCH_ITEMS.length; i++) total += CATCH_ITEMS[i].w;
     roll = Math.random() * total;
@@ -6451,16 +6709,17 @@ function updateCatch(team, dt, now){
     for (i = 0; i < CATCH_ITEMS.length; i++){ roll -= CATCH_ITEMS[i].w; if (roll <= 0){ t = CATCH_ITEMS[i]; break; } }
     var el = document.createElement("div");
     el.className = "fall-item";
-    el.innerHTML = targetSVG(t.id) + "<span>" + t.name + "</span>";
+    el.appendChild(miniSvgNode("tg-" + t.id, targetSVG(t.id)));
+    el.appendChild(miniLabel(t.name));
     var rec = { el:el, type:t, x:8 + Math.random() * 84, y:-6, vy:36 + Math.random() * 15 };
-    el.style.left = rec.x + "%"; el.style.top = rec.y + "%";
+    miniPlace(el, side, rec.x, rec.y, true);
     arena.appendChild(el);
     side.items.push(rec);
   }
   for (var j = side.items.length - 1; j >= 0; j--){
     var r = side.items[j];
     r.y += r.vy * dt;
-    r.el.style.top = r.y + "%";
+    miniPlace(r.el, side, r.x, r.y, true);
     if (r.y >= 84 && Math.abs(r.x - side.basketX) <= 13){
       if (r.el.parentNode) r.el.parentNode.removeChild(r.el);
       side.items.splice(j, 1);
@@ -6549,17 +6808,16 @@ var MOLE_TYPES = [
 ];
 function updateMole(team, dt, now){
   var m = state.mini, side = m.sides[team];
-  var grid = miniSideEl(team).querySelector(".mole-grid");
-  if (!grid) return;
-  var holes = grid.querySelectorAll(".mole-hole");
+  var holes = side.holeEls;
+  if (!holes || !holes.length) return;
   Object.keys(side.moles).forEach(function(k){
     if (now >= side.moles[k].expires){
       holes[k].classList.remove("up");
       delete side.moles[k];
     }
   });
-  if (now >= side.spawnAt && Object.keys(side.moles).length < 3){
-    side.spawnAt = now + 600 + Math.random() * 260;
+  if (now >= side.spawnAt && Object.keys(side.moles).length < perfCap("mole")){
+    side.spawnAt = now + 600 + Math.random() * 260 + perfSpawnExtra("mole");
     var empty = [];
     for (var i = 0; i < 9; i++) if (!side.moles[i]) empty.push(i);
     if (!empty.length) return;
@@ -6569,11 +6827,14 @@ function updateMole(team, dt, now){
     roll = Math.random() * total;
     var t = MOLE_TYPES[0];
     for (j = 0; j < MOLE_TYPES.length; j++){ roll -= MOLE_TYPES[j].w; if (roll <= 0){ t = MOLE_TYPES[j]; break; } }
-    var creature = holes[idx].querySelector(".mole-creature");
-    creature.innerHTML = (t.id === "bomb" ? targetSVG("bomb") : moleSVG(t.id === "gold"))
-      + "<span>" + t.name + (t.pts > 0 ? " +" + t.pts : " " + t.pts) + "</span>";
+    var creature = side.creatureEls[idx];
+    creature.textContent = "";
+    creature.appendChild(t.id === "bomb"
+      ? miniSvgNode("tg-bomb", targetSVG("bomb"))
+      : miniSvgNode("mole-" + t.id, moleSVG(t.id === "gold")));
+    creature.appendChild(miniLabel(t.name + (t.pts > 0 ? " +" + t.pts : " " + t.pts)));
     holes[idx].classList.add("up");
-    side.moles[idx] = { type:t, expires:now + (t.id === "gold" ? 850 : 1100) };
+    side.moles[idx] = { type:t, expires:now + (t.id === "gold" ? 850 : 1100) + (PERF.level ? 180 : 0) };
   }
 }
 function moleTap(team, idx, btn){
@@ -6584,7 +6845,7 @@ function moleTap(team, idx, btn){
   if (!rec){ SFX.tap(p); return; }
   delete side.moles[idx];
   btn.classList.remove("up");
-  var grid = miniSideEl(team).querySelector(".mole-grid");
+  var grid = side.arenaEl;
   var px = (idx % 3) * 33.3 + 16.6, py = Math.floor(idx / 3) * 33.3 + 14;
   if (rec.type.pts > 0){
     side.streak++;
@@ -6607,23 +6868,24 @@ var RHYTHM_NOTES = [
 ];
 function updateRhythm(team, dt, now){
   var m = state.mini, side = m.sides[team], p = state.players[team];
-  var arena = miniSideEl(team).querySelector(".rhythm-arena");
+  var arena = side.arenaEl;
   if (!arena) return;
-  if (now >= side.spawnAt){
-    side.spawnAt = now + 950;
+  if (now >= side.spawnAt && side.notes.length < perfCap("rhythm")){
+    side.spawnAt = now + 950 + perfSpawnExtra("rhythm");
     var t = RHYTHM_NOTES[Math.floor(Math.random() * RHYTHM_NOTES.length)];
     var el = document.createElement("div");
     el.className = "note-item";
-    el.innerHTML = targetSVG(t.id) + "<span>" + t.name + "</span>";
+    el.appendChild(miniSvgNode("tg-" + t.id, targetSVG(t.id)));
+    el.appendChild(miniLabel(t.name));
     var rec = { el:el, type:t, y:4 };
-    el.style.top = rec.y + "%";
+    miniPlace(el, side, 50, rec.y, true);
     arena.appendChild(el);
     side.notes.push(rec);
   }
   for (var i = side.notes.length - 1; i >= 0; i--){
     var r = side.notes[i];
     r.y += 50 * dt;
-    r.el.style.top = r.y + "%";
+    miniPlace(r.el, side, 50, r.y, true);
     if (r.y > 97){
       if (r.el.parentNode) r.el.parentNode.removeChild(r.el);
       side.notes.splice(i, 1);
@@ -6640,7 +6902,7 @@ function rhythmTap(team){
   var now = performance.now();
   if (now - side.lastTapAt < 200) return;
   side.lastTapAt = now;
-  var arena = miniSideEl(team).querySelector(".rhythm-arena");
+  var arena = side.arenaEl;
   var best = -1, bestDist = 1e9;
   side.notes.forEach(function(r, i){
     var d = Math.abs(r.y - 82);
@@ -6654,7 +6916,7 @@ function rhythmTap(team){
   var rec = side.notes[best];
   side.notes.splice(best, 1);
   if (rec.el.parentNode) rec.el.parentNode.removeChild(rec.el);
-  var ring = arena ? arena.querySelector(".rhythm-ring") : null;
+  var ring = side.ringEl;
   if (ring){ ring.classList.add("hit"); setTimeout(function(){ ring.classList.remove("hit"); }, 240); }
   side.streak++;
   if (bestDist <= 6){
@@ -6682,6 +6944,8 @@ function setupMaze(team, mapIdx){
   renderMazeGrid(team);
 }
 function renderMazeGrid(team){
+  /* built once per maze; moving only touches the old/new cell instead
+     of rebuilding all 77 cells (and the character SVG) every step */
   var side = state.mini.sides[team], p = state.players[team];
   var grid = miniSideEl(team).querySelector(".maze-grid");
   if (!grid) return;
@@ -6703,7 +6967,10 @@ function renderMazeGrid(team){
     }
   }
   grid.innerHTML = html;
+  side.mazeCells = grid.children;
+  side.mazePlayerEl = grid.querySelector(".mz-player");
 }
+function mazeCellEl(side, x, y){ return side.mazeCells ? side.mazeCells[y * 11 + x] : null; }
 function mazeMove(team, dx, dy){
   var m = state.mini, side = m.sides[team], p = state.players[team];
   if (!m.active || m.phase !== "play") return;
@@ -6719,6 +6986,7 @@ function mazeMove(team, dx, dy){
     }
     return;
   }
+  var ox = side.mx, oy = side.my;
   side.mx = nx; side.my = ny;
   var c = map[ny][nx], key = nx + "," + ny;
   if (c === "*" && !side.taken[key]){
@@ -6737,7 +7005,16 @@ function mazeMove(team, dx, dy){
   } else {
     SFX.tap(p);
   }
-  renderMazeGrid(team);
+  var oldCell = mazeCellEl(side, ox, oy), newCell = mazeCellEl(side, nx, ny);
+  if (oldCell && newCell && side.mazePlayerEl){
+    if (map[oy][ox] === "E"){ oldCell.className = "mz exit"; oldCell.textContent = "出口"; }
+    else { oldCell.className = "mz path"; oldCell.textContent = ""; }
+    newCell.className = "mz path";
+    newCell.textContent = "";
+    newCell.appendChild(side.mazePlayerEl);
+  } else {
+    renderMazeGrid(team);
+  }
 }
 function mazeDir(team, dir){
   if (dir === "left") mazeMove(team, -1, 0);
@@ -6776,37 +7053,43 @@ var FISH_TYPES = [
 function attachFishDrag(team){
   var arena = miniSideEl(team).querySelector(".fish-arena");
   if (!arena) return;
-  var dragId = null;
+  var dragId = null, rect = null;
   function move(ev){
-    var r = arena.getBoundingClientRect();
-    if (!r.width) return;
-    var x = Math.max(6, Math.min(94, (ev.clientX - r.left) / r.width * 100));
+    if (!rect || !rect.width) return;
+    var x = Math.max(6, Math.min(94, (ev.clientX - rect.left) / rect.width * 100));
     state.mini.sides[team].hookX = x;
-    positionHook(team);
+    positionHook(team, state.mini.sides[team].hookDepth || 20);
   }
   arena.addEventListener("pointerdown", function(ev){
     dragId = ev.pointerId;
+    rect = arena.getBoundingClientRect(); /* measured once per drag */
     try { arena.setPointerCapture(ev.pointerId); } catch(e){}
     move(ev); ev.preventDefault();
   });
   arena.addEventListener("pointermove", function(ev){
     if (dragId !== null && ev.pointerId === dragId){ move(ev); ev.preventDefault(); }
   });
-  function end(ev){ if (ev.pointerId === dragId) dragId = null; }
+  function end(ev){ if (ev.pointerId === dragId){ dragId = null; rect = null; } }
   arena.addEventListener("pointerup", end);
   arena.addEventListener("pointercancel", end);
 }
 function positionHook(team, depthPct){
   var side = state.mini.sides[team];
-  var arena = miniSideEl(team).querySelector(".fish-arena");
-  if (!arena) return;
+  if (!side || !side.arenaEl) return;
   var depth = depthPct == null ? 20 : depthPct;
-  var line = arena.querySelector(".hook-line");
-  var bobber = arena.querySelector(".bobber");
-  var icon = arena.querySelector(".hook-icon");
-  if (line){ line.style.left = side.hookX + "%"; line.style.height = depth + "%"; }
-  if (bobber) bobber.style.left = side.hookX + "%";
-  if (icon){ icon.style.left = side.hookX + "%"; icon.style.top = depth + "%"; }
+  side.hookDepth = depth;
+  if (Math.abs(side.hookX - side.lastHookX) < 0.05 &&
+      Math.abs(depth - side.lastHookDepth) < 0.05) return;
+  side.lastHookX = side.hookX; side.lastHookDepth = depth;
+  var xPx = side.hookX * side.arenaW / 100;
+  if (side.hookLineEl)
+    side.hookLineEl.style.transform =
+      "translate3d(" + xPx + "px,0,0) scaleY(" + (depth / 62) + ")";
+  if (side.bobberEl)
+    side.bobberEl.style.transform = "translate3d(" + xPx + "px,0,0) translateX(-50%)";
+  if (side.hookIconEl)
+    side.hookIconEl.style.transform =
+      "translate3d(" + xPx + "px," + (depth * side.arenaH / 100) + "px,0) translate(-50%,-6px)";
 }
 function fishCast(team){
   var m = state.mini, side = m.sides[team], p = state.players[team];
@@ -6822,10 +7105,10 @@ function fishCast(team){
 }
 function updateFish(team, dt, now){
   var m = state.mini, side = m.sides[team], p = state.players[team];
-  var arena = miniSideEl(team).querySelector(".fish-arena");
+  var arena = side.arenaEl;
   if (!arena) return;
-  if (now >= side.spawnAt && side.fish.length < 4){
-    side.spawnAt = now + 720 + Math.random() * 320;
+  if (now >= side.spawnAt && side.fish.length < perfCap("fish")){
+    side.spawnAt = now + 720 + Math.random() * 320 + perfSpawnExtra("fish");
     var total = 0, i, roll;
     for (i = 0; i < FISH_TYPES.length; i++) total += FISH_TYPES[i].w;
     roll = Math.random() * total;
@@ -6835,11 +7118,16 @@ function updateFish(team, dt, now){
     var el = document.createElement("div");
     el.className = "fish-item";
     el.style.width = t.size + "%";
-    el.innerHTML = '<span class="fish-art">' + (t.id === "boot" ? bootSVG() : fishSVG(t.color, t.fin)) + '</span>'
-      + "<span>" + t.name + (t.pts > 0 ? " +" + t.pts : " " + t.pts) + "</span>";
+    var art = document.createElement("span");
+    art.className = "fish-art";
+    art.appendChild(t.id === "boot"
+      ? miniSvgNode("fish-boot", bootSVG())
+      : miniSvgNode("fish-" + t.id, fishSVG(t.color, t.fin)));
+    el.appendChild(art);
+    el.appendChild(miniLabel(t.name + (t.pts > 0 ? " +" + t.pts : " " + t.pts)));
     var rec = { el:el, type:t, x:fromLeft ? -8 : 108, y:40 + Math.random() * 38,
                 vx:(fromLeft ? 1 : -1) * (13 + Math.random() * 9) };
-    el.style.left = rec.x + "%"; el.style.top = rec.y + "%";
+    miniPlace(el, side, rec.x, rec.y, true);
     if (rec.vx < 0) el.classList.add("flip");
     arena.appendChild(el);
     side.fish.push(rec);
@@ -6847,7 +7135,7 @@ function updateFish(team, dt, now){
   for (var j = side.fish.length - 1; j >= 0; j--){
     var r = side.fish[j];
     r.x += r.vx * dt;
-    r.el.style.left = r.x + "%";
+    miniPlace(r.el, side, r.x, r.y, true);
     if (r.x < -14 || r.x > 114){
       if (r.el.parentNode) r.el.parentNode.removeChild(r.el);
       side.fish.splice(j, 1);
@@ -6996,22 +7284,30 @@ function hardTap(team, toolIdx, btn){
     if (m.active) renderHardRound(team);
   }, 620);
 }
-function riverZoneAt(team, x, y){
-  var found = null;
-  miniSideEl(team).querySelectorAll(".river-zone").forEach(function(z){
-    var r = z.getBoundingClientRect();
-    if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) found = z;
-  });
-  return found;
-}
 function attachStoneDrag(team){
   var stone = miniSideEl(team).querySelector(".river-stone");
   if (!stone) return;
-  var drag = null;
+  var drag = null, zoneRects = [], hotZone = null;
+  function zoneAt(x, y){
+    for (var i = 0; i < zoneRects.length; i++){
+      var z = zoneRects[i];
+      if (x >= z.r.left && x <= z.r.right && y >= z.r.top && y <= z.r.bottom) return z.el;
+    }
+    return null;
+  }
+  function setHot(zone){
+    if (zone === hotZone) return;
+    if (hotZone) hotZone.classList.remove("hot");
+    hotZone = zone;
+    if (hotZone) hotZone.classList.add("hot");
+  }
   stone.addEventListener("pointerdown", function(ev){
     if (!state.mini.active || state.mini.phase !== "play") return;
     ensureAudio();
     drag = { id:ev.pointerId, x:ev.clientX, y:ev.clientY, moved:false };
+    zoneRects = Array.prototype.map.call(
+      miniSideEl(team).querySelectorAll(".river-zone"),
+      function(z){ return { el:z, r:z.getBoundingClientRect() }; });
     try { stone.setPointerCapture(ev.pointerId); } catch(e){}
     stone.classList.add("dragging");
     ev.preventDefault();
@@ -7020,11 +7316,8 @@ function attachStoneDrag(team){
     if (!drag || ev.pointerId !== drag.id) return;
     var dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
     if (Math.abs(dx) + Math.abs(dy) > 8) drag.moved = true;
-    stone.style.transform = "translate(" + dx + "px," + dy + "px) scale(1.04)";
-    var zone = riverZoneAt(team, ev.clientX, ev.clientY);
-    miniSideEl(team).querySelectorAll(".river-zone").forEach(function(z){
-      z.classList.toggle("hot", !!zone && z === zone);
-    });
+    stone.style.transform = "translate3d(" + dx + "px," + dy + "px,0) scale(1.04)";
+    setHot(zoneAt(ev.clientX, ev.clientY));
     ev.preventDefault();
   });
   function finishDrag(ev){
@@ -7033,7 +7326,7 @@ function attachStoneDrag(team){
     drag = null;
     stone.classList.remove("dragging");
     stone.style.transform = "";
-    miniSideEl(team).querySelectorAll(".river-zone").forEach(function(z){ z.classList.remove("hot"); });
+    setHot(null);
     if (!wasMoved){
       var side = state.mini.sides[team];
       side.selected = !side.selected;
@@ -7042,7 +7335,7 @@ function attachStoneDrag(team){
       if (side.selected) miniFeedback(team, "再點上游／中游／下游放下石頭", "");
       return;
     }
-    var zone = riverZoneAt(team, ev.clientX, ev.clientY);
+    var zone = zoneAt(ev.clientX, ev.clientY);
     if (zone) riverPlace(team, zone.getAttribute("data-zone"));
     else miniFeedback(team, "把石頭拖到上游／中游／下游放開", "bad");
   }
@@ -7052,6 +7345,7 @@ function attachStoneDrag(team){
     drag = null;
     stone.classList.remove("dragging");
     stone.style.transform = "";
+    setHot(null);
   });
 }
 $("miniOverlay").addEventListener("click", function(e){
@@ -7680,13 +7974,14 @@ function weatherIcon(id){
 }
 function buildWeatherLayer(id){
   var html = "", i, left, delay, dur;
+  var counts = { sunny:[10,6,4], rain:[26,16,10], sand:[20,12,8], snow:[24,14,8] };
   if (id === "sunny"){
-    for (i = 0; i < 10; i++){
+    for (i = 0; i < counts.sunny[PERF.level]; i++){
       left = (i * 37 + 9) % 96;
       html += '<span class="w-spark" style="left:' + left + '%;top:' + ((i * 29 + 6) % 52) + '%;animation-delay:' + (i * 0.23) + 's"></span>';
     }
   } else if (id === "rain" || id === "thunder"){
-    for (i = 0; i < 26; i++){
+    for (i = 0; i < counts.rain[PERF.level]; i++){
       left = (i * 41 + 5) % 102;
       delay = -((i * 0.17) % 0.72);
       dur = 0.58 + (i % 5) * 0.07;
@@ -7698,14 +7993,14 @@ function buildWeatherLayer(id){
       html += '<span class="w-bolt" style="left:68%"><svg viewBox="0 0 54 96" aria-hidden="true"><path d="M34 2 L12 52 h13 L18 94 L46 40 H31 L42 2Z" fill="#ffe97a" stroke="#f2b705" stroke-width="2.5" stroke-linejoin="round"/></svg></span>';
     }
   } else if (id === "sandstorm"){
-    for (i = 0; i < 20; i++){
+    for (i = 0; i < counts.sand[PERF.level]; i++){
       var top = (i * 47 + 4) % 96;
       delay = -((i * 0.31) % 1.15);
       dur = 0.85 + (i % 4) * 0.18;
       html += '<span class="w-sand" style="top:' + top + '%;width:' + (44 + (i % 4) * 22) + 'px;animation-delay:' + delay + 's;animation-duration:' + dur + 's"></span>';
     }
   } else { /* snow */
-    for (i = 0; i < 24; i++){
+    for (i = 0; i < counts.snow[PERF.level]; i++){
       left = (i * 43 + 4) % 100;
       delay = -((i * 0.53) % 4.6);
       dur = 3.8 + (i % 5) * 0.45;
@@ -8117,7 +8412,7 @@ function launchConfetti(){
   var ctx = cv.getContext("2d");
   var colors = ["#ffd166","#4fc3e8","#f07f3c","#8bf0a4","#fff3d6","#ff8fab"];
   var parts = [];
-  for (var i=0;i<170;i++) parts.push({
+  for (var i=0;i<[170,100,55][PERF.level];i++) parts.push({
     x: Math.random()*cv.width, y: -30 - Math.random()*cv.height*.5,
     w: 6+Math.random()*7, h: 8+Math.random()*9,
     vy: 2.2+Math.random()*3.2, vx: -1.4+Math.random()*2.8,
